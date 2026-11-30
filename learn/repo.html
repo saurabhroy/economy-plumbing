@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the repo market works · How the US Economy Works</title>
+<meta name="description" content="The US repo market explained: how a repurchase agreement works, haircuts, general versus specific collateral, triparty, GCF, DVP and bilateral repo, BNY and FICC, dealers&#x27; matched books, hedge fund leverage, specials, the daily cycle, and the runs of 2008, 2019 and 2020. With an interactive map.">
+<meta property="og:title" content="How the repo market works">
+<meta property="og:description" content="Follow a money fund&#x27;s cash through the repo market to a hedge fund and back.">
+<meta property="og:site_name" content="How the US Economy Works">
+<meta property="og:image" content="https://saurabhroy.github.io/economy-plumbing/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="How the US economy works: a free, plain-English, interactive guide to money, banks, governments and global markets.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<script>try{var t=localStorage.getItem("hew-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body data-root="../" data-chapter="repo">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><div class="topbar-in"><a class="brand" href="../index.html">How the US Economy Works</a><a class="tb-btn" href="../index.html#chapters">Chapters</a></div></header>
+<main id="main">
+<header class="chap-head">
+  <p class="kicker">Part 6 · The plumbing · Chapter 18</p>
+  <h1>How the repo market works</h1>
+  <p class="dek">Repo is how the world's safest bonds get financed: trillions of dollars lent against Treasuries, one night at a time. Here's how a repo works, the four corners of the market, who lends and borrows in each, and why a hiccup here can freeze the bond market.</p>
+  <p class="meta"></p>
+</header>
+
+<div class="wrapw">
+  <div id="rmap"></div>
+</div>
+
+<div class="chap-grid">
+<nav class="toc" aria-label="In this chapter"></nav>
+<article class="prose">
+<h2 id="what-it-is">What a repo is</h2>
+<p class="lead-in">A <span class="g" data-g="repo">repo</span>, short for repurchase agreement, is a loan of cash backed by securities, usually for one night. The borrower sells bonds to the lender and agrees to buy them back tomorrow at a slightly higher price. The difference in price is the interest. If the borrower doesn't come back, the lender keeps the bonds.</p>
+<p>Every repo has two legs. In the <b>opening leg</b>, cash goes one way and collateral the other. In the <b>closing leg</b>, both go back, plus interest. The same trade is called a repo by the borrower of cash and a <span class="g" data-g="reverse-repo">reverse repo</span> by the lender, which is why the Fed's facility for <em>borrowing</em> money funds' cash is called the reverse repo facility: the name describes it from the money fund's side.</p>
+<div class="box example">
+<p class="bh">Worked example</p>
+<p>A money fund lends a dealer <b>$100 million overnight at 3.87%</b>. The dealer hands over $102 million of Treasuries: a 2% <span class="g" data-g="haircut">haircut</span>, so the lender is covered if the bonds fall in value. Tomorrow the dealer repays $100 million plus $100 million × 3.87% ÷ 360 = <b>$10,750</b> of interest, and gets its bonds back. Repo interest is quoted on a 360-day year, like most money market rates.</p>
+</div>
+<p>Legally it's a sale and repurchase, not a loan, and that matters. If the borrower goes bankrupt, repo backed by Treasuries is exempt from the usual freeze on a bankrupt firm's assets: the lender can sell the collateral right away. That safe harbor is what lets money funds lend to dealers overnight in enormous size.</p>
+
+<h2 id="why">Why it matters so much</h2>
+<p>Repo is how the Treasury market gets financed. Most of the $30-plus trillion of Treasuries held by investors sits with buy-and-hold owners, but the trillions held by dealers and hedge funds are mostly bought with borrowed money, borrowed in repo, one night at a time. Fed researchers put daily overnight Treasury repo volume at more than $8 trillion in 2026.</p>
+<p>That makes repo the hinge between two worlds. On one side are savers' cash pools, money funds above all, that want a safe place to park money for a day. On the other are the dealers and hedge funds who keep the Treasury market liquid and who need that cash to do it. When the hinge sticks, as in September 2019 and March 2020, the government's own bond market can seize up.</p>
+
+<h2 id="four-corners">The four corners of the market</h2>
+<p>The US repo market isn't one market. It's split two ways, and each combination has its own venue, its own participants and its own rate.</p>
+<p>The first split is <b>what the lender wants</b>. In <span class="g" data-g="general-collateral">general collateral</span> (GC) repo, the lender just wants its cash back with interest and will take any Treasury from an agreed basket. In <b>specific collateral</b> repo, the lender wants a <em>particular</em> bond, usually to deliver it somewhere else: to cover a short sale, or into a futures contract. GC repo is a funding market; specific repo is a trading market, and in practice GC funds the specific.</p>
+<p>The second split is <b>whether it's centrally cleared</b>: whether FICC, the clearinghouse, stands between the two sides.</p>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th></th><th>Not centrally cleared</th><th>Centrally cleared (FICC)</th></tr></thead>
+<tbody>
+<tr><th>General collateral</th><td><b><span class="g" data-g="triparty">Triparty</span></b> on BNY's platform. Money funds lend to dealers. Rate: TGCR.</td><td><b><span class="g" data-g="gcf-repo">GCF repo</span></b> between dealers and banks, and <b>sponsored GC</b> with money funds. Rate: in BGCR and SOFR.</td></tr>
+<tr><th>Specific collateral</th><td><b>Bilateral repo</b>: dealers and hedge funds, settled over Fedwire. No published rate.</td><td><b><span class="g" data-g="dvp-repo">DVP repo</span></b> between dealers, and <b>sponsored DVP</b> for hedge funds. Rate: in SOFR.</td></tr>
+</tbody>
+</table>
+</div>
+<p>Participants call these by their own shorthand: "o/n TPR" for overnight triparty, "GC" for GCF, "DVP" for cleared specific repo, and "NCCBR," non-centrally cleared bilateral repo, for the uncleared corner. The map at the top of the page shows how cash moves between all four.</p>
+
+<h2 id="triparty">Triparty: lending cash without worrying about the bonds</h2>
+<p>In triparty repo, a third party sits between lender and borrower. In the US that's <span class="g" data-g="bny">BNY</span>, the only triparty agent left. The lender and borrower agree the amount, rate and the kind of collateral acceptable; BNY does the rest. It moves the cash into the borrower's account, picks which of the borrower's Treasuries go into the lender's box, values them every day, and unwinds the trade the next afternoon.</p>
+<p>Because the bonds sit in segregated boxes on BNY's books, neither side can trade them during the loan. That's the point: the lender wants safety, not bonds. Triparty handled about $1.5 trillion a day in 2026. The Fed's own reverse repo facility runs on the same platform, which is why money funds can switch between private triparty and the Fed with a few keystrokes.</p>
+<p>Triparty was the site of the 2008 run. Before the crisis, the clearing banks extended huge intraday credit to dealers every afternoon while trades were unwound, and when lenders began to doubt Bear Stearns and Lehman Brothers, they stopped rolling their repo, leaving the dealers without funding overnight. Reforms between 2010 and 2016 cut that intraday credit almost to nothing.</p>
+
+<h2 id="matched-book">Dealers in the middle: the matched book</h2>
+<p>A dealer's repo desk is a wholesale bank for cash. It borrows from money funds in triparty, at the cheapest rate in the private market, and lends the same cash against specific bonds to hedge funds, other dealers and banks, at a few basis points more. Because the borrowing and lending roughly offset, it's called a <span class="g" data-g="matched-book">matched book</span>.</p>
+<p>The spread is thin, often 5 to 15 basis points, so the business only pays at enormous size. And every dollar of it sits on the dealer's balance sheet, where the <span class="g" data-g="slr">supplementary leverage ratio</span> charges capital against it whether it's risky or not. That's why dealers prize trades they can <span class="g" data-g="netting">net</span>: a repo and a reverse repo with the same counterparty and maturity can be offset, and through FICC, every cleared trade has the same counterparty. It's also why repo gets expensive at quarter-ends, when banks shrink their balance sheets for reporting dates (see <a href="bank-rules.html">Bank rules that shape the plumbing</a>).</p>
+
+<h2 id="hedge-funds">How hedge funds use repo</h2>
+<p>Relative-value hedge funds are the biggest borrowers at the far end of the chain. They buy Treasuries and immediately pledge them in repo, so they own a position many times their capital. They also do the reverse: lend cash against a bond they want to sell short, then sell it.</p>
+<ul>
+  <li><strong>Leverage.</strong> In late 2022, nearly three quarters of hedge fund repo borrowing, about $815 billion, was at zero or even negative haircuts. Fed researchers estimated that the largest funds' Treasury repo, $553 billion, was supported by under $10 billion of capital on that leg: 56 times.</li>
+  <li><strong>Scale.</strong> By September 2025 hedge funds were borrowing about $3 trillion in repo and held about $2.15 trillion of Treasuries, around 8.5% of the privately held market. The top 50 funds accounted for roughly 90% of their Treasury exposure.</li>
+  <li><strong>Specials.</strong> When many traders want to short the same bond, lenders of that bond can borrow cash at very low rates, sometimes below the Fed's floor: the bond is "on special." The newest 10-year note often trades special around auctions.</li>
+</ul>
+<p>These positions are usually hedged, and they're what keeps Treasury and futures prices in line (see <a href="basis-trade.html">Hedge funds and the basis trade</a>). But they rest on overnight funding. If dealers raise haircuts or the hedges lurch, funds have to sell quickly.</p>
+
+<h2 id="intraday">A day in the repo market</h2>
+<ol>
+  <li><strong>7 to 9 a.m.</strong> Most trading happens early. Dealers fund their books, money funds place their cash, and hedge funds finance positions. Repo desks try to finish by mid-morning, before cash runs short.</li>
+  <li><strong>8 a.m.</strong> The New York Fed publishes yesterday's SOFR, TGCR and BGCR.</li>
+  <li><strong>Morning.</strong> The Fed's early standing repo operation is open for dealers that need cash.</li>
+  <li><strong>Midday to afternoon.</strong> Specific-collateral trades settle over Fedwire, bond against cash. The Fed's reverse repo window opens at 12:45 p.m. and closes at 1:15. The afternoon standing repo operation runs from 1:30.</li>
+  <li><strong>Afternoon.</strong> Triparty trades are unwound and new ones settle on BNY's books. Banks and Home Loan Banks square their reserve positions in fed funds late in the day.</li>
+  <li><strong>7 p.m.</strong> Fedwire closes. Tomorrow, most of it rolls over again.</li>
+</ol>
+
+<h2 id="when-it-breaks">When repo breaks</h2>
+<p><b>September 2008.</b> Lenders stopped rolling repo to Bear Stearns in March and Lehman Brothers in September; without overnight funding, both collapsed within days. Lenders also pulled back from lower-quality collateral across the market, a run on the shadow banking system.</p>
+<p><b>September 17, 2019.</b> With reserves scarce and the reverse repo facility nearly empty, a $54 billion Treasury coupon settlement landed on a corporate tax date. Cash drained from banks and money funds at the moment dealers needed more of it. SOFR jumped from about 2.4% to 5.25% in a morning and fed funds broke above the Fed's range. The Fed began daily repo operations and, in July 2021, made them permanent as the standing repo facility.</p>
+<p><b>March 2020.</b> In the dash for cash, investors sold even Treasuries. Dealers' balance sheets filled up, repo funding got harder, and leveraged funds unwound. The Fed flooded the market: repo, more than $1 trillion of Treasury purchases in weeks, and a temporary easing of the leverage ratio.</p>
+<p>Since then, the Fed's tools at the ceiling have been tested mostly at quarter- and year-ends. They're covered in <a href="backstops.html">The Fed's backstops and the Treasury's cash</a>.</p>
+<div class="box myth">
+<p class="bh">Myth vs fact</p>
+<p class="claim">"Repo is risk-free because it's backed by Treasuries."</p>
+<p>The collateral is safe; the plumbing isn't. Lenders can refuse to roll, as they did to Bear Stearns and Lehman. Haircuts can jump just when borrowers can least afford it. And if many borrowers have to sell the same collateral at once, its price falls, which forces more selling. Repo moves risk from the lender to the borrower; it doesn't remove it.</p>
+</div>
+
+<div class="box key">
+<p class="bh">Key takeaways</p>
+<ul>
+  <li>A repo is a short, secured loan written as a sale and repurchase; the lender is protected by collateral and a haircut.</li>
+  <li>The market splits into general versus specific collateral and cleared versus uncleared: triparty, GCF, DVP and bilateral.</li>
+  <li>Money funds lend to dealers in triparty; dealers run matched books, lending on to hedge funds and each other for a thin spread.</li>
+  <li>Hedge funds use repo to hold Treasuries at very high leverage, often with zero haircuts.</li>
+  <li>Repo finances the Treasury market, so when it breaks, as in 2008, 2019 and 2020, the effects spread fast.</li>
+</ul>
+</div>
+
+<div class="box deeper">
+<p class="bh">Go deeper: sources and reading</p>
+<ul>
+  <li>Office of Financial Research, <a href="https://www.financialresearch.gov/short-term-funding-monitor/">Short-term Funding Monitor</a>: data on every repo segment.</li>
+  <li>Federal Reserve, FEDS Notes: <a href="https://www.federalreserve.gov/econres/notes/feds-notes/hedge-fund-treasury-exposures-repo-and-margining-20230908.html">Hedge Fund Treasury Exposures, Repo, and Margining</a> (2023) and <a href="https://www.federalreserve.gov/econres/notes/feds-notes/decomposing-hedge-funds-u-s-treasury-exposures-20260622.html">Decomposing Hedge Funds' U.S. Treasury Exposures</a> (2026).</li>
+  <li>Federal Reserve Bank of New York, <a href="https://www.newyorkfed.org/markets/desk-operations/repo">standing repo operations</a> and <a href="https://www.newyorkfed.org/markets/desk-operations/reverse-repo">reverse repo operations</a>.</li>
+  <li>Conks, <a href="https://www.conks.plumbing/p/plumbing-notes-repo-101">Plumbing Notes: Repo 101</a> (2026), the <a href="https://www.conks.plumbing/p/demystifying-the-repo-market">Demystifying the Repo Market</a> series (2023–24) and <a href="https://www.conks.plumbing/p/infographics-the-modern-repo-market">The Modern Repo Market</a> infographic (2026).</li>
+  <li>Gary Gorton, <i>Slapped by the Invisible Hand: The Panic of 2007</i> (2010), on the repo run.</li>
+</ul>
+</div>
+
+</article>
+</div>
+</main>
+<footer class="site-foot"></footer>
+<script src="../assets/icons.js"></script>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/sections.js"></script>
+<script src="../assets/site.js"></script>
+<script src="../assets/flowmap.js"></script>
+<script>
+(function () {
+  "use strict";
+  // The repo market: four segments (general vs specific collateral, cleared vs uncleared) between cash lenders and borrowers, with dealers in the middle.
+  var X = { L: 20, G: 300, D: 590, S: 880, B: 1170 }, W = 210;
+  function n(c, y, extra) { var o = { x: X[c], y: y, w: W, h: 92 }; for (var p in extra) o[p] = extra[p]; return o; }
+  var Y1 = 204, Y2 = 316, Y3 = 428;
+  var NODES = {
+    rrp:     { x: 300, y: 56, w: 210, h: 84, k: "central", icon: "central", t: "Fed reverse repo", s: ["Floor: money funds lend", "to the Fed at 3.75%"] },
+    srp:     { x: 590, y: 56, w: 210, h: 84, k: "central", icon: "central", t: "Fed standing repo", s: ["Ceiling: dealers borrow", "from the Fed at 4.00%"] },
+    mmf:     n("L", Y1, { k: "actor", icon: "coins", t: "Money funds", s: ["The main cash lenders", "in repo"] }),
+    others:  n("L", Y2, { k: "actor", icon: "briefcase", t: "Other cash lenders", s: ["Securities lenders, firms,", "Home Loan Banks"] }),
+    banks:   n("L", Y3, { k: "actor", icon: "bank", t: "Banks", s: ["Lend reserves when repo", "pays more than IORB"] }),
+    tri:     n("G", Y1, { k: "pipe", icon: "lock", t: "Triparty", s: ["General collateral, not", "cleared: on BNY's books"] }),
+    gcf:     n("G", Y2, { k: "pipe", icon: "gear", t: "GCF repo", s: ["General collateral, cleared:", "dealer-to-dealer at FICC"] }),
+    spgc:    n("G", Y3, { k: "pipe", icon: "gear", t: "Sponsored GC", s: ["Money funds lend into FICC", "through a sponsoring dealer"] }),
+    dealers: { x: X.D, y: Y1, w: W, h: Y3 + 92 - Y1, k: "actor", icon: "exchange", big: "exchange", t: "Dealers", s: ["Borrow in general", "collateral, lend against", "specific bonds: the", "matched book"] },
+    nccbr:   n("S", Y1, { k: "pipe", icon: "phone", t: "Bilateral repo", s: ["Specific bonds, not cleared:", "dealer to client, low haircuts"] }),
+    dvp:     n("S", Y2, { k: "pipe", icon: "gear", t: "DVP repo", s: ["Specific bonds, cleared:", "dealer-to-dealer at FICC"] }),
+    spdvp:   n("S", Y3, { k: "pipe", icon: "gear", t: "Sponsored DVP", s: ["Hedge funds trade cleared", "repo via a sponsor"] }),
+    hf:      { x: X.B, y: Y1, w: W, h: 204, k: "actor", icon: "chart", t: "Hedge funds", s: ["Borrow cash to hold", "Treasuries; lend cash", "to borrow bonds to", "sell short"] },
+    ust:     n("B", Y3, { k: "security", icon: "bond", t: "Treasuries", s: ["The collateral: notes,", "bonds and bills"] }),
+    bny:     { x: 300, y: 568, w: 210, h: 84, k: "pipe", icon: "vault", t: "BNY", s: ["Triparty agent and", "clearing bank"] },
+    ficc:    { x: 590, y: 568, w: 210, h: 84, k: "pipe", icon: "gear", t: "FICC", s: ["The clearinghouse in the", "middle of cleared repo"] },
+    fedwire: { x: 880, y: 568, w: 210, h: 84, k: "pipe", icon: "server", t: "Fedwire", s: ["Delivers the specific bonds", "against cash"] }
+  };
+  function aim(a, b) { var A = NODES[a], B = NODES[b]; var o = ((B.y + B.h / 2) - (A.y + A.h / 2)) / A.h; return Math.max(-0.46, Math.min(0.46, o)); }
+  function h(a, b, lab, say, extra) { var e = { id: a + "-" + b, a: a, b: b, k: "money", fs: "right", ts: "left", fo: aim(a, b), l: lab, say: say }; for (var p in extra) e[p] = extra[p]; return e; }
+  var EDGES = [
+    { id: "mmf-rrp", a: "mmf", b: "rrp", k: "money", fs: "top", ts: "left", fo: 0.1, to: 0, curve: 60, l: "3.75%", lt: 0.55,
+      say: "When private borrowers won't pay at least 3.75%, money funds lend to the Fed instead through its reverse repo facility, which runs on the same triparty platform." },
+    { id: "srp-dealers", a: "srp", b: "dealers", k: "money", fs: "bottom", ts: "top", fo: 0, to: 0, l: "4.00%", lt: 0.5,
+      say: "When private repo costs more than 4.00%, dealers and banks can borrow from the Fed's standing repo operations instead, in a morning and an afternoon auction each day." },
+    h("mmf", "tri", "lend cash", "Money funds lend cash to dealers in triparty, taking any Treasury from an agreed basket as collateral. The average rate is the TGCR benchmark."),
+    h("others", "tri", "lend cash", "Securities lenders reinvesting cash collateral, corporate treasurers and the Home Loan Banks also lend through triparty.", { to: 0.3 }),
+    h("banks", "gcf", "lend reserves", "Banks lend their spare reserves to dealers in GCF repo when it pays more than the 3.90% they earn at the Fed.", { to: 0.3 }),
+    h("mmf", "spgc", "sponsored", "Through sponsored GC, a dealer brings a money fund into FICC. The fund lends cash with FICC as its counterparty, and the dealer can net the trade against other cleared repo. Money funds' cleared repo topped $1 trillion in 2026.", { fo: 0.4, to: -0.3, curve: 90, lt: 0.5, ldx: 0 }),
+    h("tri", "dealers", "borrow cash", "Dealers borrow money funds' cash in triparty at the lowest rate in the private market.", { to: -0.36 }),
+    { id: "gcf-dealers", a: "gcf", b: "dealers", k: "money", both: true, fs: "right", ts: "left", fo: 0, to: 0, l: "dealers ↔\ndealers", lt: 0.5,
+      say: "Dealers and banks lend cash to each other in FICC's GCF service, with FICC guaranteeing both sides." },
+    h("spgc", "dealers", "borrow cash", "Sponsored GC cash reaches the sponsoring dealer, which uses it to fund its book.", { to: 0.36 }),
+    h("dealers", "nccbr", "lend on", "Dealers lend the cash to hedge funds and other clients in uncleared bilateral repo, against the specific bonds those clients want to hold. Haircuts are often zero.", { fo: -0.36 }),
+    { id: "dealers-dvp", a: "dealers", b: "dvp", k: "money", both: true, fs: "right", ts: "left", fo: 0, to: 0, l: "dealers ↔\ndealers", lt: 0.5,
+      say: "Dealers trade specific bonds among themselves in FICC's DVP service, mostly through interdealer brokers. This is where the repo rate on a particular bond is set." },
+    h("dealers", "spdvp", "sponsor", "In sponsored DVP, the dealer brings a hedge fund into FICC. The fund borrows cash against specific bonds, with FICC in the middle, and the dealer nets the trade on its balance sheet.", { fo: 0.36 }),
+    { id: "nccbr-hf", a: "nccbr", b: "hf", k: "money", both: true, fs: "right", ts: "left", fo: 0, to: -0.27, l: "both\nways", lt: 0.5,
+      say: "Hedge funds borrow cash against the bonds they've bought (repo), and lend cash to borrow bonds they want to sell short (reverse repo). Bonds in heavy demand go \"special\": lenders of those bonds borrow cash almost for free." },
+    h("spdvp", "hf", "cleared", "Sponsored DVP gives hedge funds the same financing through the clearinghouse. More of it will move here as the SEC's clearing mandate takes effect in June 2027.", { to: 0.38 }),
+    { id: "hf-ust", a: "hf", b: "ust", k: "money", fs: "bottom", ts: "top", fo: 0, to: 0, l: "buy and pledge", lt: 0.5,
+      say: "With borrowed cash, hedge funds buy Treasuries and pledge the same bonds back as collateral. A fund putting up 2% of its own money is levered 50 times." },
+    { id: "bny-tri", a: "bny", b: "tri", k: "infl", fs: "left", ts: "left", fo: 0, to: 0.36, curve: 36,
+      say: "BNY holds the cash and the collateral for every triparty trade, allocates the bonds, values them and unwinds the trades each day." },
+    { id: "ficc-gcf", a: "ficc", b: "gcf", k: "infl", fs: "left", ts: "right", fo: -0.2, to: 0.42, curve: 50,
+      say: "FICC becomes the counterparty to both sides of every cleared trade, nets each member's positions and holds margin against a default." },
+    { id: "ficc-dvp", a: "ficc", b: "dvp", k: "infl", fs: "right", ts: "left", fo: -0.2, to: 0.42, curve: 50,
+      say: "Cleared DVP trades are novated to FICC, which guarantees delivery of the bonds and the cash." },
+    { id: "fedwire-nccbr", a: "fedwire", b: "nccbr", k: "infl", fs: "right", ts: "right", fo: -0.2, to: 0.3, curve: 110,
+      say: "Specific-collateral repo settles delivery-versus-payment over Fedwire Securities: the bond and the cash move between the two sides' accounts at the same instant." }
+  ];
+  var DETAILS = {
+    rrp: { kind: "Fed facility", what: "Overnight reverse repo: the Fed borrows cash against Treasuries from money funds, dealers, banks and Home Loan Banks.", more: "money-markets#corridor" },
+    srp: { kind: "Fed facility", what: "Standing repo operations: the Fed lends cash overnight against Treasuries and agency securities to primary dealers and eligible banks.", more: "backstops#srp",
+      html: "<p>Renamed and stripped of its overall $500 billion limit in December 2025, it now runs a morning and an afternoon operation. It isn't centrally cleared, which dealers say makes it costlier to use than cleared private repo; the Fed is studying a cleared version.</p>" },
+    mmf: { kind: "Lenders", what: "Government money market funds: the biggest cash lenders in repo, choosing every day between repo, Treasury bills and the Fed's reverse repo.", more: "money-markets" },
+    others: { kind: "Lenders", what: "Securities lenders, corporate treasurers, state and local governments, sovereign funds and the Federal Home Loan Banks.", more: "money-markets#fhlb" },
+    banks: { kind: "Lenders", what: "Banks with reserves beyond what they need. They lend into repo when it pays more than interest on reserves after balance-sheet costs.", more: "bank-rules" },
+    tri: { kind: "General collateral, uncleared", what: "The market for simply lending cash. The lender accepts any eligible Treasury from a basket, and BNY holds both sides' assets in segregated accounts.", more: "repo#triparty",
+      html: "<p>About $1.5 trillion a day in 2026. Lenders are mostly money funds; borrowers are the largest dealers. Its average overnight rate is the TGCR.</p>" },
+    gcf: { kind: "General collateral, cleared", what: "FICC's General Collateral Finance service: dealers and banks lend cash to each other against general collateral, anonymously through brokers, with FICC in the middle.", more: "clearing" },
+    spgc: { kind: "General collateral, cleared", what: "A FICC member sponsors a client, usually a money fund, into cleared general collateral repo. Settles on BNY's triparty platform.", more: "clearing#sponsored" },
+    dealers: { kind: "Middlemen", what: "Dealer banks and broker-dealers that borrow cash in general collateral and lend it against specific bonds, earning a spread.", more: "repo#matched-book",
+      who: [["bank", "Primary dealers", "JPMorgan, Goldman Sachs, Citi, BofA, Barclays, BNP Paribas, Nomura and others"], ["phone", "Prime brokerage desks", "finance hedge fund clients"]] },
+    nccbr: { kind: "Specific collateral, uncleared", what: "Non-centrally cleared bilateral repo: deals between a dealer and a client in particular securities, settled over Fedwire with no clearinghouse.", more: "repo#four-corners",
+      html: "<p>The least visible segment, and probably the largest share of hedge fund financing. Its rates aren't in any Fed benchmark. Much of it must move to FICC by June 30, 2027.</p>" },
+    dvp: { kind: "Specific collateral, cleared", what: "FICC's DVP Repo service: dealers and banks trade repo in specific Treasuries among themselves, mostly via interdealer brokers such as BrokerTec.", more: "clearing" },
+    spdvp: { kind: "Specific collateral, cleared", what: "A sponsoring member brings a hedge fund or asset manager into cleared DVP repo, standing behind the client's obligations to FICC.", more: "clearing#sponsored" },
+    hf: { kind: "Borrowers", what: "Relative-value hedge funds: the biggest users of repo leverage, financing long Treasury positions and borrowing bonds to short.", more: "basis-trade" },
+    ust: { kind: "Collateral", what: "Treasury notes, bonds and bills: the collateral behind most of the repo market. Agency mortgage bonds come second.", more: "treasury-market" },
+    bny: { kind: "Plumbing", what: "Bank of New York Mellon: the only triparty agent since JPMorgan left the business, and the clearing bank for most government securities dealers.", more: "repo#triparty" },
+    ficc: { kind: "Plumbing", what: "The Fixed Income Clearing Corporation, part of DTCC: the central counterparty for Treasury repo and cash trades.", more: "clearing" },
+    fedwire: { kind: "Plumbing", what: "Fedwire Securities moves book-entry Treasuries; Fedwire Funds moves reserves. Delivery-versus-payment means both move together.", more: "repo#intraday" }
+  };
+  var STORIES = {
+    legs: { name: "One repo, start to finish", steps: [
+      { n: ["mmf"], e: [], t: "At 8 a.m. a money fund has $100 million to lend until tomorrow." },
+      { n: ["mmf", "tri", "bny"], e: ["mmf-tri", "bny-tri"], t: "Opening leg: it agrees a triparty repo with a dealer at 3.87%. BNY moves $100 million to the dealer's account and $102 million of Treasuries, a 2% haircut, into the fund's segregated box." },
+      { n: ["tri", "dealers"], e: ["tri-dealers"], t: "The dealer now has the cash for a night. Legally it sold the bonds and promised to buy them back." },
+      { n: ["mmf", "tri", "dealers"], e: ["mmf-tri", "tri-dealers"], t: "Closing leg, next day: the dealer repays $100,010,750 (one day's interest at 3.87%) and the bonds go back to its box. Most of the time the two sides simply roll it over for another night." }
+    ] },
+    book: { name: "A dealer's matched book", steps: [
+      { n: ["mmf", "tri", "dealers"], e: ["mmf-tri", "tri-dealers"], t: "The dealer borrows cash from money funds in triparty, at the cheapest rate in the private market." },
+      { n: ["dealers", "nccbr", "hf"], e: ["dealers-nccbr", "nccbr-hf"], t: "It lends the same cash to a hedge fund in bilateral repo, a few basis points higher, against the exact bonds the fund wants to hold." },
+      { n: ["dealers", "gcf", "dvp"], e: ["gcf-dealers", "dealers-dvp"], t: "It evens out the rest with other dealers in FICC's GCF and DVP services, borrowing where it's short of cash and lending where it has extra." },
+      { n: ["dealers"], e: [], t: "The spread is tiny, often 5 to 15 basis points, so the business only works at enormous size. Every dollar of it uses balance sheet, which is why the leverage rules and quarter-ends matter so much." }
+    ] },
+    lever: { name: "How a hedge fund levers up", steps: [
+      { n: ["hf"], e: [], t: "A relative-value fund wants to hold $1 billion of a 5-year Treasury note, hedged with futures." },
+      { n: ["hf", "ust"], e: ["hf-ust"], t: "It buys the notes and immediately pledges them in repo." },
+      { n: ["hf", "nccbr", "dealers"], e: ["nccbr-hf", "dealers-nccbr"], t: "The dealer lends $1 billion against them, often with no haircut at all. In late 2022 nearly three quarters of hedge fund repo borrowing was at zero or negative haircuts." },
+      { n: ["hf", "spdvp", "ficc"], e: ["spdvp-hf", "ficc-dvp"], t: "Or it borrows through sponsored DVP at FICC, which requires margin. Either way the fund's own capital might be 2% of the position or less: 50 times leverage." },
+      { n: ["hf", "nccbr"], e: ["nccbr-hf"], t: "If margins rise or the hedge moves against it, the fund must find more cash or sell bonds fast. That's how a funding squeeze becomes a bond-market selloff." }
+    ] },
+    squeeze: { name: "A quarter-end squeeze", tone: "crisis", steps: [
+      { n: ["dealers"], e: [], t: "On the last day of a quarter, many banks report their balance sheets. Foreign banks especially shrink repo to look smaller on that date." },
+      { n: ["mmf", "tri", "rrp"], e: ["mmf-tri", "mmf-rrp"], t: "Money funds find fewer dealers willing to borrow and park more cash at the Fed's reverse repo." },
+      { n: ["hf", "nccbr", "dealers"], e: ["nccbr-hf", "dealers-nccbr"], t: "Meanwhile hedge funds still need their positions financed, so the rates dealers charge them jump." },
+      { n: ["srp", "dealers"], e: ["srp-dealers"], t: "If private repo trades above 4.00%, dealers can borrow from the Fed's standing repo. At the 2025 year-end they took a record $74.6 billion." }
+    ] }
+  };
+  var host = document.getElementById("rmap");
+  if (!host || !window.FlowMap) return;
+  FlowMap({
+    host: host, width: 1400, height: 668, minWidth: 980, center: 700, idPrefix: "rp", headingTag: "p",
+    storyLabel: "Follow the cash",
+    legendText: { infl: "Holds, clears or settles: no money moves (dashed)" },
+    tapHint: "Tap any box for details, or play a story. The left half is general collateral (just lending cash); the right half is specific collateral (lending against particular bonds).",
+    aria: "Map of the US repo market: money funds and other lenders in triparty and cleared general collateral repo, dealers in the middle, and hedge funds borrowing in bilateral and sponsored DVP repo, with the Fed's floor and ceiling above and BNY, FICC and Fedwire below",
+    bands: [
+      { x: 6, y: 0, w: 238, h: 548, t: "Cash lenders" },
+      { x: 286, y: 0, w: 238, h: 548, t: "General collateral" },
+      { x: 576, y: 0, w: 238, h: 548, t: "Dealers" },
+      { x: 866, y: 0, w: 238, h: 548, t: "Specific collateral" },
+      { x: 1156, y: 0, w: 238, h: 548, t: "Cash borrowers" },
+      { y: 556, h: 108, t: "Plumbing" }
+    ],
+    nodes: NODES, edges: EDGES, details: DETAILS, stories: STORIES,
+    storyOrder: ["legs", "book", "lever", "squeeze"]
+  });
+})();
+</script>
+</body>
+</html>

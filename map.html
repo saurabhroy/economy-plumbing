@@ -64,6 +64,28 @@
 
 <div class="wrapw" style="max-width:1100px">
 <article class="prose" style="max-width:none">
+<h2 id="plumbing">Zoom in: the plumbing under the money markets</h2>
+<p class="lead-in">The repo box in the middle of the map above hides a whole machine. Every night, trillions of dollars move from money funds, banks and Home Loan Banks, through a handful of venues, to dealers, foreign banks and hedge funds, and back again the next morning. This second map opens it up: where the overnight cash comes from, where it's lent, who stands in the middle, who uses it, and the four rates the Fed sets around all of it.</p>
+<div class="cm-read">
+  <div><span class="n">Columns 1 to 4</span><b>Cash to lend, to cash used</b><p>Lenders (1) put cash into one of a few overnight markets (2). Dealers and foreign banks (3) borrow it and lend it on to whoever uses it (4): mostly hedge funds holding Treasuries, and dollar borrowers abroad.</p></div>
+  <div><span class="n">Top row</span><b>The corridor</b><p>The Fed's floor (3.75%), interest on reserves (3.90%) and ceiling (4.00%) bound every private rate. The Treasury's cash account and the balance-sheet rules decide how much cash is in the pipes.</p></div>
+  <div><span class="n">Bottom row</span><b>Clearing and settlement</b><p>BNY, FICC, Fedwire and CLS don't lend. They hold the collateral, guarantee the trades and move the money, so their arrows are dashed.</p></div>
+  <div><span class="n">Stories</span><b>Five ways the cash moves</b><p>Play a story to follow one chain step by step: a saver's money fund financing a hedge fund, the Fed's floor and ceiling, tax day, the fed funds market today, and dollars for the rest of the world.</p></div>
+</div>
+</article>
+</div>
+
+<div id="pmap" class="wide"></div>
+
+<div class="wrapw" style="max-width:1100px">
+<article class="prose" style="max-width:none">
+<p>Each part of this map has its own chapter in <a href="index.html#chapters">Part 6, The plumbing</a>: <a href="learn/money-markets.html">money markets and the rate hierarchy</a>, <a href="learn/repo.html">how the repo market works</a>, <a href="learn/clearing.html">central clearing</a>, <a href="learn/basis-trade.html">hedge funds and the basis trade</a>, <a href="learn/backstops.html">the Fed's backstops and the Treasury's cash</a>, <a href="learn/offshore-dollar.html">the offshore dollar</a> and <a href="learn/bank-rules.html">the bank rules that shape it all</a>. Figures are as of late November 2026.</p>
+<details class="pm-words"><summary>Every box on the plumbing map, in words</summary><div id="pmapIndex"></div></details>
+</article>
+</div>
+
+<div class="wrapw" style="max-width:1100px">
+<article class="prose" style="max-width:none">
 
 <h2 id="faq">Questions people ask about this map</h2>
 <div class="qa">
@@ -83,6 +105,7 @@
   <li><b>Private equity and venture capital.</b> They buy whole companies or stakes in startups; the money comes from the same pensions, endowments and wealthy families that fund hedge funds and private credit.</li>
   <li><b>Credit unions, brokers and fintech apps.</b> Credit unions are member-owned banks (insured by the NCUA). Brokers and apps such as Robinhood are access points: they pass your order to the markets in column 3.</li>
   <li><b>Cryptocurrencies other than stablecoins.</b> Bitcoin and similar tokens aren't anyone's IOU and fund no borrower: <a href="learn/money.html">What money is</a>.</li>
+  <li><b>The plumbing of the money markets.</b> Where the overnight cash in the repo box comes from and goes: the <a href="#plumbing">plumbing map</a> on this page, and <a href="index.html#chapters">Part 6 of the guide</a>.</li>
   <li><b>Municipal bonds.</b> States and cities borrow about $4 trillion this way; it works like the Treasury market on a smaller scale.</li>
   <li><b>Who owns what in detail.</b> The Fed's Financial Accounts of the United States (the "Z.1" release) tracks every sector's assets and debts each quarter.</li>
 </ul>
@@ -281,7 +304,7 @@
       more: "banks", html: "<p>About 4,400 US banks and savings institutions hold around $24 trillion of assets. Banks are the only middlemen whose IOUs (deposits) are themselves money, and the only ones that create money when they lend.</p><p>They earn the difference between what they pay on deposits and what they earn on loans and bonds. That is also their weakness: deposits can leave in a day, loans take years to repay, which is why runs happen and why the FDIC exists.</p>" },
     mmf: { kind: "Funds", what: "Mutual funds that hold only very short, very safe IOUs and aim to keep shares at $1.",
       who: [["box", "Fund managers", "Fidelity, Vanguard, Schwab, BlackRock, JPMorgan"], ["bond", "Government funds", "hold Treasury bills, repo and cash"], ["doc", "Prime funds", "also hold commercial paper and bank IOUs"]],
-      more: "banks", html: "<p>Money market funds held more than $7.5 trillion at the end of 2025 (Investment Company Institute). They pay close to the Fed's rate because they invest in bills and overnight repo.</p><p>They're the main cash lenders behind three other boxes: Treasury bills, commercial paper and repo. In 2008 and March 2020, runs on prime funds froze the commercial paper market and the Fed had to step in.</p><div class='mixup'><strong>Common mix-up</strong>A money market <i>fund</i> isn't a money market <i>account</i>. The account is a bank deposit and is FDIC-insured; the fund is an investment and isn't.</div>" },
+      more: "money-markets", html: "<p>Money market funds held more than $7.5 trillion at the end of 2025 (Investment Company Institute). They pay close to the Fed's rate because they invest in bills and overnight repo.</p><p>They're the main cash lenders behind three other boxes: Treasury bills, commercial paper and repo. In 2008 and March 2020, runs on prime funds froze the commercial paper market and the Fed had to step in.</p><div class='mixup'><strong>Common mix-up</strong>A money market <i>fund</i> isn't a money market <i>account</i>. The account is a bank deposit and is FDIC-insured; the fund is an investment and isn't.</div>" },
     funds: { kind: "Funds", what: "Pools of savers' money run by an asset manager, each share a slice of everything the fund owns.",
       who: [["box", "Asset managers", "Vanguard, BlackRock (iShares), Fidelity, State Street"], ["chart", "Index funds", "buy every stock or bond in an index"], ["person", "Active funds", "managers pick what to buy"]],
       more: "stocks", html: "<p>A mutual fund prices once a day; an ETF (exchange-traded fund) trades on an exchange all day like a stock. Either way the fund owns the shares or bonds, and you own a slice of the fund.</p><p>The fund manager doesn't own your money and can't lend it out; it's held by a custodian (bottom row) on the fund's behalf.</p>" },
@@ -326,7 +349,7 @@
       more: "wall-street", html: "<p>Most US mortgage bonds are guaranteed by Fannie, Freddie or Ginnie, so investors face little default risk. Their main risk is that homeowners refinance when rates fall, returning money early.</p><p>Bonds without that guarantee (\"private-label\") were the ones sliced into tranches and rated AAA before 2008; many failed when house prices fell.</p>" },
     repo: { kind: "Loans", what: "Very short loans, usually overnight, where the borrower hands over securities as collateral.",
       who: [["coins", "Cash lenders", "money market funds, banks, the Fed (in a pinch)"], ["exchange", "Borrowers", "dealers and hedge funds"], ["vault", "Platforms", "BNY's tri-party service; DTCC's FICC clears a large share"]],
-      more: "fed", html: "<p>The borrower gets cash, and the lender holds the securities until the loan is repaid, usually the next morning, with a little interest. Legally it's written as a sale with a promise to buy the securities back. About <b>$13 trillion</b> is outstanding on a typical day (Office of Financial Research, 2026 estimates).</p><p>When repo seized up in September 2019 and March 2020, rates spiked and the Fed stepped in. Its standing repo facility now offers cash to dealers every day.</p>" },
+      more: "repo", html: "<p>The borrower gets cash, and the lender holds the securities until the loan is repaid, usually the next morning, with a little interest. Legally it's written as a sale with a promise to buy the securities back. About <b>$13 trillion</b> is outstanding on a typical day (Office of Financial Research, 2026 estimates).</p><p>When repo seized up in September 2019 and March 2020, rates spiked and the Fed stepped in. Its standing repo facility now offers cash to dealers every day.</p>" },
     cds: { kind: "Derivative contract", what: "A contract between two sides: one pays a yearly premium, the other pays out if a named borrower defaults.", whatIcon: "umbrella",
       who: [["chart", "Protection buyers", "bondholders, banks hedging loans, hedge funds betting on default"], ["bank", "Protection sellers", "mostly big dealer banks"], ["gear", "Clearinghouse", "ICE Clear Credit clears most standard contracts"], ["doc", "Rulebook", "ISDA documents; a committee decides whether a default has happened"]],
       more: "wall-street#derivatives", moreText: "How credit default swaps work", html:
@@ -346,7 +369,7 @@
       more: "your-money", html: "<p>The same family can be on both sides of this map: saving in a 401(k) (column 1) while paying a mortgage (column 4). Their monthly payments flow back to the bank or, through a servicer, to mortgage bondholders.</p>" },
     lev: { kind: "Borrowers in repo", what: "Dealer banks and hedge funds borrowing cash overnight to hold securities.",
       who: [["bank", "Dealers", "the big banks' trading arms, which hold Treasuries for clients"], ["chart", "Hedge funds", "the basis trade and other leveraged bets"]],
-      more: "fed", html: "<p><b>Example:</b> a hedge fund buys $1 billion of Treasuries with $20 million of its own money and borrows the rest overnight in repo, rolling the loan every day. A small price move is a big gain or loss on its $20 million.</p><p>These are the same firms as the dealers and hedge funds elsewhere on the map, shown here in their role as borrowers.</p>" },
+      more: "basis-trade", html: "<p><b>Example:</b> a hedge fund buys $1 billion of Treasuries with $20 million of its own money and borrows the rest overnight in repo, rolling the loan every day. A small price move is a big gain or loss on its $20 million.</p><p>These are the same firms as the dealers and hedge funds elsewhere on the map, shown here in their role as borrowers.</p>" },
     sellers: { kind: "Risk takers", what: "Firms that collect premiums for taking on someone else's risk of loss.",
       who: [["bank", "Dealer banks", "JPMorgan, Goldman Sachs, Morgan Stanley, Citi, BofA"], ["umbrella", "Before 2008: AIG", "sold protection on about $440 billion of debt without enough collateral"]],
       more: "crises", html: "<p>Protection sellers earn steady premiums, until a default makes them pay out at once. That's why clearinghouses now demand collateral (margin) from both sides every day.</p><p>In 2008 AIG couldn't meet its collateral calls, and the Fed and Treasury committed up to $182 billion to rescue it, because its failure would have left banks worldwide suddenly unprotected.</p>" },
@@ -361,7 +384,7 @@
       more: "stocks", html: "<p>Exchanges are for-profit companies that earn fees on trading and data. They match orders but don't own what's traded. Many stock trades now happen off-exchange, with market makers or in private venues.</p>" },
     clear: { kind: "Plumbing", what: "Companies that step between buyer and seller so that each side's trade goes through even if the other fails.",
       who: [["gear", "DTCC", "clears and settles US stocks and bonds; its FICC unit clears Treasuries and repo"], ["chart", "CME Clearing and ICE Clear", "futures, credit default swaps"], ["globe", "LCH", "London-based; clears most interest rate swaps"], ["doc", "Options Clearing Corporation", "clears all US-listed stock options"]],
-      more: "stocks", html: "<p>A clearinghouse becomes the buyer to every seller and the seller to every buyer, and collects collateral (margin) from both sides every day. After 2008, rules pushed most standard derivatives into clearinghouses. An SEC rule requires most Treasury trades to be centrally cleared starting at the end of 2026, and Treasury repo from mid-2027.</p>" },
+      more: "clearing", html: "<p>A clearinghouse becomes the buyer to every seller and the seller to every buyer, and collects collateral (margin) from both sides every day. After 2008, rules pushed most standard derivatives into clearinghouses. An SEC rule requires most Treasury trades to be centrally cleared starting at the end of 2026, and Treasury repo from mid-2027.</p>" },
     pay: { kind: "Plumbing", what: "The networks that actually move money between bank accounts.",
       who: [["central", "Fedwire Funds", "the Fed's system for large, final, same-second payments between banks"], ["network", "ACH", "batch payments: paychecks, bills (run by the Fed and The Clearing House)"], ["clock", "FedNow and RTP", "instant payments, any time"], ["card", "Card networks", "Visa and Mastercard; they route payments, banks lend the money"]],
       more: "banks", html: "<p>Every green arrow on this map ends up as a payment between banks, settled by moving reserves between their accounts at the Fed. CHIPS, run by the big banks, handles most large international dollar payments.</p>" },
@@ -468,6 +491,263 @@
     host.scrollIntoView({ behavior: "smooth", block: "start" });
     setTimeout(function () { g.dispatchEvent(new MouseEvent("click", { bubbles: true })); }, 350);
   });
+})();
+</script>
+<script>
+(function () {
+  "use strict";
+  // The plumbing map: where overnight dollars come from, where they're lent, who stands in the middle and who uses them.
+  // Same grid as the complete map: four columns, six rows, a top band (the Fed and the Treasury) and a bottom band (settlement).
+  var COL = { S: 24, I: 340, M: 720, B: 1130 }, CW = { S: 220, I: 250, M: 250, B: 276 };
+  function R(k) { return 330 + (k - 1) * 112; }
+  var RH = 92;
+  function cell(c, k, extra) { var n = { x: COL[c], y: R(k), w: CW[c], h: RH }; for (var p in extra) n[p] = extra[p]; return n; }
+  function span(c, k1, k2, extra) { var n = cell(c, k1, extra); n.h = R(k2) + RH - R(k1); return n; }
+  var BOTY = 1056, BOTH = 92;
+
+  var BANDS = [
+    { y: 6, h: 250, t: "The Fed, the Treasury and the rules" },
+    { x: 8, y: 262, w: 252, h: 744, t: "1 · Who has cash to lend" },
+    { x: 324, y: 262, w: 282, h: 744, t: "2 · Where it's lent overnight" },
+    { x: 704, y: 262, w: 282, h: 744, t: "3 · The middlemen" },
+    { x: 1114, y: 262, w: 308, h: 744, t: "4 · Who uses the money" },
+    { y: 1014, h: 150, t: "Underneath: where the trades clear and settle" }
+  ];
+
+  var NODES = {
+    // Top band
+    tga:     { x: 24,   y: 62, w: 250, h: 118, k: "actor", icon: "treasury", t: "Treasury's cash (TGA)", s: ["The government's checking", "account at the Fed: about", "$1 trillion in late 2026"] },
+    fed:     { x: 330,  y: 22, w: 500, h: 222, k: "fed", t: "Federal Reserve", s: ["Sets the corridor every overnight", "dollar rate trades inside"],
+               rates: [["Standing repo and discount window (ceiling)", "4.00%"], ["Interest on reserve balances (IORB)", "3.90%"], ["Effective fed funds rate", "about 3.88%"], ["Overnight reverse repo (floor)", "3.75%"]] },
+    regs:    { x: 1160, y: 62, w: 246, h: 118, k: "actor", icon: "scales", t: "Balance-sheet rules", s: ["Leverage, liquidity and", "G-SIB rules, plus the SEC's", "Treasury clearing mandate"] },
+    world:   { x: 870,  y: 62, w: 250, h: 118, k: "world", icon: "globe", t: "Fed lines for the world", s: ["Swap lines with five central", "banks; FIMA repo for other", "official dollar holders"] },
+    // 1 Cash to lend
+    banksR:  cell("S", 1, { k: "actor", icon: "bank", t: "Banks with reserves", s: ["About $3 trillion parked", "at the Fed earning IORB"] }),
+    mmf:     cell("S", 2, { k: "actor", icon: "coins", t: "Money market funds", s: ["The biggest overnight", "lenders of cash"] }),
+    others:  cell("S", 3, { k: "actor", icon: "briefcase", t: "Other cash pools", s: ["Securities lenders, companies,", "states, sovereign funds"] }),
+    fhlb:    cell("S", 4, { k: "actor", icon: "house", t: "Home Loan Banks", s: ["Government-sponsored lenders", "with Fed accounts but no IORB"] }),
+    // 2 Where it's lent
+    cleared: cell("I", 1, { k: "pipe", icon: "gear", t: "Cleared repo (FICC)", s: ["Dealer-to-dealer GCF and DVP,", "plus sponsored client repo"] }),
+    tri:     cell("I", 2, { k: "pipe", icon: "lock", t: "Triparty repo", s: ["Cash against a basket of", "Treasuries, on BNY's books"] }),
+    ffm:     cell("I", 4, { k: "pipe", icon: "network", t: "Fed funds market", s: ["Unsecured overnight loans of", "reserves: under $100B a day"] }),
+    cdcp:    cell("I", 5, { k: "security", icon: "doc", t: "CDs & commercial paper", s: ["Short IOUs that banks,", "many foreign, sell to funds"] }),
+    fxs:     cell("I", 6, { k: "world", icon: "swap", t: "FX swaps", s: ["Swap another currency for", "dollars: a currency repo"] }),
+    // 3 Middlemen
+    dealers: span("M", 1, 2, { k: "actor", icon: "exchange", big: "exchange", t: "Dealers", s: ["Borrow cash cheaply from", "money funds and lend it on", "at a few basis points more:", "a matched book"] }),
+    fbo:     cell("M", 4, { k: "actor", icon: "bank", t: "Foreign bank branches", s: ["Borrow fed funds, hold the", "reserves at the Fed for IORB"] }),
+    offbanks: span("M", 5, 6, { k: "world", icon: "globe", t: "Banks abroad", s: ["Japanese, European and", "other banks that lend", "dollars they must borrow"] }),
+    // 4 Who uses it
+    hf:      cell("B", 1, { k: "actor", icon: "chart", t: "Hedge funds", s: ["Borrow to hold Treasuries in", "basis and relative-value trades"] }),
+    ust:     cell("B", 2, { k: "security", icon: "bond", t: "Treasury notes & bonds", s: ["The collateral behind repo;", "more issuance, more borrowing"] }),
+    users:   span("B", 5, 6, { k: "world", icon: "factory", t: "Dollar users abroad", s: ["Companies with dollar debts,", "insurers hedging US bonds,", "importers paying in dollars"] }),
+    // Bottom band
+    bny:     { x: 24,   y: BOTY, w: 300, h: BOTH, k: "pipe", icon: "vault", t: "BNY", s: ["The only triparty agent: holds", "the cash and collateral boxes"] },
+    ficc:    { x: 372,  y: BOTY, w: 300, h: BOTH, k: "pipe", icon: "gear", t: "FICC (part of DTCC)", s: ["The clearinghouse for Treasury", "trades and repo"] },
+    fedwire: { x: 720,  y: BOTY, w: 300, h: BOTH, k: "pipe", icon: "server", t: "Fedwire", s: ["Moves reserves and Treasury", "securities between accounts"] },
+    cls:     { x: 1100, y: BOTY, w: 300, h: BOTH, k: "pipe", icon: "network", t: "CLS", s: ["Settles both legs of most", "currency trades at once"] }
+  };
+
+  function aim(a, b) { var A = NODES[a], B = NODES[b]; var o = ((B.y + B.h / 2) - (A.y + A.h / 2)) / A.h; return Math.max(-0.46, Math.min(0.46, o)); }
+  function h(a, b, lab, say, extra) { var e = { id: a + "-" + b, a: a, b: b, k: "money", fs: "right", ts: "left", fo: aim(a, b), l: lab, say: say }; for (var p in extra) e[p] = extra[p]; return e; }
+
+  var EDGES = [
+    // The Fed's corridor
+    { id: "fed-banksR", a: "fed", b: "banksR", k: "money", fs: "bottom", ts: "top", fo: -0.4, to: 0.18, l: "pays 3.90%\non reserves", lt: 0.5, ldx: -58,
+      say: "The Fed pays banks 3.90% on the reserves they keep in their Fed accounts (IORB). No bank should lend overnight for much less than it can earn risk-free at the Fed, so IORB is the main steering wheel for every overnight rate." },
+    { id: "mmf-fed", a: "mmf", b: "fed", k: "money", fs: "right", ts: "bottom", fo: -0.36, to: -0.47, curve: 50, l: "reverse repo\nat 3.75%", lt: 0.86, ldx: -26,
+      say: "Money funds can't hold reserves, so the Fed lets them lend to it overnight through the reverse repo facility (ON RRP) at 3.75%. That sets a floor under repo rates. With private repo paying more, balances have mostly been near zero since late 2025, apart from spikes at quarter- and year-ends." },
+    { id: "fed-dealers", a: "fed", b: "dealers", k: "money", fs: "bottom", ts: "top", fo: 0.34, to: -0.1, l: "standing repo\nat 4.00%", lt: 0.5,
+      say: "If private repo gets more expensive than 4.00%, dealers and banks can borrow from the Fed's standing repo operations instead, against Treasuries and agency securities. That caps the top of the range. Banks can also use the discount window at the same rate." },
+    { id: "banksR-tga", a: "banksR", b: "tga", k: "money", fs: "top", ts: "bottom", fo: -0.28, to: -0.1, l: "taxes and bond\npurchases", lt: 0.45, ldx: -2,
+      say: "When people pay taxes or investors pay for new Treasuries, money leaves bank accounts and lands in the TGA at the Fed, and bank reserves fall by the same amount. When the Treasury spends, the reserves come back. Big TGA swings can tighten or loosen the whole repo market." },
+    { id: "regs-dealers", a: "regs", b: "dealers", k: "infl", fs: "bottom", ts: "top", fo: -0.44, to: 0.4, l: "limit how big\ntheir books get", lt: 0.5,
+      say: "Leverage, liquidity and G-SIB rules charge a dealer for every dollar on its balance sheet, even a riskless repo. That caps how much cash dealers can pass along, especially at quarter-ends. The SEC's clearing mandate pushes Treasury trades and repo into FICC, where offsetting trades can be netted." },
+    { id: "world-offbanks", a: "world", b: "offbanks", k: "fx", fs: "bottom", ts: "right", fo: 0.42, to: -0.3, curve: 110, l: "swap lines:\ndollars in a panic", lt: 0.62, ldx: 0,
+      say: "In a dollar shortage, the Fed lends dollars to the ECB, the Bank of Japan, the Bank of England, the Swiss National Bank and the Bank of Canada, which lend them on to their own banks. Other central banks can borrow against their Treasuries through the FIMA repo facility instead of selling them." },
+    // Cash lenders into the venues
+    h("banksR", "cleared", "lend when\nrepo pays more", "Banks lend reserves into repo only when repo pays more than the 3.90% they earn at the Fed, after the balance-sheet cost. When repo rates rise above IORB, banks' spare reserves flow in and pull rates back down; when reserves are scarce, they don't.", { ldx: 0 }),
+    h("mmf", "cleared", "sponsored\nrepo", "A growing share of money fund repo now goes through FICC as sponsored repo: a dealer sponsors the fund into the clearinghouse. Money funds' cleared repo topped $1 trillion in 2026, over half of their Treasury repo.", { fo: -0.3, to: 0.3, ldx: 0 }),
+    h("mmf", "tri", "lend cash\novernight", "Government money funds lend most of their cash in triparty repo: they hand cash to a dealer and receive a basket of Treasuries, all held on BNY's books. It's the main way a saver's money fund balance ends up financing the Treasury market."),
+    h("others", "tri", "lend cash", "Securities lenders reinvesting cash collateral, companies' treasurers, state and local governments and sovereign wealth funds also lend through triparty, usually at slightly better rates than the Fed's floor.", { to: 0.25 }),
+    h("fhlb", "ffm", "lend reserves\novernight", "The Federal Home Loan Banks have accounts at the Fed but aren't paid interest on reserves. So they lend their spare cash overnight, mostly to foreign banks, in the fed funds market. They're most of what's left of it."),
+    h("mmf", "cdcp", "prime funds\nbuy CDs", "Prime money funds, which can take some credit risk, buy certificates of deposit and commercial paper issued by banks, many of them foreign banks raising dollars to lend abroad.", { fo: 0.4, to: -0.3, curve: 70, ldx: 0, lt: 0.86 }),
+    // Venues to the middlemen
+    { id: "dealers-cleared", a: "dealers", b: "cleared", k: "money", both: true, fs: "left", ts: "right", fo: -0.36, to: 0, l: "lend to and\nborrow from\neach other", lt: 0.5,
+      say: "Dealers and banks lend cash to each other in FICC's GCF and DVP repo services, with FICC guaranteeing both sides. Because FICC stands in the middle, a dealer can net what it borrows against what it lends, which saves balance-sheet space." },
+    h("tri", "dealers", "dealers borrow\nthe cash", "Dealers are the borrowers in triparty: they raise cash against the Treasuries they own or have financed for clients. The average overnight rate here is published every morning as the TGCR, and it feeds into SOFR.", { fs: "right", ts: "left", fo: 0, to: 0.22 }),
+    h("ffm", "fbo", "borrow at\nabout 3.88%", "Foreign banks' US branches borrow the Home Loan Banks' cash a hair below IORB, then leave it at the Fed earning 3.90%: a tiny, nearly riskless spread. That trade is now most of the fed funds market, and it sets the effective fed funds rate, the Fed's headline number."),
+    h("cdcp", "offbanks", "dollars for\nbanks abroad", "Money raised through CDs and commercial paper, often through New York branches, funds foreign banks' dollar lending abroad. This is the modern face of the eurodollar market.", { to: -0.2 }),
+    { id: "dealers-fxs", a: "dealers", b: "fxs", k: "fx", fs: "left", ts: "right", fo: 0.42, to: -0.1, curve: 60, l: "lend dollars\nfor yen or euros", lt: 0.3, ldx: 0,
+      say: "US banks and dealers, funded in repo, lend dollars in FX swaps: they take yen, euros or another currency today and swap back later at a set price. The extra a borrower pays over US rates shows up as the cross-currency basis." },
+    { id: "fxs-offbanks", a: "fxs", b: "offbanks", k: "fx", fs: "right", ts: "left", fo: 0, to: 0.24, l: "swap their currency\nfor dollars", lt: 0.5,
+      say: "Banks abroad that lend dollars, but don't take dollar deposits, raise them in FX swaps, often for one to three months. Foreign exchange swaps carry about $4 trillion of trading a day worldwide." },
+    // Middlemen to users
+    h("dealers", "hf", "sponsored or\nbilateral repo", "Dealers lend the cash on to hedge funds at a few basis points more, either uncleared (bilateral repo, with tiny or zero haircuts) or through FICC as sponsored repo. Hedge funds borrowed about $3 trillion in repo by late 2025.", { fo: -0.3 }),
+    { id: "hf-ust", a: "hf", b: "ust", k: "money", fs: "bottom", ts: "top", fo: 0, to: 0, l: "buy Treasuries", lt: 0.5,
+      say: "With the borrowed cash, hedge funds buy Treasury notes and bonds, pledge them back as collateral, and hedge them with futures or swaps. They held about $2.15 trillion of physical Treasuries in September 2025, roughly 8.5% of the privately held market." },
+    { id: "dealers-ust", a: "dealers", b: "ust", k: "money", fs: "right", ts: "left", fo: 0.34, to: 0, l: "finance their\nown inventory", lt: 0.5,
+      say: "Dealers also borrow in repo to carry their own Treasury inventory, including what they buy at auctions. More note and bond issuance means more securities to finance, which pushes repo rates up." },
+    h("offbanks", "users", "lend dollars", "Banks abroad lend those dollars to companies, trade financiers and investors outside the US: borrowers whose debts are in dollars even though they never touch a US bank.", { fo: 0, to: 0 }),
+    // Plumbing underneath
+    { id: "bny-tri", a: "bny", b: "tri", k: "infl", fs: "top", ts: "left", fo: 0.38, to: 0.3, curve: 90, 
+      say: "BNY is the only triparty agent. It holds the cash and the collateral, picks which Treasuries go into each loan, values them daily and unwinds the trades each afternoon. No money moves to BNY as such; it keeps the books." },
+    { id: "ficc-cleared", a: "ficc", b: "cleared", k: "infl", fs: "top", ts: "right", fo: 0.42, to: 0.36, curve: 80, 
+      say: "FICC, part of DTCC, becomes the buyer to every seller and the lender to every borrower in cleared repo. It collects margin, nets each member's trades into one obligation, and covers losses if a member defaults." },
+    { id: "fedwire-fbo", a: "fedwire", b: "fbo", k: "infl", fs: "top", ts: "right", fo: 0.44, to: 0.3, curve: 70, 
+      say: "Fed funds loans, bilateral repo and Treasury deliveries all settle over Fedwire, the Fed's own system, which moves reserves and book-entry Treasuries between accounts at the same instant." },
+    { id: "cls-offbanks", a: "cls", b: "offbanks", k: "infl", fs: "top", ts: "right", fo: -0.3, to: 0.34, curve: 70, 
+      say: "CLS settles both legs of most big currency trades at the same moment, so neither side can pay and then fail to receive. It removed the risk that sank Herstatt Bank in 1974." }
+  ];
+
+  var DETAILS = {
+    tga: { kind: "Government account", what: "The US Treasury's checking account, held at the Federal Reserve rather than at a private bank.", whatIcon: "treasury", more: "backstops#tga",
+      who: [["treasury", "Treasury's Office of Fiscal Projections", "forecasts flows and sets the cash balance"], ["central", "New York Fed", "keeps the account and acts as the Treasury's fiscal agent"]],
+      html: "<p>Taxes, auction proceeds and fees flow in; benefit payments, salaries, contracts and interest flow out, millions of times a day. The Treasury aims to keep roughly a week of outflows on hand, so the balance swings by hundreds of billions around tax dates and big auction settlements.</p><p>Every dollar that enters the TGA leaves the banking system's reserves, and every dollar spent returns. That makes the TGA one of the biggest drivers of day-to-day liquidity in the repo market. The Treasury can't earn interest on it, and it's studying whether to lend some of the excess in repo.</p>" },
+    fed: { kind: "Central bank", what: "The Fed doesn't lend in these markets every day. It sets the prices at the edges, a corridor of administered rates that private rates trade inside.", whatIcon: "central", more: "money-markets#corridor",
+      who: [["people", "FOMC", "sets the target range for the fed funds rate"], ["bank", "New York Fed's trading desk", "runs the reverse repo, standing repo and bill purchases"]],
+      html: "<p>The four numbers on the box are the guardrails. The <b>floor</b> is what money funds earn lending to the Fed (3.75%). Banks earn <b>IORB</b> on reserves (3.90%). The <b>ceiling</b> is where dealers and banks can borrow from the Fed (4.00%). Everything private, from SOFR to fed funds, normally trades between floor and ceiling, and usually just under IORB.</p><p>The Fed also shapes the plumbing through its balance sheet. Buying bills adds reserves and takes bills away from money funds, which pushes their cash into repo. It bought bills from December 2025 to keep reserves ample, and paused new purchases in the autumn of 2026.</p>" },
+    regs: { kind: "Rules", what: "Regulators don't lend or borrow here, but their rules decide how much room dealers have to.", whatIcon: "scales", more: "bank-rules",
+      who: [["scales", "Fed, OCC and FDIC", "bank capital, leverage and liquidity rules"], ["shield", "SEC", "the Treasury clearing mandate and broker-dealer rules"]],
+      html: "<p>The <b>supplementary leverage ratio</b> requires capital against every asset, however safe, so a riskless repo still costs a dealer. The <b>G-SIB surcharge</b> grows with a bank's size and complexity at year-end, which is why balance sheets shrink every December. <b>Liquidity rules</b> make banks hold reserves and Treasuries they might otherwise lend.</p><p>The SEC's clearing mandate requires most Treasury cash trades to be centrally cleared by December 31, 2026, and most Treasury repo by June 30, 2027.</p>" },
+    world: { kind: "Central bank facilities", what: "The Fed's two ways of lending dollars outside the United States.", whatIcon: "globe", more: "offshore-dollar#backstops",
+      who: [["central", "Standing swap lines", "ECB, Bank of Japan, Bank of England, Swiss National Bank, Bank of Canada"], ["vault", "FIMA repo facility", "most other central banks with Treasuries at the New York Fed"]],
+      html: "<p>A <b>swap line</b> gives a foreign central bank dollars in exchange for its own currency, at the overnight index swap rate plus 0.25 points; it then lends the dollars to its banks. The <b>FIMA repo facility</b> lets a central bank borrow dollars against its Treasuries, so it doesn't have to sell them into a falling market.</p>" },
+    banksR: { kind: "Banks", what: "Reserves are the money banks hold in their accounts at the Fed, and the only money banks use to pay each other.", whatIcon: "bank", more: "money-markets#reserves",
+      who: [["bank", "Large US banks", "hold most reserves, partly to meet liquidity rules"], ["globe", "Foreign banks' branches", "hold reserves too, partly from fed funds arbitrage"]],
+      html: "<p>There were about $3 trillion of reserves in 2026. Banks can leave them at the Fed for 3.90% or lend them out. They lend in repo when it pays more than IORB after the balance-sheet cost of the extra loan, which is why spare reserves act as a shock absorber when repo rates rise.</p><p>How many reserves are \"ample\" is one of the biggest questions in the plumbing. In September 2019 they ran short, and overnight repo rates jumped to 5.25% for a day.</p>" },
+    mmf: { kind: "Funds", what: "Government money market funds pool savers' cash and lend it out overnight, mostly in repo and Treasury bills.", whatIcon: "coins", more: "repo#triparty",
+      who: [["coins", "Government funds", "invest only in Treasuries, agency debt and repo backed by them"], ["doc", "Prime funds", "can also buy bank CDs and commercial paper"]],
+      html: "<p>Money funds are the biggest cash lenders in the system. They choose between Treasury bills, private repo and the Fed's reverse repo, whichever pays most. When the Treasury issues more bills, funds buy them and lend less in repo; when bills are scarce, more cash goes to repo.</p>" },
+    others: { kind: "Cash lenders", what: "Everyone else with large amounts of cash to park for a night.", whatIcon: "briefcase", more: "repo#triparty",
+      who: [["briefcase", "Securities lenders", "reinvest the cash they receive when they lend out stocks and bonds"], ["factory", "Corporate treasurers", "park operating cash"], ["globe", "Sovereign funds and central banks", "invest dollar reserves overnight"]] },
+    fhlb: { kind: "Government-sponsored lenders", what: "The 11 Federal Home Loan Banks lend to member banks and insurers. They raise money cheaply with government-sponsored debt and keep large cash buffers.", whatIcon: "house", more: "money-markets#fed-funds",
+      who: [["house", "FHLB System", "11 regional banks owned by their members"], ["bank", "Members", "banks, credit unions and insurers that borrow advances"]],
+      html: "<p>Because they aren't paid interest on reserves, the Home Loan Banks put their spare cash to work every day: in repo in the morning, and in fed funds later in the day. When repo pays more, their cash shifts there, which is one way repo stress can leak into the fed funds rate.</p>" },
+    cleared: { kind: "Market segment", what: "Repo in which FICC, the clearinghouse, stands between the two sides.", whatIcon: "gear", more: "clearing",
+      who: [["gear", "GCF Repo", "dealer-to-dealer general collateral, settled on BNY's platform"], ["network", "DVP Repo", "dealer-to-dealer trades in specific securities, over Fedwire"], ["people", "Sponsored repo", "money funds and hedge funds brought in by a dealer"]],
+      html: "<p>Clearing lets a dealer net its repo borrowing against its repo lending with the same counterparty (FICC), which can shrink its balance sheet a lot. That's why cleared repo has been growing fast, and why the SEC's mandate will push most remaining Treasury repo here by mid-2027.</p>" },
+    tri: { kind: "Market segment", what: "The main repo market for simply lending cash. The lender takes any Treasury from an agreed basket, called general collateral.", whatIcon: "lock", more: "repo#triparty",
+      who: [["coins", "Lenders", "money funds, securities lenders, companies"], ["exchange", "Borrowers", "the largest dealers"], ["vault", "Agent", "BNY, which holds both sides' assets"]],
+      html: "<p>Triparty handled about $1.5 trillion a day in 2026. Its average overnight rate, the TGCR, is one of the Fed's benchmarks, and the floor of SOFR. The Fed's own reverse repo facility runs on the same platform.</p>" },
+    ffm: { kind: "Market", what: "Overnight loans of reserves between banks and a few other institutions, with no collateral. Its average rate is the Fed's policy target.", whatIcon: "network", more: "money-markets#fed-funds",
+      who: [["house", "Lenders", "mostly the Federal Home Loan Banks"], ["bank", "Borrowers", "mostly foreign banks' US branches"]],
+      html: "<p>Before 2008, banks short of reserves borrowed here from banks with too many, and the Fed steered the rate by adding or draining reserves. With reserves now plentiful, few US banks need to borrow, and daily volume has shrunk to under $100 billion. The Fed still targets this rate, but the action has moved to repo.</p>" },
+    cdcp: { kind: "Securities", what: "Certificates of deposit and commercial paper: unsecured IOUs of a few weeks to a few months.", whatIcon: "doc", more: "offshore-dollar#eurodollar",
+      who: [["bank", "Issuers", "banks, many of them Japanese, French, Canadian and Australian"], ["coins", "Buyers", "prime money funds and other cash investors"]] },
+    fxs: { kind: "Market", what: "Two currency trades in one: swap yen or euros for dollars today and swap back later at a price fixed now.", whatIcon: "swap", more: "offshore-dollar#fx-swaps",
+      who: [["bank", "Dollar lenders", "US banks and dealers, and foreign banks with spare dollars"], ["globe", "Dollar borrowers", "banks and insurers abroad, exporters, hedgers"]],
+      html: "<p>An FX swap works like a repo in which the collateral is another currency. Because the dollar side is a loan, it competes with every other dollar funding market, and in a panic its price spikes: the cross-currency basis.</p>" },
+    dealers: { kind: "Dealers", what: "Banks and broker-dealers that stand between cash lenders and borrowers, earning a small spread on each.", whatIcon: "exchange", more: "repo#matched-book",
+      who: [["bank", "Primary dealers", "about two dozen firms that trade directly with the New York Fed"], ["phone", "Prime brokers", "the dealer desks that finance hedge funds"]],
+      html: "<p>A dealer's repo desk runs a <b>matched book</b>: it borrows cash from money funds in triparty, lends it to hedge funds and other dealers in bilateral or cleared repo, and earns the difference, often just a few basis points. Its capacity depends on its balance sheet, which the leverage rules cap.</p>" },
+    fbo: { kind: "Banks", what: "The New York and other US branches of foreign banks.", whatIcon: "bank", more: "money-markets#fed-funds",
+      who: [["bank", "Japanese, Canadian and European banks", "among the biggest fed funds borrowers"]],
+      html: "<p>Foreign branches don't pay FDIC deposit-insurance fees, and some of their home rules are less binding on these balances, so borrowing fed funds just under IORB and holding the reserves at the Fed pays a little. They also borrow and lend dollars for their parent banks abroad.</p>" },
+    offbanks: { kind: "Banks abroad", what: "Banks outside the US that lend in dollars but don't have a dollar deposit base to fund it.", whatIcon: "globe", more: "offshore-dollar",
+      who: [["bank", "Japanese banks", "large dollar lenders, funded partly through FX swaps"], ["bank", "European and Canadian banks", "fund dollar lending through US branches and money funds"]],
+      html: "<p>This is the eurodollar system: dollars borrowed and lent outside US banking rules. It works smoothly until dollar funding dries up, when these banks are the first to be stranded, which is why the Fed's swap lines exist.</p>" },
+    hf: { kind: "Funds", what: "Hedge funds using leverage to profit from small price gaps between similar Treasuries, futures and swaps.", whatIcon: "chart", more: "basis-trade",
+      who: [["chart", "Relative-value funds", "the cash-futures basis, swap spreads, on-the-run versus off-the-run"], ["globe", "Mostly offshore", "much of the activity sits in Cayman-domiciled funds"]],
+      html: "<p>By September 2025 hedge funds had about $4 trillion of gross Treasury exposure and borrowed about $3 trillion in repo, more than double early 2023. The top 50 funds accounted for about 90% of the exposure.</p>" },
+    ust: { kind: "Securities", what: "Treasury notes and bonds: the collateral that most of the repo market is built on.", whatIcon: "bond", more: "basis-trade#supply",
+      html: "<p>Every Treasury that isn't held by a buy-and-hold investor has to be financed by someone, usually in repo. Research from the Fed finds that $100 billion of extra note and bond issuance raises triparty repo rates by about 4 basis points, and by much more when reserves are scarce.</p>" },
+    users: { kind: "Borrowers abroad", what: "The end users of offshore dollars.", whatIcon: "factory", more: "offshore-dollar",
+      who: [["factory", "Companies", "with dollar loans and bonds"], ["umbrella", "Insurers and pension funds", "that hedge their US bonds back to yen or euros"], ["ship", "Traders", "invoicing commodities and goods in dollars"]] },
+    bny: { kind: "Plumbing", what: "BNY (Bank of New York Mellon) is the clearing bank for most of the government securities market and the only triparty agent.", whatIcon: "vault", more: "repo#triparty" },
+    ficc: { kind: "Plumbing", what: "The Fixed Income Clearing Corporation, part of DTCC: the central counterparty for Treasury trades and repo.", whatIcon: "gear", more: "clearing",
+      html: "<p>FICC clears trillions of dollars a day. Because it becomes the counterparty to every member, its own failure is unthinkable, so it is supervised as a systemically important utility and holds members' margin against defaults.</p>" },
+    fedwire: { kind: "Plumbing", what: "The Fed's settlement systems: Fedwire Funds moves reserves, and Fedwire Securities moves book-entry Treasuries.", whatIcon: "server", more: "repo#intraday" },
+    cls: { kind: "Plumbing", what: "CLS Bank settles currency trades on a payment-versus-payment basis.", whatIcon: "network", more: "currency-markets" }
+  };
+
+  var STORIES = {
+    chain: { name: "From a money fund to a hedge fund", steps: [
+      { n: ["mmf"], e: [], t: "Start with a saver's money market fund. Every morning it has billions of dollars to lend until tomorrow." },
+      { n: ["mmf", "tri", "bny"], e: ["mmf-tri", "bny-tri"], t: "It lends in triparty repo. BNY moves the cash to a dealer's box and puts a basket of Treasuries in the fund's box. The fund doesn't care which Treasuries; it wants its cash back tomorrow with interest." },
+      { n: ["tri", "dealers"], e: ["tri-dealers"], t: "The dealer now has cash it borrowed at roughly the TGCR rate. Its repo desk runs a matched book: it will lend that cash on." },
+      { n: ["dealers", "hf"], e: ["dealers-hf"], t: "It lends to a hedge fund at a few basis points more, either bilaterally or as sponsored repo through FICC. The hedge fund pledges the specific Treasuries it wants to hold." },
+      { n: ["hf", "ust"], e: ["hf-ust"], t: "The hedge fund uses the cash to own Treasury notes and bonds, hedged with futures or swaps. One night's loan from a saver's fund is financing a leveraged position in government debt." },
+      { n: ["mmf", "tri", "dealers", "hf", "ust"], e: ["mmf-tri", "tri-dealers", "dealers-hf", "hf-ust"], t: "Tomorrow every leg unwinds and is usually rolled over again. If any link balks (the fund, the dealer's balance sheet, the hedge fund's margin), the whole chain has to find cash somewhere else." }
+    ] },
+    corridor: { name: "The Fed's floor and ceiling", steps: [
+      { n: ["fed"], e: [], t: "The Fed doesn't set repo rates directly. It sets four prices at the edges: a 3.75% floor, 3.90% on bank reserves, and a 4.00% ceiling." },
+      { n: ["fed", "mmf"], e: ["mmf-fed"], t: "Floor: if private borrowers offer money funds less than 3.75%, the funds lend to the Fed instead through the reverse repo facility. So repo rates rarely fall below it." },
+      { n: ["fed", "banksR", "cleared"], e: ["fed-banksR", "banksR-cleared"], t: "Middle: banks earn 3.90% on reserves. When repo rises above that, banks with spare reserves lend into repo and pull the rate back down." },
+      { n: ["fed", "dealers"], e: ["fed-dealers"], t: "Ceiling: if repo gets more expensive than 4.00%, dealers can borrow from the Fed's standing repo operations. In December 2025 the Fed renamed them, dropped the overall limit and urged dealers to use them without stigma." },
+      { n: ["fed", "mmf", "banksR", "dealers", "tri"], e: ["mmf-fed", "fed-banksR", "fed-dealers", "mmf-tri"], t: "Through 2026 SOFR averaged a few basis points below IORB, inside the corridor. The test comes at quarter- and year-ends, when dealers shrink their balance sheets and repo rates jump." }
+    ] },
+    taxday: { name: "Tax day drains the system", tone: "crisis", steps: [
+      { n: ["banksR"], e: [], t: "Mid-April: millions of people and companies pay their taxes. The money leaves their bank accounts." },
+      { n: ["banksR", "tga"], e: ["banksR-tga"], t: "It lands in the Treasury's account at the Fed. Bank reserves fall by every dollar the TGA gains, and money funds lose deposits as savers pay their bills." },
+      { n: ["mmf", "tri", "dealers", "hf"], e: ["mmf-tri", "tri-dealers", "dealers-hf"], t: "Less cash is chasing the same amount of Treasuries to finance. Dealers and hedge funds bid up repo rates to keep their positions funded." },
+      { n: ["banksR", "cleared", "fed", "dealers"], e: ["banksR-cleared", "fed-dealers"], t: "If repo rises past IORB, banks lend reserves in; if it hits 4.00%, dealers can tap the Fed's standing repo. In September 2019, with reserves scarce and a tax date colliding with a big bond settlement, repo spiked to 5.25% for a day." },
+      { n: ["tga", "banksR"], e: ["banksR-tga"], t: "As the Treasury spends the money, reserves flow back and repo calms down. That's why the Fed and Treasury watch TGA forecasts as closely as rate decisions." }
+    ] },
+    fedfunds: { name: "What's left of fed funds", steps: [
+      { n: ["fhlb"], e: [], t: "The Home Loan Banks hold large cash buffers at the Fed but, unlike banks, earn nothing on them." },
+      { n: ["fhlb", "ffm", "fbo"], e: ["fhlb-ffm", "ffm-fbo"], t: "So each afternoon they lend that cash overnight, unsecured, mostly to US branches of foreign banks, at a rate a hair below IORB." },
+      { n: ["fbo", "fed", "fedwire"], e: ["fedwire-fbo"], t: "The branches leave the reserves at the Fed and earn 3.90%. The spread is tiny, but on billions of dollars it's free money, for banks whose rules make it worthwhile." },
+      { n: ["ffm", "fed"], e: [], t: "The average rate on these trades is the effective fed funds rate, the number the FOMC targets. In 2026 it sat about a basis point or two below IORB almost every day, even as repo rates swung by 25 basis points." }
+    ] },
+    abroad: { name: "Dollars for the rest of the world", tone: "world", steps: [
+      { n: ["offbanks", "users"], e: ["offbanks-users"], t: "Banks outside the US lend dollars to companies, traders and investors who have dollar debts or dollar assets. But they don't take many dollar deposits." },
+      { n: ["mmf", "cdcp", "offbanks"], e: ["mmf-cdcp", "cdcp-offbanks"], t: "One way they fund it: selling CDs and commercial paper, often through New York branches, to US prime money funds." },
+      { n: ["dealers", "fxs", "offbanks"], e: ["dealers-fxs", "fxs-offbanks"], t: "Another: FX swaps. They hand over yen or euros and borrow dollars for a few months. US dealers, funded in repo, are on the other side." },
+      { n: ["fxs", "cls"], e: ["cls-offbanks"], t: "CLS settles both currencies at once, so neither side is left exposed if the other fails." },
+      { n: ["world", "offbanks"], e: ["world-offbanks"], t: "In a panic, private dollar lenders pull back and FX swap prices spike. Then the Fed's swap lines take over: the Fed lends to the ECB or the Bank of Japan, which lend to their banks. In 2020 they reached about $450 billion." }
+    ] }
+  };
+
+  var host = document.getElementById("pmap");
+  if (!host || !window.FlowMap) return;
+  FlowMap({
+    host: host, width: 1430, height: 1172, idPrefix: "pm",
+    aria: "The plumbing map: how overnight dollars move from money funds, banks and Home Loan Banks through triparty, cleared repo, fed funds and FX swaps, via dealers and foreign banks, to hedge funds and dollar users abroad, inside the Fed's corridor of rates",
+    bands: BANDS, nodes: NODES, edges: EDGES, details: DETAILS, stories: STORIES,
+    storyOrder: ["chain", "corridor", "taxday", "fedfunds", "abroad"], minWidth: 1100, big: true, filters: true, center: 715, fxLegend: true,
+    headingTag: "h3", storyLabel: "Play a story",
+    legendText: { infl: "Runs, clears, settles or sets rules: no money moves (dashed)" },
+    tapHint: "Tap any box for what it does and every connection in words. Tap an arrow for what it means."
+  });
+
+  // Text version, built from the same data
+  var GROUPS = [
+    ["Top row: the Fed, the Treasury and the rules", ["fed", "tga", "regs", "world"]],
+    ["1 · Who has cash to lend", ["banksR", "mmf", "others", "fhlb"]],
+    ["2 · Where it's lent overnight", ["cleared", "tri", "ffm", "cdcp", "fxs"]],
+    ["3 · The middlemen", ["dealers", "fbo", "offbanks"]],
+    ["4 · Who uses the money", ["hf", "ust", "users"]],
+    ["Bottom row: clearing and settlement", ["bny", "ficc", "fedwire", "cls"]]
+  ];
+  var ICO = window.HEW_ICON || function () { return ""; };
+  function nm(id) { return (DETAILS[id] && DETAILS[id].title) || NODES[id].t; }
+  var out = "";
+  GROUPS.forEach(function (g) {
+    out += "<h3>" + g[0] + '</h3><div class="ix">';
+    g[1].forEach(function (id) {
+      var n = NODES[id], d = DETAILS[id] || {};
+      var lis = EDGES.filter(function (e) { return e.a === id || e.b === id; }).map(function (e) {
+        var other = e.a === id ? e.b : e.a, arrow = e.both ? "↔" : e.a === id ? "→" : "←";
+        return '<li><i class="cx-sw k-' + e.k + '" aria-hidden="true"></i><span>' + arrow + " <b>" + nm(other) + "</b>: " + e.say + "</span></li>";
+      });
+      out += '<div class="ixc" id="pbox-' + id + '"><h4>' + ICO(n.icon || "central", 20) + nm(id) + '</h4><p class="k">' + (d.kind || "") + "</p><p>" + (d.what || "") + "</p>" +
+        (lis.length ? "<details><summary>" + lis.length + (lis.length === 1 ? " connection" : " connections") + "</summary><ul>" + lis.join("") + "</ul></details>" : "") +
+        '<button type="button" data-show="' + id + '">Show on the map</button></div>';
+    });
+    out += "</div>";
+  });
+  var idx = document.getElementById("pmapIndex");
+  if (idx) {
+    idx.innerHTML = out;
+    idx.addEventListener("click", function (ev) {
+      var b = ev.target.closest("button[data-show]");
+      if (!b) return;
+      var g = host.querySelector('.node[data-id="' + b.dataset.show + '"]');
+      if (!g) return;
+      host.scrollIntoView({ behavior: "smooth", block: "start" });
+      setTimeout(function () { g.dispatchEvent(new MouseEvent("click", { bubbles: true })); }, 350);
+    });
+  }
 })();
 </script>
 </body>

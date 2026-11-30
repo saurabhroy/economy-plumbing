@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hedge funds and the basis trade · How the US Economy Works</title>
+<meta name="description" content="The Treasury cash–futures basis trade explained: futures and the cheapest-to-deliver bond, repo financing at 50 times leverage, swap spreads and other relative-value trades, the March 2020 and April 2025 episodes, Cayman hedge funds in the official statistics, and how issuance and the Fed&#x27;s balance sheet tie into repo. With an interactive map.">
+<meta property="og:title" content="Hedge funds and the basis trade">
+<meta property="og:description" content="How hedge funds came to hold trillions of Treasuries on borrowed money.">
+<meta property="og:site_name" content="How the US Economy Works">
+<meta property="og:image" content="https://saurabhroy.github.io/economy-plumbing/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="How the US economy works: a free, plain-English, interactive guide to money, banks, governments and global markets.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<script>try{var t=localStorage.getItem("hew-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body data-root="../" data-chapter="basis-trade">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><div class="topbar-in"><a class="brand" href="../index.html">How the US Economy Works</a><a class="tb-btn" href="../index.html#chapters">Chapters</a></div></header>
+<main id="main">
+<header class="chap-head">
+  <p class="kicker">Part 6 · The plumbing · Chapter 20</p>
+  <h1>Hedge funds and the basis trade</h1>
+  <p class="dek">Hedge funds now hold about $4 trillion of Treasury exposure, much of it on borrowed money, to capture gaps of a few hundredths of a percent. Here's how the basis trade works, who's on each side, how big it is, and what happens when it unwinds.</p>
+  <p class="meta"></p>
+</header>
+
+<div class="wrapw">
+  <div id="bmap"></div>
+</div>
+
+<div class="chap-grid">
+<nav class="toc" aria-label="In this chapter"></nav>
+<article class="prose">
+<h2 id="big-picture">Who really holds the Treasuries</h2>
+<p class="lead-in">Most people picture Treasuries sitting quietly with pension funds, foreign central banks and savers. Many do. But a growing share is held by hedge funds that own them on borrowed money, for days or weeks, as one half of a trade designed to capture a gap of a few hundredths of a percentage point. These <span class="g" data-g="relative-value">relative-value</span> trades now link investors' demand for bond exposure, the futures market, the repo market and the Fed's balance sheet into one chain.</p>
+<p>The numbers come from the Fed's confidential data on large hedge funds, published in a series of research notes between 2021 and 2026:</p>
+<div class="stats-grid">
+  <div class="stat"><span class="v">$4.0T</span><span class="l">Hedge funds' gross Treasury exposure, September 2025: $2.4T long, $1.6T short</span></div>
+  <div class="stat"><span class="v">8.5%</span><span class="l">Share of privately held Treasuries owned outright by hedge funds, up from 4.5% in early 2023</span></div>
+  <div class="stat"><span class="v">~90%</span><span class="l">Share of that exposure held by the 50 largest funds</span></div>
+</div>
+
+<h2 id="how-futures-work">How Treasury futures work</h2>
+<p>A Treasury <span class="g" data-g="future">futures contract</span> on CME is a promise to deliver a Treasury note or bond on a set date. The seller doesn't have to deliver one specific bond: any note in an eligible range will do, scaled by a conversion factor. In practice one of them is always cheapest once you adjust for that factor, the <span class="g" data-g="cheapest-to-deliver">cheapest-to-deliver</span>, and the futures price tracks it.</p>
+<p>Futures are cheap to hold. A buyer pays no purchase price, just a few percent of the contract's value as margin, and then settles gains and losses daily. That's why they're the tool of choice for an asset manager that wants to add interest-rate exposure without selling other investments.</p>
+
+<h2 id="why-futures">The basis trade, step by step</h2>
+<p>When enough investors want futures, the futures price drifts a little above the cash bond's price plus the cost of financing it until delivery. That gap, net of carry, is the <span class="g" data-g="basis-trade">basis</span>. A hedge fund captures it in four steps, shown in the map at the top of the page:</p>
+<ol>
+  <li><strong>Sell the futures</strong> at the rich price.</li>
+  <li><strong>Buy the cheapest-to-deliver note</strong> in the cash market.</li>
+  <li><strong>Finance the note in repo</strong>, borrowing nearly its full value from a dealer, often at zero haircut.</li>
+  <li><strong>Hold until delivery</strong>, earning the coupon and paying the repo rate, then deliver the note into the futures and collect the futures price.</li>
+</ol>
+<div class="box example">
+<p class="bh">Worked example</p>
+<p>A fund buys <b>$1 billion</b> of the cheapest-to-deliver 5-year note and sells the matching futures, three months before delivery. After coupon income and repo costs, the futures are priced 0.05% above where the bond will end up: a locked-in gain of about <b>$500,000</b>. If the fund puts up $20 million of its own money (2%) and borrows the rest, that's a 2.5% return in three months, roughly <b>10% a year</b>, from a trade with almost no exposure to interest rates. If repo costs rise or margin calls force it to sell early, it can lose just as quickly.</p>
+</div>
+<p>Done this way, the trade is useful. It connects investors who want futures with the cash bonds the Treasury issues, keeps futures and cash prices in line, and adds buyers at auctions. Fed researchers describe hedge funds as having become the link between investors' demand for Treasury exposure and the financing of the actual securities.</p>
+
+<h2 id="strategies">Not just the basis: what hedge funds hold</h2>
+<p>A June 2026 Fed note broke hedge funds' $2.4 trillion of long Treasury exposure in September 2025 into strategies. The basis trade was the largest, but nearly two thirds was something else:</p>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th>Strategy</th><th class="r">Long exposure</th><th class="r">Share</th><th>How it works</th></tr></thead>
+<tbody>
+<tr><th>Cash–futures basis</th><td class="r">$830B</td><td class="r">35%</td><td>Long cash bond, short futures, financed in repo</td></tr>
+<tr><th>Maturity-matched trades</th><td class="r">$395B</td><td class="r">17%</td><td>On-the-run versus <span class="g" data-g="off-the-run">off-the-run</span>, TIPS versus nominals, other near-identical pairs</td></tr>
+<tr><th>Steepener-like trades</th><td class="r">$375B</td><td class="r">16%</td><td>Bets that long yields rise relative to short ones</td></tr>
+<tr><th><span class="g" data-g="swap-spread">Swap spread</span> trades</th><td class="r">$305B</td><td class="r">13%</td><td>Long Treasuries in repo, paying fixed on interest rate swaps</td></tr>
+<tr><th>Liquidity holdings</th><td class="r">$245B</td><td class="r">10%</td><td>Unpledged Treasuries kept for margin calls and redemptions</td></tr>
+<tr><th>Flattener-like trades</th><td class="r">$175B</td><td class="r">7%</td><td>The opposite of steepeners</td></tr>
+<tr><th>Long-only uses</th><td class="r">$70B</td><td class="r">3%</td><td>Risk parity and other directional positions</td></tr>
+</tbody>
+</table>
+</div>
+<p>The distinction matters in a crisis. In April 2025, after the tariff announcements, Treasury yields jumped and swap spreads collapsed. Swap-spread positions fell about 20% that month and further in May. But estimated basis positions actually <em>rose</em>, from $725 billion in March to $829 billion in April. One relative-value trade unwinding doesn't mean all of them are.</p>
+
+<h2 id="history">Boom, bust and boom again</h2>
+<p><b>2018–2020.</b> Treasury issuance surged after the 2017 tax cuts while the Fed was shrinking its holdings, and asset managers piled into futures. Large hedge funds' Treasury exposure roughly doubled, to $2.4 trillion gross by February 2020, and about two thirds of the growth was attributed to the basis trade. During the 2017–2019 runoff, likely basis traders made about $390 billion of the $428 billion of hedge funds' net Treasury purchases.</p>
+<p><b>March 2020.</b> In the dash for cash, the basis widened instead of converging, futures margins rose, and positions were cut fast. Hedge funds' gross Treasury exposure fell by $426 billion in the month; their physical holdings fell $141 billion, about 90% of it from likely basis traders. They weren't the only sellers: mutual funds and foreign official investors sold even more in the quarter. Interestingly, the Fed's data show dealers kept financing hedge funds through March, so margin calls and risk limits, more than a funding cutoff, drove the selling.</p>
+<p><b>2022 onward.</b> The basis turned attractive again in the second half of 2022, as the Fed ran off its holdings, issuance stayed heavy and rate volatility made futures popular. By September 2025 the basis trade was nearly twice its early-2020 size.</p>
+
+<h2 id="offshore">The Cayman connection</h2>
+<p>Much of the trade runs through hedge funds domiciled in the Cayman Islands, and that has distorted the official statistics. A 2025 Fed note estimated that Cayman funds held <b>$1.85 trillion</b> of Treasuries at the end of 2024, about $1 trillion more than in 2022, yet the Treasury's data on foreign holdings didn't show it. The likely reason: when the bonds are pledged in repo, and especially in sponsored repo booked with FICC, they can drop out of the reporting chain.</p>
+<p>Corrected for that gap, the Cayman Islands would have been the largest foreign holder of Treasuries at the end of 2024, though much of the money behind those funds is American. Between 2022 and 2024, Cayman hedge funds made about $1.2 trillion of net purchases, roughly what the Fed sold off over the same period. The same error flattered US households: their direct Treasury holdings were overstated by about $1.4 trillion, and the measured household saving rate was too high by about 2 percentage points in 2023–24.</p>
+
+<h2 id="supply">Supply, repo and the Fed</h2>
+<p>Every Treasury a hedge fund holds needs financing, so the trade ties Treasury issuance directly to repo rates. Fed research published in August 2026 found that $100 billion of net note and bond issuance raises triparty repo rates relative to IORB by about 4 basis points, against about 1 basis point for the same amount of bills, which money funds buy instead of lending in repo. When reserves and reverse repo balances are low relative to GDP, the effect of coupon issuance is many times larger.</p>
+<p>That's why the trade matters for the Fed. Shrinking the Fed's holdings leaves more bonds for leveraged investors to finance, at the same time as it drains the cash that funds them. And regulation matters too: the leverage ratio limits how much dealers can lend, especially to hedge funds through cleared repo.</p>
+
+<h2 id="risk">Is it a danger?</h2>
+<p>Regulators worry about three things. <b>Leverage</b>: at the end of 2022, about three quarters of hedge fund repo borrowing was at zero or negative haircuts, and the largest funds' Treasury repo, $553 billion, rested on less than $10 billion of capital on that leg. <b>Concentration</b>: the 50 largest funds hold about 90% of it. And <b>speed</b>: when margins rise, positions can be dumped on dealers whose balance sheets are already full.</p>
+<p>The remedies are debated. A Fed analysis found that a 2% minimum haircut on Treasury repo would have more than doubled the capital needed, from $9.9 billion to $22.3 billion, cutting effective leverage to about 25 times. Most funds could afford it, but some might choose to shrink: relative-value spreads would have to roughly double to keep the same returns. Others argue that clearing, already mandated for repo from June 2027, does the same job more gently, by requiring margin and making positions visible.</p>
+<div class="box myth">
+<p class="bh">Myth vs fact</p>
+<p class="claim">"The basis trade is a bet on interest rates."</p>
+<p>It's close to the opposite. The long bond and short futures cancel out almost all interest-rate risk. The risks are in the plumbing: repo costs, margin calls, and the gap between cash and futures widening before it closes. That's why a trade that's safe on paper can blow up in a liquidity crunch.</p>
+</div>
+
+<h2 id="shadow-cash">Beyond bonds: the "shadow cash" market</h2>
+<p>Dealers and trading firms increasingly provide bond-market liquidity without holding the bonds themselves. Bond ETFs, whose shares can be created and redeemed in exchange for baskets of bonds, total return swaps, and "portfolio trades" of hundreds of bonds at once let market makers take on or offload exposure cheaply. Conks calls this the shadow cash market. It eases the balance-sheet squeeze that post-2008 rules put on dealers, but it also means more of the bond market's liquidity depends on derivatives and funding markets working smoothly.</p>
+
+<div class="box key">
+<p class="bh">Key takeaways</p>
+<ul>
+  <li>In the basis trade, a hedge fund buys the cheapest-to-deliver bond, finances it in repo and sells futures, earning a small gap at high leverage.</li>
+  <li>It connects asset managers who want futures with the bonds the Treasury issues, and it's funded, ultimately, by money market funds.</li>
+  <li>Hedge funds had about $4 trillion of gross Treasury exposure by September 2025; the basis trade was about $830 billion of it.</li>
+  <li>The risks are leverage, concentration and forced selling when margins rise, as in March 2020.</li>
+  <li>Much of the trade sits in Cayman funds, which distorted official data on foreign holdings and household saving.</li>
+</ul>
+</div>
+
+<div class="box deeper">
+<p class="bh">Go deeper: sources and reading</p>
+<ul>
+  <li>Federal Reserve, FEDS Notes: <a href="https://www.federalreserve.gov/econres/notes/feds-notes/sizing-hedge-funds-treasury-market-activities-and-holdings-20211006.html">Sizing Hedge Funds' Treasury Market Activities and Holdings</a> (2021), <a href="https://www.federalreserve.gov/econres/notes/feds-notes/hedge-fund-treasury-exposures-repo-and-margining-20230908.html">Hedge Fund Treasury Exposures, Repo, and Margining</a> (2023), <a href="https://www.federalreserve.gov/econres/notes/feds-notes/quantifying-treasury-cash-futures-basis-trades-20240308.html">Quantifying Treasury Cash-Futures Basis Trades</a> (2024), <a href="https://www.federalreserve.gov/econres/notes/feds-notes/the-cross-border-trail-of-the-treasury-basis-trade-20251015.html">The Cross-Border Trail of the Treasury Basis Trade</a> (2025), <a href="https://www.federalreserve.gov/econres/notes/feds-notes/decomposing-hedge-funds-u-s-treasury-exposures-20260622.html">Decomposing Hedge Funds' U.S. Treasury Exposures</a> (2026) and <a href="https://www.federalreserve.gov/econres/notes/feds-notes/repo-markets-and-the-feds-balance-sheet-implications-for-monetary-policy-implementation-20260826.html">Repo Markets and the Fed's Balance Sheet</a> (2026).</li>
+  <li>Federal Reserve, FEDS Notes, <a href="https://www.federalreserve.gov/econres/notes/feds-notes/non-bank-financial-institutions-and-the-slope-of-the-yield-curve-20221011.html">Non-bank Financial Institutions and the Slope of the Yield Curve</a> (2022).</li>
+  <li>Conks, <a href="https://www.conks.plumbing/p/the-treasury-market-unwind">The Treasury Market Basis Trade</a> (2023), <a href="https://www.conks.plumbing/p/infographics-relative-value-trading">Relative Value Trading in the Treasury and Repo Markets</a> (2024) and <a href="https://www.conks.plumbing/p/the-shadow-cash-market-part-i">The Shadow Cash Market</a> (2025).</li>
+  <li>CME Group, <i>Understanding Treasury Futures</i>, on conversion factors and the cheapest-to-deliver.</li>
+</ul>
+</div>
+
+</article>
+</div>
+</main>
+<footer class="site-foot"></footer>
+<script src="../assets/icons.js"></script>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/sections.js"></script>
+<script src="../assets/site.js"></script>
+<script src="../assets/flowmap.js"></script>
+<script>
+(function () {
+  "use strict";
+  // The cash-futures basis trade: asset managers long futures, hedge funds long cash bonds financed in repo and short futures.
+  var NODES = {
+    am:      { x: 24,  y: 70,  w: 230, h: 100, k: "actor", icon: "clock", t: "Asset managers", s: ["Pensions and bond funds want", "Treasury exposure without", "tying up cash"] },
+    fut:     { x: 340, y: 70,  w: 230, h: 100, k: "contract", icon: "chart", t: "Treasury futures", s: ["CME contracts to buy a", "Treasury on a future date"] },
+    hf:      { x: 656, y: 70,  w: 230, h: 262, k: "actor", icon: "chart", big: "chart", t: "Basis trader", s: ["A relative-value hedge fund:", "long the cash bond, short", "the futures, financed in", "repo at 50 times leverage"] },
+    ust:     { x: 972, y: 70,  w: 230, h: 100, k: "security", icon: "bond", t: "Cash Treasuries", s: ["The cheapest-to-deliver", "note, bought from dealers"] },
+    cme:     { x: 340, y: 232, w: 230, h: 100, k: "pipe", icon: "gear", t: "CME Clearing", s: ["Collects margin and settles", "gains and losses daily"] },
+    dealers: { x: 972, y: 232, w: 230, h: 100, k: "actor", icon: "exchange", t: "Prime brokers", s: ["Lend cash against the", "bonds in repo"] },
+    fedsrp:  { x: 656, y: 410, w: 230, h: 100, k: "central", icon: "central", t: "The Fed", s: ["Standing repo for dealers;", "in a crisis, it buys bonds"] },
+    mmf:     { x: 972, y: 410, w: 230, h: 100, k: "actor", icon: "coins", t: "Money market funds", s: ["Savers' cash, lent", "overnight to dealers"] }
+  };
+  var EDGES = [
+    { id: "am-fut", a: "am", b: "fut", k: "infl", fs: "right", ts: "left", fo: 0, to: 0, l: "buy futures", lt: 0.5,
+      say: "Asset managers buy Treasury futures to get the price exposure of a bond while keeping most of their cash invested elsewhere. Their demand tends to push futures slightly above the price of the bonds that can be delivered into them." },
+    { id: "hf-fut", a: "hf", b: "fut", k: "infl", fs: "left", ts: "right", fo: -0.33, to: 0, l: "sell futures", lt: 0.5,
+      say: "The basis trader takes the other side: it sells the futures, locking in the rich futures price, and hedges by owning the cash bond." },
+    { id: "am-cme", a: "am", b: "cme", k: "money", both: true, fs: "bottom", ts: "left", fo: 0, to: 0, curve: 80, l: "margin, daily\ngains and losses", lt: 0.45,
+      say: "Futures don't cost the purchase price up front. Each side posts initial margin with CME Clearing and pays or receives the day's gains and losses every evening (variation margin)." },
+    { id: "hf-cme", a: "hf", b: "cme", k: "money", both: true, fs: "left", ts: "right", fo: 0.31, to: 0, l: "daily\nmargin", lt: 0.5,
+      say: "The hedge fund posts margin on its short futures too. If yields fall and futures rise, it must pay variation margin in cash at once, even though its bonds have gained just as much. That's where liquidity strains come from." },
+    { id: "hf-ust", a: "hf", b: "ust", k: "money", fs: "right", ts: "left", fo: -0.33, to: 0, l: "buys the bond", lt: 0.5,
+      say: "The hedge fund buys the cash Treasury that's cheapest to deliver into the futures contract, usually from a dealer or at auction." },
+    { id: "dealers-hf", a: "dealers", b: "hf", k: "money", fs: "left", ts: "right", fo: 0, to: 0.31, l: "repo\nloan", lt: 0.5,
+      say: "It pledges the same bond in repo to a dealer or prime broker, who lends almost its full value, often at a zero haircut. In late 2022 the largest funds' Treasury repo was about 56 times the capital behind it." },
+    { id: "mmf-dealers", a: "mmf", b: "dealers", k: "money", fs: "top", ts: "bottom", fo: 0, to: 0, l: "lend cash\nin triparty", lt: 0.5,
+      say: "The dealer's cash comes, in the end, from money market funds lending overnight in triparty or sponsored repo. Savers' cash funds the hedge fund's Treasury position." },
+    { id: "fedsrp-dealers", a: "fedsrp", b: "dealers", k: "money", fs: "right", ts: "left", fo: -0.2, to: 0.3, curve: 70, l: "backstop\nat 4.00%", lt: 0.55,
+      say: "If repo funding gets scarce, dealers can borrow from the Fed's standing repo operations at the top of the Fed's range. In March 2020 the Fed went further and bought more than $1 trillion of Treasuries in weeks." }
+  ];
+  var DETAILS = {
+    am: { kind: "Investors", what: "Pension funds, insurers, bond mutual funds and ETFs that want exposure to Treasury prices.", more: "basis-trade#why-futures",
+      html: "<p>Futures let them add duration for little cash, so they can keep their money in other bonds. That demand makes futures slightly expensive relative to cash bonds, and that gap is the basis the hedge fund earns.</p>" },
+    fut: { kind: "Contract", what: "An exchange-traded promise to buy or sell a Treasury from a basket of eligible notes or bonds on a set date.", more: "basis-trade#how-futures-work",
+      html: "<p>The seller chooses which eligible bond to deliver, and always picks the one that's cheapest after adjusting by a conversion factor: the <b>cheapest-to-deliver</b>. That's the bond the basis trader buys.</p>" },
+    hf: { kind: "Hedge fund", what: "A relative-value fund that profits from the small, predictable gap between futures and cash bond prices.", more: "basis-trade",
+      html: "<p>The cash–futures basis trade was about $830 billion in September 2025, roughly 35% of hedge funds' long Treasury exposure and nearly twice its early-2020 peak.</p>" },
+    ust: { kind: "Security", what: "Treasury notes eligible for delivery into a futures contract.", more: "treasury-market" },
+    cme: { kind: "Clearinghouse", what: "The clearinghouse for CME Group's futures. It's the counterparty to every futures trade.", more: "clearing" },
+    dealers: { kind: "Dealers", what: "The prime brokerage and repo desks of big dealer banks, which finance hedge funds' bond positions.", more: "repo#matched-book" },
+    fedsrp: { kind: "Central bank", what: "The Fed's standing repo operations cap funding costs; its bond purchases are the last line of defense.", more: "backstops" },
+    mmf: { kind: "Funds", what: "Government money market funds, the original source of most repo cash.", more: "repo#triparty" }
+  };
+  var STORIES = {
+    open: { name: "Opening the trade", steps: [
+      { n: ["am", "fut"], e: ["am-fut"], t: "Asset managers buy 5-year Treasury futures. Their demand pushes the futures price a little above what the deliverable note is worth." },
+      { n: ["hf", "fut"], e: ["hf-fut"], t: "A hedge fund sells those futures at the rich price." },
+      { n: ["hf", "ust"], e: ["hf-ust"], t: "At the same time it buys the cheapest-to-deliver 5-year note in the cash market: say $1 billion of it." },
+      { n: ["hf", "dealers", "mmf"], e: ["dealers-hf", "mmf-dealers"], t: "It pledges the note in repo and borrows almost the full $1 billion from a dealer, whose cash comes from money funds. The fund's own money is mostly the margin." },
+      { n: ["hf", "cme", "am"], e: ["hf-cme", "am-cme"], t: "Both sides post margin at CME Clearing. The fund is now long the bond, short the futures, and almost entirely funded by borrowed cash." }
+    ] },
+    carry: { name: "How it pays", steps: [
+      { n: ["hf", "ust"], e: ["hf-ust"], t: "Each day the fund earns the note's coupon interest and pays the repo rate on its loan. The difference is the carry." },
+      { n: ["hf", "fut", "cme"], e: ["hf-fut", "hf-cme"], t: "Its futures and bond move almost exactly together, so the daily gains on one offset losses on the other, settled in cash through CME." },
+      { n: ["hf", "fut", "ust"], e: ["hf-fut", "hf-ust"], t: "At expiry, it delivers the note into the futures contract and receives the futures price. The rich futures price it locked in is its profit: a few basis points, multiplied by leverage of 20 to 50 times." }
+    ] },
+    unwind: { name: "When it unwinds", tone: "crisis", steps: [
+      { n: ["am", "fut", "cme"], e: ["am-cme"], t: "March 2020: investors rush for cash and sell even Treasuries. Prices lurch and CME raises futures margins." },
+      { n: ["hf", "cme"], e: ["hf-cme"], t: "Basis traders face margin calls and losses as the gap between cash and futures widens instead of narrowing." },
+      { n: ["hf", "ust", "dealers"], e: ["hf-ust", "dealers-hf"], t: "Some unwind: they sell their cash bonds to dealers. Physical holdings fell by $141 billion in March 2020, about 90% of it from likely basis traders." },
+      { n: ["dealers"], e: [], t: "Dealers' balance sheets were already full. With nowhere to put the bonds, Treasury liquidity collapsed." },
+      { n: ["fedsrp", "dealers", "ust"], e: ["fedsrp-dealers"], t: "The Fed stepped in, buying more than $1 trillion of Treasuries in a few weeks and flooding repo with cash. The trade revived from late 2022 and is now far bigger." }
+    ] }
+  };
+  var host = document.getElementById("bmap");
+  if (!host || !window.FlowMap) return;
+  FlowMap({
+    host: host, width: 1226, height: 540, minWidth: 900, center: 600, idPrefix: "bt", headingTag: "p",
+    storyLabel: "Follow the trade",
+    legendText: { infl: "A position in a futures contract: no money changes hands for it up front (dashed)" },
+    tapHint: "Tap any box for details, or play a story.",
+    aria: "Map of the Treasury cash-futures basis trade: asset managers buy futures, a hedge fund sells futures and buys the cheapest-to-deliver bond, financed in repo by dealers whose cash comes from money market funds, with CME Clearing collecting margin and the Fed as backstop",
+    bands: [
+      { x: 6, y: 0, w: 586, h: 352, t: "The futures market" },
+      { x: 638, y: 0, w: 266, h: 352, t: "The hedge fund" },
+      { x: 954, y: 0, w: 266, h: 536, t: "The cash and repo markets" }
+    ],
+    nodes: NODES, edges: EDGES, details: DETAILS, stories: STORIES,
+    storyOrder: ["open", "carry", "unwind"]
+  });
+})();
+</script>
+</body>
+</html>

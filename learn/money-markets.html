@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Money markets and the rate hierarchy · How the US Economy Works</title>
+<meta name="description" content="How US money markets work: repo, fed funds, bills, commercial paper and FX swaps; the Fed&#x27;s corridor of IORB, reverse repo and standing repo; SOFR, TGCR, BGCR, EFFR and OBFR decoded; the SOFR–fed funds spread; ample reserves and the Home Loan Banks.">
+<meta property="og:title" content="Money markets and the rate hierarchy">
+<meta property="og:description" content="Every overnight dollar rate, and how the Fed keeps them in line.">
+<meta property="og:site_name" content="How the US Economy Works">
+<meta property="og:image" content="https://saurabhroy.github.io/economy-plumbing/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="How the US economy works: a free, plain-English, interactive guide to money, banks, governments and global markets.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<script>try{var t=localStorage.getItem("hew-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body data-root="../" data-chapter="money-markets">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><div class="topbar-in"><a class="brand" href="../index.html">How the US Economy Works</a><a class="tb-btn" href="../index.html#chapters">Chapters</a></div></header>
+<main id="main">
+<header class="chap-head">
+  <p class="kicker">Part 6 · The plumbing · Chapter 17</p>
+  <h1>Money markets and the rate hierarchy</h1>
+  <p class="dek">Every night, trillions of dollars are lent and borrowed for a single day. Here's the menu of overnight rates, how the Fed corrals them inside a corridor, and what the gaps between them tell you about the state of the system.</p>
+  <p class="meta"></p>
+</header>
+
+<div class="chap-grid">
+<nav class="toc" aria-label="In this chapter"></nav>
+<article class="prose">
+<h2 id="what-they-are">What money markets are</h2>
+<p class="lead-in">A <span class="g" data-g="money-market">money market</span> is any market for borrowing and lending cash for a short time: a night, a week, a few months. It's where a money market fund parks a saver's balance, where a bank tops up its account at the Fed before the close, where a hedge fund finances a Treasury bond and where a Japanese bank finds the dollars it lent out yesterday. None of it makes headlines on a normal day. When it breaks, as it did in September 2008, September 2019 and March 2020, everything else stops too.</p>
+<p>The instruments look different, but they're all short IOUs:</p>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th>Instrument</th><th>What it is</th><th>Secured?</th></tr></thead>
+<tbody>
+<tr><th><span class="g" data-g="repo">Repo</span></th><td>A loan of cash against Treasuries or other bonds, usually overnight. By far the biggest.</td><td>Yes</td></tr>
+<tr><th>Treasury bills</th><td>The government's IOUs of a year or less. Money funds' main alternative to repo.</td><td>Government-backed</td></tr>
+<tr><th><span class="g" data-g="fed-funds-rate">Fed funds</span></th><td>Overnight loans of reserves between banks and a few other institutions.</td><td>No</td></tr>
+<tr><th><span class="g" data-g="commercial-paper">Commercial paper</span> and CDs</th><td>Companies' and banks' IOUs of up to nine months.</td><td>No</td></tr>
+<tr><th><span class="g" data-g="eurodollar">Eurodollar</span> deposits</th><td>Dollar deposits at banks outside the US.</td><td>No</td></tr>
+<tr><th><span class="g" data-g="fx-swap">FX swaps</span></th><td>Borrowing dollars by handing over another currency for a while.</td><td>By the currency</td></tr>
+</tbody>
+</table>
+</div>
+<p>The right-hand column tells the story of the last twenty years. Before 2008, the core of the system was <b>unsecured</b> lending between banks, priced off LIBOR and fed funds. After 2008 the risk of lending to a bank on its name alone looked much worse, regulators charged banks heavily for it, and the LIBOR rigging scandal discredited the benchmark. Lending moved to <b>secured</b> deals backed by Treasuries. LIBOR stopped being published for US dollars on June 30, 2023, and the market's anchor is now <span class="g" data-g="sofr">SOFR</span>, a repo rate.</p>
+
+<h2 id="corridor">The corridor: how the Fed boxes rates in</h2>
+<p>Every one of these markets sets its own rate. The Fed doesn't fix any of them. Instead it sets a handful of <b>administered rates</b> at the edges, rates at which it will lend or borrow itself, and private rates settle inside the box they make. Market people call the edges the Fed's "jaws."</p>
+<figure class="fig figbox">
+<p class="dg-hint">Swipe sideways to see the whole diagram.</p>
+<div class="dg-scroll"><svg class="dg" viewBox="0 0 680 470" role="img" aria-label="Ladder of US dollar overnight rates in November 2026, from the Fed's swap line rate at the top, through the 4.00% standing repo ceiling, 3.90% interest on reserves, the effective fed funds rate and SOFR, down to the 3.75% reverse repo floor, with repo specials below it">
+  <line x1="120" y1="30" x2="120" y2="440" style="stroke:var(--slate)"/>
+  <text x="114" y="24" text-anchor="end" class="ts">Higher</text>
+  <text x="114" y="458" text-anchor="end" class="ts">Lower</text>
+  <rect x="122" y="110" width="540" height="246" style="fill:var(--note-soft)"/>
+  <text x="656" y="128" text-anchor="end" class="ts" style="fill:var(--note)">Inside the Fed's target range: 3.75–4.00%</text>
+  <!-- abroad -->
+  <line x1="122" y1="54" x2="660" y2="54" style="stroke:var(--sky);stroke-width:1.5;stroke-dasharray:4 4"/>
+  <text x="114" y="58" text-anchor="end" class="ts" style="fill:var(--sky)">about 4.1%</text>
+  <text x="132" y="48" class="ts" style="fill:var(--sky)">Swap lines for foreign central banks: overnight index swap rate + 0.25</text>
+  <!-- ceiling -->
+  <line x1="122" y1="110" x2="660" y2="110" style="stroke:var(--seal);stroke-width:2"/>
+  <text x="114" y="114" text-anchor="end" class="ts">4.00%</text>
+  <text x="132" y="104" class="ts" style="fill:var(--seal)">Ceiling: standing repo, discount window, FIMA repo</text>
+  <!-- IORB -->
+  <line x1="122" y1="176" x2="660" y2="176" style="stroke:var(--note);stroke-width:2"/>
+  <text x="114" y="180" text-anchor="end" class="ts">3.90%</text>
+  <text x="132" y="170" class="ts" style="fill:var(--note)">Interest on reserve balances (IORB): what banks earn at the Fed</text>
+  <!-- EFFR -->
+  <circle cx="300" cy="189" r="6" style="fill:var(--note)"/>
+  <text x="114" y="193" text-anchor="end" class="ts">~3.88%</text>
+  <text x="314" y="194" class="ts">Effective fed funds rate (unsecured, between banks)</text>
+  <!-- SOFR -->
+  <circle cx="300" cy="196" r="0" />
+  <circle cx="300" cy="216" r="6" style="fill:var(--sky)"/>
+  <text x="114" y="220" text-anchor="end" class="ts">~3.87%</text>
+  <text x="314" y="221" class="ts">SOFR: average overnight Treasury repo (October 2026)</text>
+  <circle cx="300" cy="246" r="6" style="fill:var(--slate)"/>
+  <text x="314" y="251" class="ts">Triparty repo (TGCR): money funds lending to dealers</text>
+  <text x="114" y="250" text-anchor="end" class="ts">a little lower</text>
+  <!-- floor -->
+  <line x1="122" y1="356" x2="660" y2="356" style="stroke:var(--slate);stroke-width:2"/>
+  <text x="114" y="360" text-anchor="end" class="ts">3.75%</text>
+  <text x="132" y="350" class="ts">Floor: overnight reverse repo (ON RRP), open to money funds</text>
+  <!-- below -->
+  <line x1="122" y1="410" x2="660" y2="410" style="stroke:var(--plum);stroke-width:1.5;stroke-dasharray:2 4"/>
+  <text x="114" y="414" text-anchor="end" class="ts">can be far lower</text>
+  <text x="132" y="404" class="ts" style="fill:var(--plum)">Outliers: repo "specials" on bonds in high demand</text>
+  <text x="132" y="430" class="ts">and Home Loan Bank discount notes</text>
+</svg></div>
+<figcaption><b>The dollar's rate ladder in November 2026.</b> The Fed's administered rates (solid lines) make a corridor; private rates settle inside it, usually just below interest on reserves. Rates for borrowers abroad sit above it. Sources: Federal Reserve implementation note, October 28, 2026; New York Fed reference rates.</figcaption>
+</figure>
+<p>Here's what holds each edge in place:</p>
+<ul>
+  <li><strong>The floor (3.75%).</strong> Through the <span class="g" data-g="on-rrp">overnight reverse repo facility</span>, money market funds, dealers, banks and the Home Loan Banks can lend cash to the Fed overnight against Treasuries. Nobody with access should lend to a private borrower for less.</li>
+  <li><strong>The steering wheel (3.90%).</strong> Banks earn <span class="g" data-g="iorb">interest on reserve balances</span> on the money in their Fed accounts. A bank won't lend reserves for much less than it earns sitting still, and when private rates rise above IORB, banks with spare reserves lend them out and pull rates back down.</li>
+  <li><strong>The ceiling (4.00%).</strong> Dealers and banks can borrow from the Fed's <span class="g" data-g="standing-repo">standing repo operations</span> against Treasuries and agency securities, and banks can use the <span class="g" data-g="discount-window">discount window</span>. Foreign central banks get the same rate through the <span class="g" data-g="fima">FIMA repo facility</span>.</li>
+</ul>
+<p>The ceiling is the leakiest edge. Borrowing from the Fed has long carried a stigma, and until 2025 the standing repo operations ran only in the afternoon, after most repo has traded. On several quarter-ends private repo traded well above the ceiling while the facility sat almost unused. The Fed added a morning operation in June 2025, renamed the facility, dropped its $500 billion overall limit in December 2025, and has been urging dealers to treat it as routine. Dealers borrowed a record $74.6 billion from it over the 2025 year-end.</p>
+
+<h2 id="benchmarks">The benchmark rates, decoded</h2>
+<p>Every business morning the New York Fed publishes five reference rates, each built from the previous day's trades. They're the numbers on every rates trader's screen, and each one measures a different corner of the market.</p>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th>Rate</th><th>What it measures</th><th>Who's trading</th></tr></thead>
+<tbody>
+<tr><th><span class="g" data-g="effr">EFFR</span></th><td>Unsecured overnight fed funds loans. The Fed's policy target.</td><td>Mostly Home Loan Banks lending to foreign banks' US branches</td></tr>
+<tr><th><span class="g" data-g="obfr">OBFR</span></th><td>Fed funds plus overnight eurodollar deposits at US banks' offices abroad.</td><td>Banks, onshore and offshore</td></tr>
+<tr><th><span class="g" data-g="tgcr">TGCR</span></th><td>Triparty repo on general Treasury collateral.</td><td>Money funds lending to dealers</td></tr>
+<tr><th><span class="g" data-g="bgcr">BGCR</span></th><td>TGCR plus FICC's dealer-to-dealer GCF repo.</td><td>Adds dealers and banks lending to each other</td></tr>
+<tr><th><span class="g" data-g="sofr">SOFR</span></th><td>BGCR plus cleared bilateral (DVP) repo, excluding "specials."</td><td>Adds dealers financing hedge funds and each other</td></tr>
+</tbody>
+</table>
+</div>
+<p>The repo rates are nested like Russian dolls: TGCR is inside BGCR, which is inside SOFR. Because cleared bilateral repo includes dealers lending to hedge funds at a markup, SOFR usually prints a basis point or two above TGCR. It leaves out "specials," trades in particular bonds so sought-after that lenders accept almost no interest to get them, because they'd drag the average down for reasons that have nothing to do with the cost of cash.</p>
+<p>One big segment is missing from all of them: repo that isn't centrally cleared and doesn't go through BNY, where dealers lend to hedge funds bilaterally. The Office of Financial Research began requiring reports on it in 2024, but it isn't in any of the Fed's benchmarks.</p>
+
+<h2 id="fed-funds">Fed funds: the Fed's target, a sliver of a market</h2>
+<p>The FOMC still announces its policy as a target range for the federal funds rate. But the fed funds market of the textbooks, banks with surplus reserves lending to banks that are short, has nearly vanished. With some $3 trillion of reserves in the system, few US banks need to borrow, and lending to another bank unsecured now costs capital and liquidity under the post-2008 rules.</p>
+<p>What's left is mostly one trade. The <span class="g" data-g="fhlb">Federal Home Loan Banks</span> hold large cash balances at the Fed but aren't eligible for interest on reserves. So they lend their cash overnight to the US branches of foreign banks, a hair below IORB. The branches leave it at the Fed and earn IORB. The spread is a basis point or two; on billions of dollars, with almost no risk, it's worth doing for banks that don't pay FDIC fees on those balances. Daily volume is under $100 billion, a fraction of the trillions in repo.</p>
+<p>The result is a remarkably steady rate. From December 2025 through late April 2026 the effective fed funds rate sat exactly one basis point below IORB, even as repo rates swung over a range of more than 25 basis points. That steadiness is why some Fed officials, notably Dallas Fed President Lorie Logan, have suggested targeting a repo rate such as TGCR instead: it reflects the market where most of the money actually moves.</p>
+<div class="box example">
+<p class="bh">Worked example</p>
+<p><b>The fed funds arbitrage, on $1 billion for one night.</b> A foreign bank's New York branch borrows $1 billion from a Home Loan Bank at 3.88% and leaves it at the Fed earning 3.90%. Interest earned: $1 billion × 3.90% ÷ 360 = $108,333. Interest paid: $1 billion × 3.88% ÷ 360 = $107,778. Profit: about <b>$555</b> for the night, or roughly $200,000 a year if repeated every day. A US bank doing the same would pay FDIC assessments and use balance-sheet space that costs more than the spread.</p>
+</div>
+
+<h2 id="sofr">SOFR: the rate that replaced LIBOR</h2>
+<p>For forty years, trillions of dollars of loans, bonds and derivatives were priced off LIBOR: a daily survey of what London banks said they'd pay to borrow from each other. By the 2010s hardly any banks actually borrowed that way, and traders at several banks were caught rigging the survey. US regulators and the industry's Alternative Reference Rates Committee chose SOFR as the replacement, and LIBOR's dollar settings ended on June 30, 2023.</p>
+<p>SOFR is different in two ways that matter. It's built from actual trades, trillions of dollars of them every day, so it can't be talked up or down. And it's secured, so it's close to risk-free: unlike LIBOR, it doesn't rise when banks look shaky. Lenders wanted some measure of bank credit risk, which is why term rates and credit add-ons were built on top of it.</p>
+<p>SOFR is also more jumpy than LIBOR was. Because it's a repo rate, it spikes when cash is short at month-ends, quarter-ends, tax dates and big Treasury settlements, and the jumps flow straight into loans and derivatives that reference it.</p>
+
+<h2 id="spreads">Reading the gaps between rates</h2>
+<p>Money market traders watch spreads between these rates more than the rates themselves, because the gaps say how much cash is sloshing around.</p>
+<ul>
+  <li><strong>Repo minus IORB.</strong> When TGCR or SOFR trades several basis points <em>below</em> IORB, cash is plentiful. When it climbs <em>above</em> IORB, banks would rather lend in repo than sit at the Fed, a sign that reserves are getting scarce. The Fed's sweet spot is repo just below IORB.</li>
+  <li><strong>SOFR minus fed funds.</strong> Because fed funds barely moves, the SOFR–EFFR spread works as a clean gauge of repo tightness. Traders bet on it with futures, the "SERFF" spread between one-month SOFR futures and 30-day fed funds futures. Futures are priced at 100 minus the rate, so a <em>more negative</em> futures spread means a <em>wider</em> SOFR–fed funds gap: tighter conditions expected.</li>
+  <li><strong>Usage of the edges.</strong> Money parked at the reverse repo facility means there's cash with nowhere better to go. Dealers borrowing at the standing repo means the opposite.</li>
+</ul>
+<div class="box example">
+<p class="bh">Worked example</p>
+<p>Suppose SOFR prints at 4.00% and fed funds at 3.90%. The SOFR–fed funds spread is +10 basis points: repo is tight. In futures, the same thing appears as (100 − 4.00) − (100 − 3.90) = −0.10. If traders expect July to be tighter than September (say, because the Treasury will be rebuilding its cash then), July's spread will trade more negative than September's.</p>
+</div>
+
+<h2 id="reserves">How many reserves are enough?</h2>
+<p>The whole floor system depends on reserves being <span class="g" data-g="ample-reserves">ample</span>: enough that banks aren't scrambling for them, but not so many that the Fed's balance sheet is larger than it needs to be. Nobody knows the exact line in advance. The Fed found it the hard way in September 2019: reserves had fallen below 9% of GDP, a big Treasury coupon settlement landed on a corporate tax date, and overnight repo spiked to 5.25% in a single morning.</p>
+<p>From 2022 to 2025 the Fed shrank its bond holdings through <span class="g" data-g="qt">quantitative tightening</span>, draining reserves and emptying the reverse repo facility, which had held more than $2 trillion in 2022 and 2023. By the autumn of 2025 repo rates were drifting above IORB, a sign the floor was getting thin. The Fed ended QT on December 1, 2025, and in mid-December began <span class="g" data-g="rmp">reserve management purchases</span> of Treasury bills: about $40 billion a month at first, cut to $25 billion in April 2026 and $10 billion from mid-May, and paused from August 2026 as repo calmed. These are purchases to keep the plumbing working, not stimulus.</p>
+<p>Research by Fed staff published in August 2026 shows why the cushion matters. When liquidity (reserves plus reverse repo) is low relative to GDP, an extra $50 billion of note and bond issuance raises repo spreads by about 9 basis points; when it's high, by less than 1. Supply shocks that pass unnoticed in good times can be dramatic when the cushion is thin.</p>
+<div class="box myth">
+<p class="bh">Myth vs fact</p>
+<p class="claim">"The fed funds rate is what banks charge each other, so it shows when banks are under stress."</p>
+<p>Not any more. Most fed funds trading is a small arbitrage between Home Loan Banks and foreign banks, and the rate barely moves. Funding stress shows up first in repo rates, in the SOFR–fed funds spread, in FX swap prices and in how much dealers borrow from the Fed's standing repo.</p>
+</div>
+
+<h2 id="fhlb">The Home Loan Banks: money markets' quiet giant</h2>
+<p>The 11 <span class="g" data-g="fhlb">Federal Home Loan Banks</span>, set up in 1932 to support mortgage lending, are cooperatives owned by their member banks, credit unions and insurers. They lend to members ("advances"), funded by bonds and discount notes that investors treat as near-government debt. That makes them one of the largest issuers in money markets, and one of the largest lenders too: they keep big liquidity buffers and invest them overnight in repo and fed funds.</p>
+<p>They show up at several points in the plumbing. They're the main lenders in fed funds. They lend in repo when it pays more, which is how repo stress can nudge the fed funds rate. And when banks hit trouble, as in March 2023, the Home Loan Banks are usually the first lender they call, before the Fed's discount window.</p>
+
+<div class="box key">
+<p class="bh">Key takeaways</p>
+<ul>
+  <li>Money markets lend cash for a night to a year. Since 2008 they've moved from unsecured bank lending to secured repo, and SOFR replaced LIBOR in 2023.</li>
+  <li>The Fed sets a corridor: a 3.75% reverse repo floor, 3.90% interest on reserves and a 4.00% standing repo ceiling. Private rates settle inside, usually just below IORB.</li>
+  <li>The benchmark repo rates are nested: TGCR inside BGCR inside SOFR. Fed funds is now a small arbitrage market but still the official target.</li>
+  <li>Spreads matter more than levels: repo versus IORB and SOFR versus fed funds are the best gauges of how much cash is in the system.</li>
+  <li>The floor system needs ample reserves. The Fed ended QT in December 2025 and has bought bills since to keep it that way.</li>
+</ul>
+</div>
+
+<div class="box deeper">
+<p class="bh">Go deeper: sources and reading</p>
+<ul>
+  <li>Federal Reserve Bank of New York, <a href="https://www.newyorkfed.org/markets/reference-rates">reference rates</a> (EFFR, OBFR, TGCR, BGCR, SOFR) and <a href="https://www.newyorkfed.org/markets/desk-operations">desk operations</a>.</li>
+  <li>Roberto Perli, <a href="https://www.newyorkfed.org/newsevents/speeches/2026/per260519">Reserve Management and the Fed's System Open Market Account</a>, May 19, 2026.</li>
+  <li>Federal Reserve, FEDS Notes, <a href="https://www.federalreserve.gov/econres/notes/feds-notes/repo-markets-and-the-feds-balance-sheet-implications-for-monetary-policy-implementation-20260826.html">Repo Markets and the Fed's Balance Sheet</a> (August 2026).</li>
+  <li>Alternative Reference Rates Committee, <a href="https://www.newyorkfed.org/arrc">the transition from LIBOR to SOFR</a>.</li>
+  <li>Conks, <a href="https://www.conks.plumbing/p/demystifying-money-markets">Demystifying Money Markets</a> (2023), <a href="https://www.conks.plumbing/p/the-sofr-ff-basis">Primer: The SOFR/FF Basis</a> (2026), <a href="https://www.conks.plumbing/p/infographics-the-global-dollar-rates-ef1">The Global Dollar Rates Hierarchy</a> (2025) and <a href="https://www.conks.plumbing/p/infographics-the-fhlb-federal-home">The FHLB Money Market Nexus</a> (2026).</li>
+  <li>Zoltan Pozsar, <i>Global Money Notes</i> (Credit Suisse, 2015–2021), and Perry Mehrling's course <i>Economics of Money and Banking</i>.</li>
+</ul>
+</div>
+
+</article>
+</div>
+</main>
+<footer class="site-foot"></footer>
+<script src="../assets/icons.js"></script>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/sections.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

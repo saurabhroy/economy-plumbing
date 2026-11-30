@@ -370,12 +370,35 @@ img,svg{max-width:100%}
 .card .cdone{position:absolute;top:14px;right:16px;color:var(--note);font-size:13px;font-weight:600}
 .card.feature{border-color:var(--sky);background:color-mix(in srgb,var(--sky-soft) 100%,var(--card))}
 .card.feature .badge-new{position:absolute;top:14px;right:16px;font:700 11px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--sky)}
-.paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
-.path{padding:18px;border-radius:16px;border:1.5px solid var(--rule);background:var(--card)}
-.path h3{font:600 19px var(--serif);margin:0 0 6px}
-.path p{font-size:14.5px;color:var(--ink2);margin:0 0 10px}
-.path ol{margin:0;padding-left:20px;font-size:14.5px}
-.path li{margin-bottom:4px}
+/* Instrument maps */
+.instrument-index{align-self:start;font-size:.9375rem}
+.instrument-index h2{font:600 1.125rem var(--serif);margin:0 0 .5rem}
+.instrument-index ul{margin:0;padding-left:1.15rem}
+.instrument-index li{margin:.25rem 0}
+@media (min-width:1100px){
+  .instrument-index{position:sticky;top:76px;max-height:calc(100vh - 96px);overflow:auto;padding:.5rem .25rem}
+}
+.instrument-maps section{margin-block:2.5rem}
+.instrument-map{margin:1rem 0 0;border:1px solid var(--rule);border-radius:14px;background:var(--card);overflow:hidden}
+.instrument-lanes{margin:0;padding:0}
+.instrument-lanes>div{padding:1rem;border-bottom:1px solid var(--rule)}
+.instrument-lanes>div:nth-child(even){background:var(--paper2)}
+.instrument-lanes dt{margin:0 0 .65rem;color:var(--note);font-size:.875rem;font-weight:700}
+.instrument-transfer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr);gap:.55rem;align-items:center;margin:0;text-align:center;font-size:.9375rem}
+.instrument-transfer+.instrument-transfer{margin-top:.65rem}
+.instrument-actor{padding:.55rem .4rem;border:1px solid var(--rule);border-radius:8px;background:var(--paper);font-weight:600;overflow-wrap:anywhere}
+.instrument-path{color:var(--ink2);line-height:1.3}
+.instrument-path>span{display:block;position:relative;height:2px;margin:.5rem .3rem .25rem;background:var(--note)}
+.instrument-path>span::after{content:"";position:absolute;right:0;top:50%;width:.45rem;height:.45rem;border:solid var(--note);border-width:2px 2px 0 0;transform:translateY(-50%) rotate(45deg)}
+.instrument-map figcaption{padding:1rem;color:var(--ink2);font-size:.9375rem;text-align:left}
+.instrument-links{font-size:.9375rem}
+@media (max-width:540px){
+  .instrument-transfer{grid-template-columns:1fr;gap:.35rem}
+  .instrument-path{padding:.3rem}
+  .instrument-path>span{width:2px;height:.9rem;margin:.4rem auto 0}
+  .instrument-path>span::after{top:auto;bottom:0;left:50%;right:auto;transform:translateX(-50%) rotate(135deg)}
+  .instrument-transfer+.instrument-transfer{margin-top:1rem;padding-top:1rem;border-top:1px solid var(--rule)}
+}
 
 /* ---------- Flow map ---------- */
 .fm{max-width:1240px;margin:0 auto;padding:4px 20px 0;font-family:var(--sans)}

@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why some countries are rich · How the US Economy Works</title>
+<meta name="description" content="Long-run economic growth explained: compounding, capital, human capital, technology and ideas, institutions, catch-up growth, demographics and AI. With a compounding race, a production function and US productivity by era.">
+<meta property="og:title" content="Why some countries are rich">
+<meta property="og:description" content="Productivity, capital, ideas and institutions: the long-run forces that matter more than any recession.">
+<meta property="og:site_name" content="How the US Economy Works">
+<meta property="og:image" content="https://saurabhroy.github.io/economy-plumbing/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="How the US economy works: a free, plain-English, interactive guide to money, banks, governments and global markets.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<script>try{var t=localStorage.getItem("hew-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body data-root="../" data-chapter="growth">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><div class="topbar-in"><a class="brand" href="../index.html">How the US Economy Works</a><a class="tb-btn" href="../index.html#chapters">Chapters</a></div></header>
+<main id="main">
+<header class="chap-head">
+  <p class="kicker">Part 6 · The big picture · Chapter 19</p>
+  <h1>Why some countries are rich</h1>
+  <p class="dek">An average American today is many times richer than one in 1900, and many times richer than an average person in much of the world. Recessions come and go; long-run growth decides how people actually live. Here's what drives it.</p>
+  <p class="meta"></p>
+</header>
+<div class="chap-grid">
+<nav class="toc" aria-label="In this chapter"></nav>
+<article class="prose">
+
+<h2 id="why-growth-matters">Why growth matters more than anything</h2>
+<p class="lead-in">"Once one starts to think about them," Nobel laureate Robert Lucas wrote of the questions of economic growth, "it is hard to think about anything else." The reason is compounding. An economy growing 2% a year per person doubles living standards in about 35 years; at 1% it takes 70. Small differences sustained for decades produce enormous gaps between countries.</p>
+<p>For almost all of human history there was no sustained growth at all. Average incomes around 1700 were not dramatically higher than in ancient Rome; when harvests improved, population grew until living standards fell back, a trap described by Thomas Malthus. Then, starting in Britain around 1800, something changed. World output per person has since risen more than tenfold, and in the richest countries far more. Economists call this the Great Enrichment, and explaining it, and why it reached some places much earlier than others, is the central question of <span class="g" data-g="economic-growth">economic growth</span>.</p>
+
+<div class="widget" id="race">
+<p class="wh">Interactive</p>
+<p class="wt">The compounding race</p>
+<p class="wd">A poorer country grows faster than a richer one. How long until it catches up? (Divide 70 by a growth rate to get the doubling time: the <span class="g" data-g="rule-of-70">rule of 70</span>.)</p>
+<div class="row">
+  <div><label for="raA">Poorer country: income per person ($)</label><input type="number" id="raA" value="10000" step="1000"></div>
+  <div><label for="raAg">Its growth (%/yr)</label><input type="number" id="raAg" value="5" step="0.5"></div>
+  <div><label for="raB">Richer country: income per person ($)</label><input type="number" id="raB" value="60000" step="1000"></div>
+  <div><label for="raBg">Its growth (%/yr)</label><input type="number" id="raBg" value="1.5" step="0.5"></div>
+</div>
+<div id="raChart"></div>
+<p class="result-line" id="raTxt"></p>
+</div>
+
+<h2 id="ingredients">The ingredients of growth</h2>
+<p>Output depends on what goes in and how well it's combined. Economists sort the inputs into a few buckets:</p>
+<ul>
+  <li><strong>Labor:</strong> more workers, or more hours. Adds to total output, but not to output per person.</li>
+  <li><strong>Physical capital:</strong> machines, buildings, roads, computers.</li>
+  <li><strong><span class="g" data-g="human-capital">Human capital</span>:</strong> education, skills and health.</li>
+  <li><strong>Technology and ideas:</strong> better ways of doing things, from crop rotation to the assembly line to software.</li>
+  <li><strong>Natural resources:</strong> helpful, but not decisive. Resource-poor Japan, Korea and Switzerland are rich; resource-rich Venezuela and Nigeria are not.</li>
+</ul>
+<p>The part of growth not explained by more workers, capital or education is called <span class="g" data-g="tfp">total factor productivity</span>. It captures better technology and organization, and it accounts for a large share of long-run growth in rich countries.</p>
+
+<h2 id="solow">Why capital alone isn't enough</h2>
+<p>In the 1950s Robert Solow built the workhorse model of growth. Its key insight is <b>diminishing returns</b>: the first tractor on a farm makes a huge difference; the tenth adds little. So a country can't get rich forever just by saving and building more machines. Eventually new investment only replaces what wears out, and growth in income per person stops, unless technology keeps improving.</p>
+<div class="widget" id="pf">
+<p class="wh">Interactive</p>
+<p class="wt">A production function</p>
+<p class="wd">Output per worker = technology × (capital per worker)<sup>⅓</sup>. Add capital, then add technology, and compare.</p>
+<svg id="pfSvg" viewBox="0 0 460 260" style="display:block;width:100%;max-width:560px;margin:0 auto" role="img" aria-label="Output per worker rises with capital, with diminishing returns"></svg>
+<label for="pfK">Capital per worker: <span id="pfKO"></span></label>
+<input type="range" id="pfK" min="5" max="200" step="5" value="60">
+<label for="pfA">Technology level: <span id="pfAO"></span></label>
+<input type="range" id="pfA" min="1" max="2" step="0.1" value="1">
+<p class="result-line" id="pfTxt"></p>
+</div>
+<p>Solow's model also predicts <span class="g" data-g="convergence">convergence</span>: poor countries, with little capital, should grow faster than rich ones, since each new machine adds so much. That's happened in some places, from postwar Western Europe and Japan to South Korea, Taiwan, Singapore and China, but many poor countries have not caught up at all. Something else must matter.</p>
+
+<h2 id="ideas">Ideas are different</h2>
+<p>Paul Romer, who shared the 2018 Nobel Prize, emphasized a special property of ideas: they're <b>non-rival</b>. A machine can only be used by one worker at a time, but a formula, a design or a piece of software can be used by everyone at once. That's why ideas can drive growth without diminishing returns, and why the size of the market, the number of researchers, and incentives to invent (like patents and competition) matter so much. Joseph Schumpeter called the process <span class="g" data-g="creative-destruction">creative destruction</span>: new ideas and firms displace old ones, which is painful for those displaced and essential for progress.</p>
+
+<h2 id="institutions">Institutions: the rules of the game</h2>
+<p>Why do some countries accumulate capital, educate workers and adopt new ideas while others don't? Daron Acemoglu, Simon Johnson and James Robinson, who shared the 2024 Nobel Prize, argue the deepest cause is <span class="g" data-g="institutions">institutions</span>: the political and economic rules that determine who gets the rewards of effort and investment.</p>
+<ul>
+  <li><strong>Inclusive institutions</strong> protect property rights, enforce contracts, allow open entry for new businesses, and constrain those in power. People invest because they expect to keep the gains.</li>
+  <li><strong>Extractive institutions</strong> concentrate power and wealth in a small elite who take from everyone else. Investment and innovation wither.</li>
+</ul>
+<div class="box example">
+<p class="bh">Natural experiments</p>
+<ul>
+  <li><b>The two Koreas.</b> Same people, language and history until 1945. South Korea is now one of the world's richest countries; North Korea one of the poorest, with income per person estimated at a small fraction of the South's. Satellite photos at night show the South ablaze and the North dark.</li>
+  <li><b>Nogales.</b> A fence divides the city of Nogales between Arizona and Sonora, Mexico. Same climate, same culture, often the same families; very different incomes, schools, roads and life expectancy on each side, shaped by different national institutions.</li>
+  <li><b>East and West Germany</b> diverged sharply under different systems between 1949 and 1990.</li>
+</ul>
+</div>
+<p>Geography, culture and history matter too, and economists still argue about the weights. But the evidence that rules and governance make an enormous difference is strong.</p>
+
+<h2 id="productivity">America's productivity story</h2>
+<p><span class="g" data-g="productivity">Productivity</span>, output per hour worked, is the single best predictor of long-run wages. US productivity growth has come in waves:</p>
+<figure class="fig figbox">
+  <p class="chart-title">US labor productivity growth by era</p>
+  <p class="chart-sub">Average annual growth in output per hour, nonfarm business sector. Approximate.</p>
+  <div id="chProd"></div>
+  <figcaption>Source: Bureau of Labor Statistics productivity data, rounded. The difference between 2.8% and 1.5% a year compounds to a standard of living roughly 30% higher after 20 years.</figcaption>
+</figure>
+<p>The postwar boom drew on electricity, the car, the highway system and mass education. The slowdown after 1973 is still debated. The late-1990s surge came from information technology finally spreading through the economy, years after economist Robert Solow quipped in 1987 that "you can see the computer age everywhere but in the productivity statistics." Whether artificial intelligence will produce the next surge is the great economic question of the late 2020s; previous general-purpose technologies took a decade or more to show up in the numbers.</p>
+
+<h2 id="catch-up">Catch-up growth and its limits</h2>
+<p>The fastest growth in history has come from countries catching up: borrowing technology that already exists elsewhere, moving workers from farms to factories, and investing heavily. China grew around 10% a year for three decades after reforms began in 1978, lifting hundreds of millions out of poverty. But catch-up gets harder as a country gets richer. Many economies stall at middle-income levels, unable to make the shift from copying to innovating, a pattern called the middle-income trap. China's growth has slowed markedly as its population ages and its property boom has deflated.</p>
+<div class="stats-grid">
+  <div class="stat"><span class="v">~38%</span><span class="l">of humanity lived in extreme poverty in 1990</span><span class="s">World Bank, former $2.15/day line</span></div>
+  <div class="stat"><span class="v">&lt;10%</span><span class="l">did by 2019, despite billions more people</span><span class="s">Most of the decline in Asia</span></div>
+</div>
+<p>In 2025 the World Bank raised its extreme-poverty line to $3.00 a day, which puts both levels higher but shows the same steep decline.</p>
+
+<h2 id="demographics">Demographics and the future</h2>
+<p>Growth also depends on how many people are working. Rich countries and China are aging fast: fewer workers support more retirees, which slows growth and strains pension and health systems. China's population has been shrinking since 2022. Africa, by contrast, has the world's youngest and fastest-growing population; whether it gains a "demographic dividend" depends on education, jobs and institutions. Immigration, higher participation by older workers and women, and automation are the main offsets for aging countries.</p>
+
+<div class="box myth">
+<p class="bh">Myth vs fact</p>
+<p class="claim">"Some countries are poor because they lack natural resources."</p>
+<p>Resources help, but many resource-rich countries are poor, and many resource-poor ones are rich. Oil wealth can even hurt, by fueling corruption, conflict and an overvalued currency that crushes other industries, a pattern called the resource curse. Institutions, education and the ability to adopt technology matter far more.</p>
+</div>
+
+<div class="box key">
+<p class="bh">Key takeaways</p>
+<ul>
+  <li>Sustained growth is historically new, starting around 1800; compounding turns small growth differences into huge income gaps.</li>
+  <li>Growth comes from labor, capital, human capital and, above all, technology and ideas.</li>
+  <li>Capital has diminishing returns, so lasting growth in income per person requires ongoing innovation.</li>
+  <li>Ideas are non-rival, which is why they can drive growth without limit.</li>
+  <li>Inclusive institutions that protect property, enforce contracts and constrain power are a deep cause of prosperity.</li>
+  <li>US productivity growth has come in waves; whether AI starts a new one is the open question.</li>
+</ul>
+</div>
+
+<div class="quiz" data-title="Why some countries are rich">
+<script type="application/json">
+[
+{"q":"Roughly how long does it take income to double at 2% annual growth?","o":["10 years","20 years","35 years","70 years"],"a":2,"w":"70 ÷ 2 = 35 years."},
+{"q":"Why can't a country grow forever just by building more machines, according to Solow?","o":["Machines are illegal to import","Diminishing returns: each extra unit of capital adds less output","Workers refuse to use them","Taxes on capital"],"a":1,"w":"Eventually investment only replaces depreciation. Lasting growth needs better technology."},
+{"q":"What does it mean that ideas are non-rival?","o":["Ideas can't be patented","Many people can use the same idea at once without using it up","Ideas have no value","Only one company can use an idea"],"a":1,"w":"That's why ideas can drive growth without diminishing returns."},
+{"q":"What do the two Koreas illustrate?","o":["Geography decides income","Culture decides income","Institutions can produce vastly different outcomes for similar people","Natural resources decide income"],"a":2,"w":"Same people and history, different political and economic systems, wildly different results."}
+]
+</script>
+</div>
+
+<div class="box deeper">
+<p class="bh">Go deeper: sources and reading</p>
+<ul>
+  <li>Robert Solow, "A Contribution to the Theory of Economic Growth," <i>Quarterly Journal of Economics</i> (1956).</li>
+  <li>Paul Romer, "Endogenous Technological Change," <i>Journal of Political Economy</i> (1990).</li>
+  <li>Daron Acemoglu and James Robinson, <i>Why Nations Fail</i> (2012).</li>
+  <li>Robert Gordon, <i>The Rise and Fall of American Growth</i> (2016).</li>
+  <li>Joel Mokyr, <i>A Culture of Growth</i> (2016); Deirdre McCloskey, <i>Bourgeois Equality</i> (2016).</li>
+  <li>Our World in Data, <a href="https://ourworldindata.org/economic-growth">Economic Growth</a> and <a href="https://ourworldindata.org/poverty">Poverty</a>; Maddison Project Database.</li>
+  <li>Bureau of Labor Statistics, <a href="https://www.bls.gov/productivity/">Productivity and Costs</a>.</li>
+  <li>Robert Lucas, "On the Mechanics of Economic Development," <i>Journal of Monetary Economics</i> (1988).</li>
+</ul>
+</div>
+
+</article>
+</div>
+</main>
+<footer class="site-foot"></footer>
+<script src="../assets/icons.js"></script>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/sections.js"></script>
+<script src="../assets/site.js"></script>
+<script src="../assets/charts.js"></script>
+<script>
+(function () {
+  "use strict";
+  function $(id) { return document.getElementById(id); }
+  function race() {
+    function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+    var a = Math.max(1, parseFloat($("raA").value) || 1), ag = clamp(parseFloat($("raAg").value) || 0, -20, 20) / 100, b = Math.max(1, parseFloat($("raB").value) || 1), bg = clamp(parseFloat($("raBg").value) || 0, -20, 20) / 100;
+    var A = [], B = [], cross = null;
+    for (var y = 0; y <= 80; y++) {
+      var va = a * Math.pow(1 + ag, y), vb = b * Math.pow(1 + bg, y);
+      A.push([y, va]); B.push([y, vb]);
+      if (cross === null && va >= vb && y > 0) cross = y;
+    }
+    var hi = Math.max(A[80][1], B[80][1]);
+    HEWChart.line($("raChart"), {
+      aria: "Income per person over 80 years for two countries", h: 260,
+      series: [{ name: "Richer", color: "var(--s1)", data: B }, { name: "Poorer", color: "var(--s2)", data: A }],
+      x: { min: 0, max: 80, ticks: [0, 20, 40, 60, 80] }, y: { min: 0, fmt: function (v) { return v >= 1e6 ? "$" + (v / 1e6).toFixed(1) + "M" : "$" + Math.round(v / 1000) + "k"; } },
+      tipX: function (v) { return "Year " + v; }, tipFmt: function (v) { return HEW.usd(v); }, xName: "Year", tableRows: 17
+    });
+    $("raTxt").innerHTML = (a >= b ? "The first country already earns at least as much per person, so there's no gap to close." : ag > bg ? (cross !== null ? "The poorer country catches up after <b>" + cross + " year" + (cross === 1 ? "" : "s") + "</b>." : "Even at these rates, the poorer country doesn't catch up within 80 years.") : "The poorer country isn't growing faster, so the gap never closes.") +
+      " Doubling times: " + (ag > 0 ? (70 / (ag * 100)).toFixed(0) + " years" : "never") + " for the poorer country, " + (bg > 0 ? (70 / (bg * 100)).toFixed(0) + " years" : "never") + " for the richer one.";
+  }
+  ["raA", "raAg", "raB", "raBg"].forEach(function (id) { $(id).addEventListener("input", race); }); race();
+  // Production function
+  var NS = "http://www.w3.org/2000/svg", svg = $("pfSvg");
+  function el(t, a) { var e = document.createElementNS(NS, t); for (var k in a) e.setAttribute(k, a[k]); svg.appendChild(e); return e; }
+  var X0 = 50, Y0 = 225, W = 390, H = 200, KMAX = 200, YMAX = 12;
+  function x(k) { return X0 + k / KMAX * W; } function y(v) { return Y0 - v / YMAX * H; }
+  function f(A, k) { return A * Math.pow(k, 1 / 3); }
+  function pf() {
+    var k = +$("pfK").value, A = +$("pfA").value;
+    $("pfKO").textContent = k; $("pfAO").textContent = A.toFixed(1) + "×";
+    svg.innerHTML = "";
+    el("line", { x1: X0, y1: Y0, x2: X0 + W, y2: Y0, style: "stroke:var(--slate)" });
+    el("line", { x1: X0, y1: Y0, x2: X0, y2: Y0 - H, style: "stroke:var(--slate)" });
+    var t1 = el("text", { x: X0 + W, y: Y0 + 24, "text-anchor": "end", style: "fill:var(--ink2);font:13px var(--sans)" }); t1.textContent = "Capital per worker →";
+    var t2 = el("text", { x: X0 - 6, y: Y0 - H - 6, style: "fill:var(--ink2);font:13px var(--sans)" }); t2.textContent = "↑ Output per worker";
+    function curve(AA, style) { var d = ""; for (var kk = 0; kk <= KMAX; kk += 2) d += (kk ? "L" : "M") + x(kk) + "," + y(f(AA, kk)); el("path", { d: d, style: style }); }
+    curve(1, "fill:none;stroke:var(--s1);stroke-width:" + (A > 1 ? 1.5 : 2.5) + ";opacity:" + (A > 1 ? 0.45 : 1));
+    if (A > 1) curve(A, "fill:none;stroke:var(--note);stroke-width:2.5");
+    el("circle", { cx: x(k), cy: y(f(A, k)), r: 7, style: "fill:var(--ink);stroke:var(--card);stroke-width:2" });
+    var out = f(A, k), mp = f(A, k + 10) - out;
+    $("pfTxt").innerHTML = "Output per worker: <b>" + out.toFixed(2) + "</b>. Ten more units of capital would add only " + mp.toFixed(2) + (k > 100 ? ": diminishing returns have set in hard." : ".") + (A > 1 ? " Better technology (" + A.toFixed(1) + "×) lifts output at every level of capital: the green curve. That's the only route to lasting growth in Solow's model." : " Now try raising technology instead.");
+    HEW.fitText(svg, 12);
+  }
+  window.addEventListener("resize", function () { HEW.fitText(svg, 12); });
+  ["pfK", "pfA"].forEach(function (id) { $(id).addEventListener("input", pf); }); pf();
+  HEWChart.bars($("chProd"), {
+    aria: "US productivity growth by era", labelW: 140, fmt: function (v) { return "~" + v.toFixed(1) + "%"; },
+    items: [{ label: "1948–1973", v: 2.8 }, { label: "1973–1995", v: 1.5 }, { label: "1995–2004", v: 3.0 }, { label: "2005–2019", v: 1.5 }]
+  });
+})();
+</script>
+</body>
+</html>

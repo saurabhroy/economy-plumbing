@@ -94,7 +94,6 @@
 </figure>
 <p>For every overnight rate inside this corridor, and how the edges hold up under stress, see <a href="money-markets.html">Money markets and the rate hierarchy</a> and <a href="backstops.html">The Fed's backstops and the Treasury's cash</a>.</p>
 
-<div class="film" data-film="fed-hike"></div>
 
 <h2 id="qe-qt">QE and QT</h2>
 <p>When short-term rates hit zero in 2008 and 2020, the Fed needed another tool. <span class="g" data-g="qe">Quantitative easing</span> means buying long-term Treasuries and mortgage-backed securities in bulk, paying with newly created reserves. It works mainly by:</p>
@@ -124,18 +123,6 @@
 <h2 id="taylor-rule">How the Fed decides: the Taylor rule</h2>
 <p>In 1993 Stanford economist John Taylor noticed that a simple formula described Fed decisions surprisingly well. The <span class="g" data-g="taylor-rule">Taylor rule</span> says the policy rate should rise above its neutral level when inflation is above target or the economy is running hot:</p>
 <p class="eq">Rate = neutral real rate + inflation + ½ × (inflation − 2%) + ½ × output gap<small>The Fed doesn't follow any rule mechanically, but it publishes several rules' prescriptions in its semiannual Monetary Policy Report.</small></p>
-<div class="widget" id="tay">
-<p class="wh">Calculator</p>
-<p class="wt">Be the Fed</p>
-<p class="wd">Set the economy's conditions and see what the Taylor rule suggests. Defaults are rough late-2026 conditions; economists disagree about each input, especially the neutral rate.</p>
-<div class="row">
-  <div><label for="tyP">Inflation (%)</label><input type="number" id="tyP" value="3.0" step="0.1"></div>
-  <div><label for="tyG">Output gap (% of potential GDP)</label><input type="number" id="tyG" value="0.5" step="0.25"><span class="hint">Positive = running hot</span></div>
-  <div><label for="tyR">Neutral real rate (%)</label><input type="number" id="tyR" value="1.0" step="0.25"><span class="hint">"r-star"</span></div>
-</div>
-<div class="readouts"><div>Taylor rule rate<span class="o" id="tyOut">–</span></div><div class="right">Actual target range<span class="o">3.75–4.00%</span></div></div>
-<p class="result-line" id="tyTxt"></p>
-</div>
 <p>The <span class="g" data-g="neutral-rate">neutral rate</span>, the rate that neither speeds up nor slows the economy, is the big unknown. Fed officials' long-run estimates of the nominal neutral rate have mostly been around 3%, implying a real neutral rate near 1%, but estimates range widely.</p>
 
 <h2 id="last-resort">Lender of last resort</h2>
@@ -210,22 +197,5 @@
 <script src="../assets/glossary.js"></script>
 <script src="../assets/sections.js"></script>
 <script src="../assets/site.js"></script>
-<script src="../assets/films.js"></script>
-<script src="../assets/film.js"></script>
-<script>
-(function () {
-  function $(id) { return document.getElementById(id); }
-  function upd() {
-    var p = parseFloat($("tyP").value) || 0, g = parseFloat($("tyG").value) || 0, r = parseFloat($("tyR").value) || 0;
-    var i = r + p + 0.5 * (p - 2) + 0.5 * g;
-    $("tyOut").textContent = i.toFixed(2) + "%";
-    var mid = 3.875, d = i - mid;
-    $("tyTxt").innerHTML = "With inflation at " + p + "% and the economy " + (g > 0 ? "running " + g + "% above" : g < 0 ? Math.abs(g) + "% below" : "at") + " potential, the rule suggests about <b>" + i.toFixed(2) + "%</b>, " +
-      (Math.abs(d) < 0.25 ? "close to the Fed's current range." : d > 0 ? Math.abs(d).toFixed(2) + " points above the middle of the current range: by this rule, policy is too loose." : Math.abs(d).toFixed(2) + " points below the middle of the current range: by this rule, policy is too tight.") +
-      " Notice how much the answer depends on the neutral rate, which no one can observe.";
-  }
-  ["tyP", "tyG", "tyR"].forEach(function (id) { $(id).addEventListener("input", upd); }); upd();
-})();
-</script>
 </body>
 </html>

@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How currency markets work · How the US Economy Works</title>
-<meta name="description" content="The $9.6-trillion-a-day foreign exchange market explained: how quotes work, who trades, spot, forwards and swaps, what moves exchange rates, carry trades, pegs, the impossible trinity and famous currency crises. With calculators.">
+<meta name="description" content="The $9.6-trillion-a-day foreign exchange market explained: how quotes work, who trades, spot, forwards and swaps, what moves exchange rates, carry trades, pegs, the impossible trinity and famous currency crises.">
 <meta property="og:title" content="How currency markets work">
-<meta property="og:description" content="The $9.6-trillion-a-day market, explained with calculators and real crises.">
+<meta property="og:description" content="The $9.6-trillion-a-day market, explained with real crises.">
 <meta property="og:site_name" content="How the US Economy Works">
 <meta property="og:image" content="https://saurabhroy.github.io/economy-plumbing/assets/og.png">
 <meta property="og:image:width" content="1200">
@@ -114,7 +114,6 @@
 </script>
 </div>
 
-<div class="film" data-film="fx-trade"></div>
 
 <div class="tbl-wrap">
 <table class="tbl">
@@ -142,17 +141,6 @@
   <li><strong><span class="g" data-g="cross-rate">Cross rates</span></strong> link pairs without the dollar. If EUR/USD is 1.12 and USD/JPY is 158, then EUR/JPY = 1.12 × 158 = 176.96.</li>
 </ul>
 
-<div class="widget" id="conv">
-<p class="wh">Calculator</p>
-<p class="wt">What does changing money really cost you?</p>
-<p class="wd">Big banks trade with each other at spreads of a fraction of a cent. Ordinary customers pay far more, often hidden inside the rate rather than shown as a fee. Rates here are round illustrative numbers, not live quotes.</p>
-<div class="row">
-  <div><label for="cvAmt">You change (US dollars)</label><input type="number" id="cvAmt" value="1000" min="1" step="50"></div>
-  <div><label for="cvCur">Into</label><select id="cvCur"></select></div>
-</div>
-<div class="tbl-wrap" style="margin:6px 0 0"><table class="tbl"><thead><tr><th>Where you change it</th><th class="r">Typical markup</th><th class="r">You get</th><th class="r">Cost to you</th></tr></thead><tbody id="cvBody"></tbody></table></div>
-<p class="note" id="cvNote"></p>
-</div>
 
 <h2 id="who-trades">Who trades, and why</h2>
 <p>About half of all trading happens between dealers themselves, laying off risk they picked up from clients. Nearly all the rest is with other financial firms. Non-financial companies are only around 5% of volume, but they're the reason the market exists.</p>
@@ -223,20 +211,6 @@
 <p>A bank offering a one-year forward has to hedge it. To promise you yen for dollars in a year, it can borrow yen today, convert them to dollars, and invest the dollars for a year. The forward rate has to make that round trip break even, which gives the rule called <span class="g" data-g="cip">covered interest parity</span>:</p>
 <p class="eq">Forward = Spot × (1 + quote-currency rate) ÷ (1 + base-currency rate)<small>For USD/JPY, the quote currency is yen and the base is dollars. The higher-rate currency trades at a discount in the forward market.</small></p>
 
-<div class="widget" id="cip">
-<p class="wh">Calculator</p>
-<p class="wt">Find the forward rate</p>
-<p class="wd">Set today's USD/JPY rate and each country's interest rate. The forward rate that leaves no free lunch appears below.</p>
-<div class="row">
-  <div><label for="cpS">Spot USD/JPY</label><input type="number" id="cpS" value="158" step="0.5"></div>
-  <div><label for="cpU">US interest rate (%)</label><input type="number" id="cpU" value="4.0" step="0.25"></div>
-  <div><label for="cpJ">Japan interest rate (%)</label><input type="number" id="cpJ" value="1.25" step="0.25"></div>
-  <div><label for="cpM">Months ahead</label><select id="cpM"><option value="1">1</option><option value="3">3</option><option value="6">6</option><option value="12" selected>12</option></select></div>
-</div>
-<div class="readouts"><div>Forward USD/JPY<span class="o" id="cpF">–</span></div><div class="right">Forward points<span class="o" id="cpP">–</span></div></div>
-<p class="note">Forward points are the gap between the forward and today's rate, counted in pips (0.01 yen for USD/JPY). Dealers quote forwards this way: −418 points means the forward is 4.18 yen below spot.</p>
-<p class="result-line" id="cpTxt"></p>
-</div>
 
 <p>In practice covered interest parity held almost perfectly before 2008. Since then small gaps, called the <b>cross-currency basis</b>, have persisted, because banks face capital rules that make arbitrage costly and because demand to borrow dollars through FX swaps often outstrips supply. When the basis widens sharply, it's a sign of a global dollar shortage, as in March 2020.</p>
 
@@ -266,18 +240,6 @@
 
 <h2 id="ppp-big-mac">Is a currency too cheap? The Big Mac test</h2>
 <p>Since 1986 <i>The Economist</i> has published a lighthearted check on PPP: the <span class="g" data-g="big-mac-index">Big Mac index</span>. A Big Mac is the same product almost everywhere, so its price in different countries, converted at market exchange rates, should be similar. When it isn't, the currency may be under- or overvalued, at least in burger terms.</p>
-<div class="widget" id="bm">
-<p class="wh">Calculator</p>
-<p class="wt">Burgernomics</p>
-<p class="wd">Enter what a Big Mac (or anything identical) costs in each country and the market exchange rate. Default prices are illustrative.</p>
-<div class="row">
-  <div><label for="bmU">US price ($)</label><input type="number" id="bmU" value="6.00" step="0.05"></div>
-  <div><label for="bmL">Price abroad (local currency)</label><input type="number" id="bmL" value="480" step="5"></div>
-  <div><label for="bmX">Market rate (local per $)</label><input type="number" id="bmX" value="158" step="0.5"></div>
-</div>
-<div class="readouts"><div>Implied PPP rate<span class="o" id="bmP">–</span></div><div class="right">Currency looks<span class="o" id="bmV">–</span></div></div>
-<p class="result-line" id="bmTxt"></p>
-</div>
 <p>Don't take the burger too literally. Prices of local services, like rent and wages, are naturally lower in poorer countries, so their currencies almost always look "cheap" on PPP. That's the Balassa–Samuelson effect. PPP is a weak guide over months and a decent guide over decades.</p>
 
 <h2 id="regimes">Floats, pegs and everything between</h2>
@@ -404,49 +366,11 @@
 <script src="../assets/sections.js"></script>
 <script src="../assets/site.js"></script>
 <script src="../assets/charts.js"></script>
-<script src="../assets/films.js"></script>
-<script src="../assets/film.js"></script>
 <script>
 (function () {
   "use strict";
   function $(id) { return document.getElementById(id); }
   function num(id) { var v = parseFloat($(id).value); return isFinite(v) ? v : 0; }
-
-  // ---------- Converter ----------
-  var CUR = [
-    ["EUR", "euros", 1 / 1.12, "€", 2], ["JPY", "yen", 158, "¥", 0], ["GBP", "pounds", 1 / 1.34, "£", 2],
-    ["MXN", "pesos", 18.5, "MX$", 0], ["CAD", "Canadian dollars", 1.38, "C$", 2], ["INR", "rupees", 88, "₹", 0],
-    ["CHF", "Swiss francs", 0.80, "CHF ", 2], ["CNY", "yuan", 7.1, "¥", 0]
-  ];
-  var CH = [["Interbank (big banks with each other)", 0.0001], ["Online money transfer service", 0.006], ["Card abroad with a 3% foreign fee", 0.03], ["Your bank's branch", 0.045], ["Airport currency kiosk", 0.11]];
-  var sel = $("cvCur");
-  CUR.forEach(function (c, i) { var o = document.createElement("option"); o.value = i; o.textContent = c[1] + " (" + c[0] + ")"; sel.appendChild(o); });
-  function conv() {
-    var amt = Math.max(0, num("cvAmt")), c = CUR[+sel.value], rate = c[2];
-    var fmt = function (v) { return c[3] + HEW.n(v, c[4]); };
-    $("cvBody").innerHTML = CH.map(function (ch) {
-      var got = amt * rate * (1 - ch[1]), cost = amt * ch[1];
-      return "<tr><th>" + ch[0] + "</th><td class=\"r\">" + (ch[1] * 100).toFixed(ch[1] < 0.01 ? 2 : 1) + "%</td><td class=\"r\">" + fmt(got) + "</td><td class=\"r" + (ch[1] > 0.02 ? " neg" : "") + "\">" + HEW.usd(cost, 2) + "</td></tr>";
-    }).join("");
-    var pairTxt = (c[0] === "EUR" || c[0] === "GBP") ? c[0] + "/USD " + (1 / rate).toFixed(4) : "USD/" + c[0] + " " + rate.toFixed(c[4] ? 4 : 2);
-    $("cvNote").textContent = "Mid-market rate used: " + pairTxt + ". The same " + HEW.usd(amt) + " can lose " + HEW.usd(amt * 0.11, 0) + " at an airport kiosk versus about " + HEW.usd(amt * 0.006, 2) + " with a low-cost transfer service. Always compare the rate you're offered with the mid-market rate, not just the advertised fee.";
-  }
-  ["cvAmt", "cvCur"].forEach(function (id) { $(id).addEventListener("input", conv); });
-  conv();
-
-  // ---------- Covered interest parity ----------
-  function cip() {
-    var s = num("cpS"), u = num("cpU") / 100, j = num("cpJ") / 100, m = +$("cpM").value, t = m / 12;
-    if (s <= 0 || u <= -1 || j <= -1) { $("cpF").textContent = "–"; $("cpP").textContent = "–"; $("cpTxt").textContent = "Enter a positive exchange rate and interest rates above −100%."; return; }
-    var f = s * (1 + j * t) / (1 + u * t);
-    $("cpF").textContent = f.toFixed(2);
-    var pts = (f - s) * 100;
-    $("cpP").textContent = (pts < 0 ? "−" : "+") + HEW.n(Math.abs(pts), 0);
-    var stronger = f < s ? "yen" : "dollar";
-    $("cpTxt").innerHTML = "In " + m + " month" + (m > 1 ? "s" : "") + ", one dollar will buy <b>" + f.toFixed(2) + " yen</b> under a forward contract, versus " + s.toFixed(2) + " today. The " + stronger + " trades at a forward premium of " + HEW.pct(Math.abs(f / s - 1) * 100, 2) + ", which almost exactly cancels the interest gap of " + HEW.pct(Math.abs(u - j) * t * 100, 2) + " over the period. Borrowing yen to earn dollar interest <i>and</i> hedging it earns nothing extra.";
-  }
-  ["cpS", "cpU", "cpJ", "cpM"].forEach(function (id) { $(id).addEventListener("input", cip); });
-  cip();
 
   // ---------- Carry trade ----------
   function carry() {
@@ -467,18 +391,6 @@
   }
   ["crS", "crJ", "crU", "crMove"].forEach(function (id) { $(id).addEventListener("input", carry); });
   carry();
-
-  // ---------- Big Mac ----------
-  function bm() {
-    var u = num("bmU"), l = num("bmL"), x = num("bmX");
-    if (u <= 0 || x <= 0 || l <= 0) { $("bmP").textContent = "–"; $("bmV").textContent = "–"; $("bmTxt").textContent = "Enter positive prices and a positive exchange rate."; return; }
-    var p = l / u, val = (p / x - 1) * 100;
-    $("bmP").textContent = p.toFixed(p > 10 ? 1 : 3);
-    $("bmV").textContent = Math.abs(val) < 1 ? "fairly valued" : (val < 0 ? Math.abs(val).toFixed(0) + "% undervalued" : val.toFixed(0) + "% overvalued");
-    $("bmTxt").innerHTML = "A Big Mac abroad costs " + HEW.n(l, 2) + " local units, which at the market rate is <b>" + HEW.usd(l / x, 2) + "</b>, versus " + HEW.usd(u, 2) + " in the US. For prices to match, the exchange rate would have to be " + p.toFixed(2) + " per dollar instead of " + x.toFixed(2) + ".";
-  }
-  ["bmU", "bmL", "bmX"].forEach(function (id) { $(id).addEventListener("input", bm); });
-  bm();
 
   // ---------- Trilemma ----------
   var picked = [];

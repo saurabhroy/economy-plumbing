@@ -247,12 +247,4 @@ window.HEW_SECTIONS = [["banks","what-banks-do","What banks do"],
 ["wall-street","derivatives","Swaps"],
 ["wall-street","derivatives","Credit default swaps"],
 ["wall-street","leverage","Leverage, margin and margin calls"],
-["wall-street","reforms","After 2008: clearing and reform"],
-["your-money","rates-reach-you","How interest rates reach you"],
-["your-money","mortgage","Mortgages"],
-["your-money","credit-cards","Credit card debt"],
-["your-money","savings","Savings and inflation"],
-["your-money","investing","Investing basics"],
-["your-money","recession-ready","Preparing for a downturn"],
-["your-money","the-dollar-and-you","The dollar and you"],
-["your-money","credit-score","Your credit score"]];
+["wall-street","reforms","After 2008: clearing and reform"]];

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Interest rates and bonds · How the US Economy Works</title>
-<meta name="description" content="Compound interest, present value, why bond prices and yields move in opposite directions, duration, the yield curve and recession signals, real rates, credit spreads and ratings. With calculators.">
+<meta name="description" content="Compound interest, present value, why bond prices and yields move in opposite directions, duration, the yield curve and recession signals, real rates, credit spreads and ratings.">
 <meta property="og:title" content="Interest rates and bonds">
 <meta property="og:description" content="The price of time and the price of risk: compounding, bonds, the yield curve and credit ratings.">
 <meta property="og:site_name" content="How the US Economy Works">
@@ -45,18 +45,6 @@
 
 <h2 id="compounding">Compounding: interest on interest</h2>
 <p>With <span class="g" data-g="compound-interest">compound interest</span>, each year's interest is added to the balance and earns interest too. Over long periods the effect is enormous. A handy shortcut, the rule of 72: divide 72 by the interest rate to get the years needed to double your money. At 6%, money doubles in about 12 years; at 9%, in about 8.</p>
-<div class="widget" id="cmp">
-<p class="wh">Calculator</p>
-<p class="wt">Watch money compound</p>
-<div class="row">
-  <div><label for="cmA">Starting amount ($)</label><input type="number" id="cmA" value="10000" step="500"></div>
-  <div><label for="cmM">Added each month ($)</label><input type="number" id="cmM" value="200" step="50"></div>
-  <div><label for="cmR">Annual return (%)</label><input type="number" id="cmR" value="6" step="0.5"></div>
-  <div><label for="cmY">Years</label><input type="number" id="cmY" value="30" step="1" min="1" max="60"></div>
-</div>
-<div class="readouts"><div>You put in<span class="o" id="cmIn">–</span></div><div>Growth<span class="o" id="cmG">–</span></div><div class="right">Final balance<span class="o" id="cmF">–</span></div></div>
-<div id="cmChart" style="margin-top:12px"></div>
-</div>
 <p>Compounding works in reverse on debts: a $5,000 credit card balance at 22% interest, with only minimum payments, can take well over a decade to pay off.</p>
 
 <h2 id="present-value">Present value: what future money is worth today</h2>
@@ -98,14 +86,6 @@
 
 <h3>Duration: how much a bond's price moves</h3>
 <p>Long-term bonds are much more sensitive to interest rates than short-term ones, because their payments stretch further into the future. <span class="g" data-g="duration">Duration</span> measures that sensitivity: if a bond has a duration of 8, a 1-point rise in yields cuts its price by about 8%.</p>
-<div class="widget" id="dur">
-<p class="wh">Calculator</p>
-<p class="wt">What a rate rise does to bond prices</p>
-<label for="duR">Change in interest rates: <span id="duRO"></span></label>
-<input type="range" id="duR" min="-3" max="4" step="0.25" value="1">
-<div class="tbl-wrap" style="margin:6px 0 0"><table class="tbl"><thead><tr><th>Bond (coupon 4%, starts at par)</th><th class="r">Duration</th><th class="r">Price change</th></tr></thead><tbody id="duBody"></tbody></table></div>
-<p class="note">Exact prices, not the duration shortcut, so you can see convexity: prices rise more when rates fall than they drop when rates rise by the same amount.</p>
-</div>
 <p>This is how "safe" bonds can lose a lot of money. Some long-term Treasuries issued in 2020 with coupons near 1.25% had lost more than half their market value by late 2023, after yields rose by about 3.5 points. If held to maturity they still repay in full, but anyone forced to sell, like Silicon Valley Bank, books the loss.</p>
 
 <h2 id="yield-curve">The yield curve</h2>
@@ -214,20 +194,6 @@
 (function () {
   "use strict";
   function $(id) { return document.getElementById(id); }
-  // Compounding
-  function cmp() {
-    var A = Math.max(0, parseFloat($("cmA").value) || 0), M = Math.max(0, parseFloat($("cmM").value) || 0), r = Math.max(-50, Math.min(50, parseFloat($("cmR").value) || 0)) / 100, Y = Math.max(1, Math.min(60, parseInt($("cmY").value, 10) || 1));
-    var bal = A, inp = A, pts = [[0, A]], ins = [[0, A]], mr = r / 12;
-    for (var m = 1; m <= Y * 12; m++) { bal = bal * (1 + mr) + M; inp += M; if (m % 12 === 0) { pts.push([m / 12, bal]); ins.push([m / 12, inp]); } }
-    $("cmIn").textContent = HEW.usd(inp); $("cmG").textContent = HEW.usd(bal - inp); $("cmF").textContent = HEW.usd(bal);
-    HEWChart.line($("cmChart"), {
-      aria: "Growth of savings over time", h: 260,
-      series: [{ name: "Balance", color: "var(--note)", data: pts, area: true }, { name: "Paid in", color: "var(--s2)", data: ins }],
-      x: { min: 0, max: Y }, y: { min: 0, fmt: function (v) { return v >= 1e6 ? "$" + (v / 1e6).toFixed(1) + "M" : "$" + Math.round(v / 1000) + "k"; } },
-      tipX: function (v) { return "Year " + v; }, tipFmt: function (v) { return HEW.usd(v); }, xName: "Year", tableRows: 20
-    });
-  }
-  ["cmA", "cmM", "cmR", "cmY"].forEach(function (id) { $(id).addEventListener("change", cmp); $(id).addEventListener("input", cmp); }); cmp();
   // Seesaw
   var price = $("price"), beam = $("beam");
   function bond() {
@@ -238,18 +204,6 @@
     $("bondNote").textContent = "The bond pays a fixed $50 a year. A buyer paying " + HEW.usd(p) + " earns " + y.toFixed(2) + "%. " + dir;
   }
   price.addEventListener("input", bond); bond();
-  // Duration
-  function pv(c, y, n) { var s = 0; for (var t = 1; t <= n; t++) s += c / Math.pow(1 + y, t); return s + 100 / Math.pow(1 + y, n); }
-  function dur(c, y, n) { var s = 0, P = pv(c, y, n); for (var t = 1; t <= n; t++) s += t * c / Math.pow(1 + y, t); s += n * 100 / Math.pow(1 + y, n); return s / P / (1 + y); }
-  function du() {
-    var d = +$("duR").value;
-    $("duRO").textContent = (d > 0 ? "+" : "") + d.toFixed(2) + " points";
-    $("duBody").innerHTML = [["2-year note", 2], ["5-year note", 5], ["10-year note", 10], ["30-year bond", 30]].map(function (b) {
-      var p = pv(4, 0.04 + d / 100, b[1]), ch = p - 100;
-      return "<tr><th>" + b[0] + "</th><td class=\"r\">" + dur(4, 0.04, b[1]).toFixed(1) + "</td><td class=\"r " + (ch < 0 ? "neg" : "pos") + "\">" + (ch >= 0 ? "+" : "") + ch.toFixed(1) + "%</td></tr>";
-    }).join("");
-  }
-  $("duR").addEventListener("input", du); du();
   // Yield curve shapes
   var M = [0.25, 0.5, 1, 2, 3, 5, 7, 10, 20, 30];
   var SH = {

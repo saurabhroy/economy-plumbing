@@ -78,24 +78,12 @@
 <p>In the 1960s French finance minister Valéry Giscard d'Estaing complained that the US enjoyed an "<span class="g" data-g="exorbitant-privilege">exorbitant privilege</span>." What does America actually get?</p>
 <ul>
   <li><strong>Cheaper borrowing.</strong> Global demand for safe dollar assets lowers US interest rates, perhaps by a few tenths of a percentage point on Treasuries. On $32.8 trillion of debt, that's tens of billions of dollars a year.</li>
-  <li><strong>Interest-free loans from foreigners.</strong> Paper dollars held abroad are IOUs that pay no interest. Try the calculator below.</li>
+  <li><strong>Interest-free loans from foreigners.</strong> Paper dollars held abroad are IOUs that pay no interest.</li>
   <li><strong>Insurance.</strong> The US borrows in its own currency, so it can never be forced to default for lack of dollars. And in crises the dollar usually rises, so the US's foreign assets fall in dollar value less than its liabilities do; economists call this the US's role as the world's insurer.</li>
   <li><strong>Higher returns.</strong> The US tends to earn more on its foreign investments (often equity and factories) than it pays on its foreign debts (often safe bonds). That helps explain why US income payments abroad have stayed manageable despite a net international debt of $22.4 trillion.</li>
   <li><strong>Sanctions power.</strong> Almost every dollar payment ultimately clears through US banks, giving Washington leverage over anyone who needs dollars.</li>
 </ul>
 
-<div class="widget" id="seign">
-<p class="wh">Calculator</p>
-<p class="wt">The interest-free loan in foreigners' wallets</p>
-<p class="wd">There's about $2.49 trillion of US currency in circulation. Foreigners holding dollar bills are lending to the US at 0%. What's that worth each year?</p>
-<div class="row">
-  <div><label for="sgC">Currency in circulation ($ trillions)</label><input type="number" id="sgC" value="2.49" step="0.05"></div>
-  <div><label for="sgA">Share held abroad (%)</label><input type="number" id="sgA" value="45" step="5"></div>
-  <div><label for="sgR">Interest rate the US would otherwise pay (%)</label><input type="number" id="sgR" value="3.9" step="0.1"></div>
-</div>
-<div class="readouts"><div>Held abroad<span class="o" id="sgH">–</span></div><div class="right">Saved per year<span class="o" id="sgS">–</span></div></div>
-<p class="note">The Fed earns this as interest on the Treasuries backing the currency, and sends its profits to the Treasury. Estimates of the foreign-held share vary; Fed researchers put it at roughly half, higher for $100 bills.</p>
-</div>
 
 <h3>The costs</h3>
 <p>The privilege has a price. Steady foreign demand for dollars keeps the dollar stronger than trade alone would justify, which makes US exports dearer and imports cheaper. Some economists argue this has contributed to persistent trade deficits and the loss of manufacturing jobs, a case made forcefully in a 2024 paper by Stephen Miran, who later joined the Fed's Board; the paper proposed ways to push the dollar down.</p>
@@ -200,17 +188,5 @@
 <script src="../assets/glossary.js"></script>
 <script src="../assets/sections.js"></script>
 <script src="../assets/site.js"></script>
-<script>
-(function () {
-  function $(id) { return document.getElementById(id); }
-  function upd() {
-    var c = parseFloat($("sgC").value) || 0, a = (parseFloat($("sgA").value) || 0) / 100, r = (parseFloat($("sgR").value) || 0) / 100;
-    $("sgH").textContent = HEW.big(c * a * 1e12);
-    $("sgS").textContent = HEW.big(c * a * r * 1e12);
-  }
-  ["sgC", "sgA", "sgR"].forEach(function (id) { $(id).addEventListener("input", upd); });
-  upd();
-})();
-</script>
 </body>
 </html>

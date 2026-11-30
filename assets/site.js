@@ -12,8 +12,7 @@
     { n: 4, t: "The global economy" },
     { n: 5, t: "Markets and finance" },
     { n: 6, t: "The plumbing" },
-    { n: 7, t: "The big picture" },
-    { n: 8, t: "You" }
+    { n: 7, t: "The big picture" }
   ];
   var CHAPTERS = [
     { id: "economy", p: 1, t: "What an economy is", m: 13, d: "Scarcity, trade-offs, specialization and the circular flow: why billions of strangers manage to feed each other.", k: "scarcity opportunity cost specialization comparative advantage circular flow households firms incentives market economy command economy" },
@@ -42,12 +41,10 @@
     { id: "cycles", p: 7, t: "Booms and recessions", m: 13, d: "The business cycle, the output gap, the Phillips curve and the warning lights economists watch.", k: "business cycle recession expansion nber aggregate demand supply output gap phillips curve okun's law sahm rule yield curve leading indicators unemployment" },
     { id: "inflation", p: 7, t: "Inflation", m: 14, d: "What causes prices to rise, who wins and loses, how hyperinflations happen, and how central banks fight back.", k: "inflation deflation demand pull cost push expectations quantity theory mv=py hyperinflation weimar zimbabwe volcker 2021 shrinkflation wage price spiral stagflation" },
     { id: "growth", p: 7, t: "Why some countries are rich", m: 13, d: "Productivity, capital, ideas and institutions: the long-run forces that matter more than any recession.", k: "economic growth productivity solow capital labor technology institutions rule of 70 compounding human capital demographics ai convergence development" },
-    { id: "ideas", p: 7, t: "Schools of economic thought", m: 12, d: "Smith, Keynes, Hayek, Friedman, Minsky, MMT and more: where economists agree, and where they still fight.", k: "adam smith ricardo marx keynes hayek austrian friedman monetarism new classical new keynesian mmt behavioral economics minsky schools of thought" },
-    { id: "your-money", p: 8, t: "What it means for your money", m: 14, d: "Mortgages, savings, credit cards, inflation and the dollar: how the big machine shows up in your own budget.", k: "personal finance mortgage amortization savings credit card apr inflation emergency fund diversification index funds strong dollar travel recession" }
+    { id: "ideas", p: 7, t: "Schools of economic thought", m: 12, d: "Smith, Keynes, Hayek, Friedman, Minsky, MMT and more: where economists agree, and where they still fight.", k: "adam smith ricardo marx keynes hayek austrian friedman monetarism new classical new keynesian mmt behavioral economics minsky schools of thought" }
   ];
   var REFS = [
     { id: "map", t: "The complete map", d: "Every major part of the financial system on one page: savers, banks, funds, markets, credit default swaps, repo, regulators and the plumbing underneath.", k: "map financial system cds credit default swaps repo derivatives money market funds pensions insurers hedge funds stablecoins fannie freddie private credit clearinghouse fdic sec cftc regulators who is involved" },
-    { id: "watch", t: "Animated explainers", d: "Seven short animations showing who does what, step by step, with downloadable videos.", k: "video videos animation watch films explainers" },
     { id: "glossary", t: "Glossary", d: "Over 300 economic terms in plain English.", k: "definitions terms a-z" },
     { id: "timeline", t: "Timeline of economic history", d: "From the first coins to the 2026 yen interventions.", k: "history dates events" },
     { id: "myths", t: "Economic myths, corrected", d: "Common misunderstandings about money, debt, trade and the Fed.", k: "misconceptions myths facts" },
@@ -164,7 +161,7 @@
     var read = readList();
     var done = CHAPTERS.filter(function (c) { return read.indexOf(c.id) >= 0; }).length;
     var h = '<button type="button" class="tb-btn icon drawer-close" id="drawerClose" aria-label="Close">' + IC.close + '</button>' +
-      '<h2>How the US Economy Works</h2><p class="dr-sub">28 chapters in 8 parts, plus reference pages.</p>' +
+      '<h2>How the US Economy Works</h2><p class="dr-sub">27 chapters in 7 parts, plus reference pages.</p>' +
       '<div class="dr-progress">' + done + ' of ' + CHAPTERS.length + ' chapters read<div class="bar"><i style="width:' + (done / CHAPTERS.length * 100).toFixed(1) + '%"></i></div></div>' +
       '<h3>Start</h3><ol><li><a href="' + ROOT + 'index.html"' + (PAGE === "home" ? ' aria-current="page"' : "") + '><span class="num">◆</span><span>Home: the economy map</span><span></span></a></li></ol>';
     PARTS.forEach(function (p) {

@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the Treasury borrows · How the US Economy Works</title>
+<meta name="description" content="Inside a US Treasury auction: bills, notes, bonds, TIPS and FRNs, primary dealers, direct and indirect bidders, bid-to-cover and tails, settlement and the TGA, the repo market, the basis trade, and who owns the debt. With an auction simulator.">
+<meta property="og:title" content="How the Treasury borrows">
+<meta property="og:description" content="Run your own Treasury auction and see who lends to the US government.">
+<meta property="og:site_name" content="How the US Economy Works">
+<meta property="og:image" content="https://saurabhroy.github.io/economy-plumbing/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="How the US economy works: a free, plain-English, interactive guide to money, banks, governments and global markets.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<script>try{var t=localStorage.getItem("hew-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body data-root="../" data-chapter="treasury-market">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><div class="topbar-in"><a class="brand" href="../index.html">How the US Economy Works</a><a class="tb-btn" href="../index.html#chapters">Chapters</a></div></header>
+<main id="main">
+<header class="chap-head">
+  <p class="kicker">Part 3 · Government · Chapter 9</p>
+  <h1>How the Treasury borrows</h1>
+  <p class="dek">The US Treasury owes more than $30 trillion to investors around the world and keeps borrowing through hundreds of auctions a year. Here's exactly how an auction works, who bids, what happens to the money, and why the world's safest market occasionally seizes up.</p>
+  <p class="meta"></p>
+</header>
+<div class="chap-grid">
+<nav class="toc" aria-label="In this chapter"></nav>
+<article class="prose">
+
+<h2 id="what-treasury-sells">What the Treasury sells</h2>
+<p class="lead-in">When the government spends more than it collects, the Treasury's Bureau of the Fiscal Service borrows the difference by selling securities. The goal, in the Treasury's own words, is to finance the government "at the lowest cost over time." It does that by being predictable: it sells on a regular, pre-announced calendar and avoids surprising the market.</p>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th>Security</th><th>Maturities</th><th>How it pays</th></tr></thead>
+<tbody>
+<tr><th><span class="g" data-g="t-bill">Bills</span></th><td>4, 6, 8, 13, 17, 26 and 52 weeks</td><td>No coupon: sold at a discount, repaid at face value</td></tr>
+<tr><th><span class="g" data-g="t-note">Notes</span></th><td>2, 3, 5, 7 and 10 years</td><td>Fixed coupon every six months</td></tr>
+<tr><th><span class="g" data-g="t-bond">Bonds</span></th><td>20 and 30 years</td><td>Fixed coupon every six months</td></tr>
+<tr><th><span class="g" data-g="tips">TIPS</span></th><td>5, 10 and 30 years</td><td>Principal rises with the CPI; coupon paid on the adjusted principal</td></tr>
+<tr><th><span class="g" data-g="frn">Floating rate notes</span></th><td>2 years</td><td>Interest resets weekly with the 13-week bill rate</td></tr>
+</tbody>
+</table>
+</div>
+<p>Bills are about a fifth of marketable debt and are rolled over constantly; they're what money market funds, companies and stablecoin issuers hold as near-cash. Longer notes and bonds lock in funding but expose the Treasury to paying today's rate for decades. Deciding the mix is a constant judgment call, discussed every quarter at the Treasury's "quarterly refunding," where it announces its plans after consulting dealers and investors through the Treasury Borrowing Advisory Committee.</p>
+
+<h2 id="auction">How an auction works</h2>
+<ol>
+  <li><strong>Announcement.</strong> A few days to a week before, the Treasury announces the amount, maturity and date. Trading in the new security starts right away on a "<span class="g" data-g="when-issued">when-issued</span>" basis, so the market already has a yield in mind.</li>
+  <li><strong>Bidding.</strong> On auction day, bids arrive electronically through TreasuryDirect's institutional system. <b>Non-competitive</b> bids (up to $10 million) say "I'll take whatever yield the auction sets." <b>Competitive</b> bids say "I'll buy this much at this yield or higher."</li>
+  <li><strong>Clearing.</strong> Non-competitive bids are filled first. Then competitive bids are accepted from the lowest yield upward until the offering is covered. The yield of the last accepted bid is the <b>high yield</b>, or stop-out.</li>
+  <li><strong>One price for all.</strong> Since 1998 every Treasury auction has been <span class="g" data-g="auction">single-price</span>: everyone who's accepted pays the same price, set by the high yield. That encourages bidders to bid what they truly think the bond is worth.</li>
+  <li><strong>Results in minutes.</strong> The Treasury publishes the high yield, the amounts bid and accepted, and who bought, usually within two minutes of the close.</li>
+</ol>
+
+<h3>Who bids</h3>
+<ul>
+  <li><strong><span class="g" data-g="primary-dealer">Primary dealers</span></strong>: about two dozen big banks and broker-dealers that trade directly with the New York Fed. They're expected to bid for at least their share of every auction at reasonable prices, which guarantees the Treasury always sells everything. What they win, they mostly sell on to clients.</li>
+  <li><strong><span class="g" data-g="direct-bidder">Direct bidders</span></strong>: investors bidding for their own account directly with the Treasury, such as large asset managers, pension funds and banks that aren't dealers.</li>
+  <li><strong><span class="g" data-g="indirect-bidder">Indirect bidders</span></strong>: investors bidding through a dealer or through the New York Fed, including foreign central banks and many domestic and foreign funds. Indirect bidders usually take the largest share, often 60–80% of note auctions.</li>
+</ul>
+
+<div class="widget" id="auc">
+<p class="wh">Simulator</p>
+<p class="wt">Run a 10-year note auction</p>
+<p class="wd">The Treasury is selling $42 billion of 10-year notes, and the when-issued market expects a yield of 4.50%. Set how much end investors want; primary dealers always bid about $55 billion as a backstop, at slightly higher yields. Each press of <b>Run the auction</b> draws a fresh set of bids.</p>
+<div class="row">
+  <div><label for="aF">Foreign and fund demand (indirect): <span id="aFO"></span></label><input type="range" id="aF" min="10" max="90" step="5" value="40"></div>
+  <div><label for="aD">Direct bidder demand: <span id="aDO"></span></label><input type="range" id="aD" min="0" max="30" step="2" value="10"></div>
+</div>
+<div class="row">
+  <div><label for="aWI">When-issued yield (%)</label><input type="number" id="aWI" value="4.50" step="0.01"></div>
+  <div style="align-self:end"><button type="button" class="pill primary" id="aRun">Run the auction</button></div>
+</div>
+<div class="readouts"><div>High yield<span class="o" id="aHY">–</span></div><div>Bid-to-cover<span class="o" id="aBC">–</span></div><div class="right">Tail (basis points)<span class="o" id="aT">–</span></div></div>
+<div class="tbl-wrap" style="margin:12px 0 0"><table class="tbl"><thead><tr><th>Bidder group</th><th class="r">Bid ($B)</th><th class="r">Won ($B)</th><th class="r">Share</th></tr></thead><tbody id="aBody"></tbody></table></div>
+<p class="result-line" id="aTxt"></p>
+</div>
+
+<div class="film" data-film="treasury-auction"></div>
+
+<h3>Reading the results</h3>
+<ul>
+  <li><strong><span class="g" data-g="bid-to-cover">Bid-to-cover</span></strong>: total bids divided by the amount sold. Ten-year auctions usually land around 2.4 to 2.6. Higher means stronger demand.</li>
+  <li><strong><span class="g" data-g="tail">Tail</span> or stop-through</strong>: if the auction clears at a higher yield than the when-issued market expected, it "tailed," a sign of weak demand that can push yields up across the market. Clearing below is a "stop-through," a sign of strength.</li>
+  <li><strong>Who took it</strong>: a high indirect share is read as strong foreign and investor demand; a high dealer share means dealers were left holding bonds nobody else wanted.</li>
+</ul>
+
+<div class="anat" data-title="Who's who in the Treasury market" data-dek="The borrower, the auction, the trading, and the plumbing underneath.">
+<script type="application/json">
+{
+"tiers": [
+{
+"k": "cust",
+"n": "Layer 1",
+"t": "The borrower",
+"cards": [
+{
+"i": "treasury",
+"b": "US Treasury",
+"s": "Its Office of Debt Management decides what to sell; the Bureau of the Fiscal Service runs the sales.",
+"x": "Advised quarterly by the Treasury Borrowing Advisory Committee of dealers and investors"
+}
+]
+},
+{
+"down": "sells new debt",
+"up": "pays cash"
+},
+{
+"k": "market",
+"n": "Layer 2",
+"t": "The primary market: auctions",
+"cards": [
+{
+"i": "server",
+"b": "Auction system",
+"s": "Run by the Federal Reserve Banks as the Treasury's fiscal agent.",
+"x": "Results within about two minutes"
+},
+{
+"i": "bank",
+"b": "Primary dealers",
+"s": "About two dozen firms that must bid at every auction.",
+"x": "Big banks and broker-dealers"
+},
+{
+"i": "pie",
+"b": "Direct bidders",
+"s": "Big investors bidding for themselves.",
+"x": "Large asset managers, pension funds, banks"
+},
+{
+"i": "globe",
+"b": "Indirect bidders",
+"s": "Bid through a dealer or the New York Fed.",
+"x": "Foreign central banks, domestic and foreign funds"
+},
+{
+"i": "person",
+"b": "Individuals",
+"s": "Buy at auction with no fees.",
+"x": "TreasuryDirect, or any brokerage"
+}
+]
+},
+{
+"down": "auction winners resell",
+"up": "investors buy"
+},
+{
+"k": "market",
+"n": "Layer 3",
+"t": "The secondary market: trading after the auction",
+"note": "Close to $1 trillion a day.",
+"cards": [
+{
+"i": "screen",
+"b": "Dealer-to-client platforms",
+"s": "Investors request prices from several dealers at once.",
+"x": "Tradeweb, Bloomberg"
+},
+{
+"i": "network",
+"b": "Interdealer platforms",
+"s": "Central order books where dealers and trading firms trade.",
+"x": "BrokerTec (CME Group), Fenics (BGC), Dealerweb"
+},
+{
+"i": "server",
+"b": "Principal trading firms",
+"s": "Algorithmic firms trading their own money; major liquidity providers.",
+"x": "Jump Trading, Citadel Securities and others"
+},
+{
+"i": "chart",
+"b": "Futures",
+"s": "Exchange-traded bets on Treasury prices; used for hedging and the basis trade.",
+"x": "CME Group's Treasury futures"
+},
+{
+"i": "swap",
+"b": "Repo market",
+"s": "Borrowing and lending cash against Treasuries overnight: about $3 trillion a day.",
+"x": "Money market funds, dealers, hedge funds; the Fed's standing repo and reverse repo"
+}
+]
+},
+{
+"down": "settle trades",
+"up": "confirm"
+},
+{
+"k": "plumb",
+"n": "Layer 4",
+"t": "Plumbing",
+"cards": [
+{
+"i": "server",
+"b": "Fedwire Securities",
+"s": "Where every Treasury is recorded, as an electronic entry.",
+"x": "Operated by the Federal Reserve Banks"
+},
+{
+"i": "shield",
+"b": "Fixed Income Clearing Corporation",
+"s": "Central counterparty that guarantees most dealer trades and much repo; mandatory clearing phases in from end-2026.",
+"x": "Part of DTCC"
+},
+{
+"i": "bank",
+"b": "BNY",
+"s": "The tri-party repo agent and a major clearing bank for dealers.",
+"x": "The only US tri-party clearing bank"
+},
+{
+"i": "central",
+"b": "Treasury General Account",
+"s": "The Treasury's account at the Fed, where auction cash lands.",
+"x": "Several hundred billion dollars"
+}
+]
+},
+{
+"k": "rules",
+"n": "Layer 5",
+"t": "Who watches",
+"cards": [
+{
+"i": "scales",
+"b": "Treasury and the SEC",
+"s": "Set market rules; regulate dealers and trading platforms.",
+"x": "Plus FINRA, which collects every trade through its TRACE system"
+},
+{
+"i": "central",
+"b": "The Fed and the OCC",
+"s": "Supervise banks that deal in Treasuries."
+},
+{
+"i": "chart",
+"b": "CFTC",
+"s": "Regulates Treasury futures."
+}
+]
+}
+]
+}
+</script>
+</div>
+
+<h2 id="individuals">Buying Treasuries yourself</h2>
+<p>Individuals can buy at auction with no fees through <span class="g" data-g="treasurydirect">TreasuryDirect</span>, placing non-competitive bids that get the same yield as the big institutions, or through any brokerage. TreasuryDirect also sells savings bonds: Series I bonds, which pay a rate linked to inflation and are limited to $10,000 a year per person electronically, and Series EE bonds. Interest on all Treasuries is exempt from state and local income tax.</p>
+
+<h2 id="settlement">Where the money goes</h2>
+<p>On settlement day, buyers' banks pay through the Fed's Fedwire system, and the securities are delivered into their accounts as electronic entries. The cash lands in the <span class="g" data-g="tga">Treasury General Account</span>, the government's checking account at the Fed, which typically holds several hundred billion dollars as a buffer.</p>
+<p>Here's a subtle but important effect: when money moves from banks into the TGA, bank reserves fall by the same amount; when the Treasury spends it, reserves rise again. Big swings in the TGA, such as when it's rebuilt after a debt-ceiling standoff, can drain hundreds of billions of reserves from banks, which is one reason the Fed watches Treasury cash closely and began buying bills again in December 2025.</p>
+
+<h2 id="secondary-market">The secondary market</h2>
+<p>After auction, Treasuries trade among dealers, banks, funds and central banks around the clock, close to $1 trillion a day. The most recently issued security at each maturity, the <span class="g" data-g="on-the-run">on-the-run</span> issue, trades most actively and serves as the world's benchmark for pricing everything from mortgages to corporate bonds. Much trading now happens on electronic platforms, and high-speed trading firms are among the biggest participants. Under a 2023 SEC rule, most Treasury trades will have to be centrally cleared, phased in from the end of 2026.</p>
+
+<h2 id="repo">The repo market: Treasuries as cash</h2>
+<p>Treasuries aren't just held; they're borrowed against. In a <span class="g" data-g="repo">repurchase agreement (repo)</span>, someone borrows cash overnight and hands over a Treasury as collateral, with a small <span class="g" data-g="haircut">haircut</span> to protect the lender. The next day the borrower repays the cash plus a little interest and gets the bond back. Legally it's written as a sale with a promise to buy back. Repo is the plumbing that lets dealers finance their inventories and lets money market funds earn interest safely. Roughly $3 trillion a day of overnight Treasury repo underpins <span class="g" data-g="sofr">SOFR</span>, the benchmark rate for trillions of dollars of loans and derivatives.</p>
+
+<h3>The basis trade</h3>
+<p>Hedge funds run a popular repo-financed strategy called the <span class="g" data-g="basis-trade">basis trade</span>: buy a Treasury, sell a Treasury futures contract against it, and pocket the tiny price difference, financed by borrowing in repo at high leverage, sometimes 50 to 1 or more. Estimates of the trade's size have topped $1 trillion. It's profitable and helps keep cash and futures prices aligned, but if repo funding dries up or margins jump, funds may have to unwind all at once, dumping Treasuries.</p>
+
+<div class="box world">
+<p class="bh">Case study: March 2020</p>
+<p>When COVID hit, the world's safest market briefly broke. Foreign central banks sold Treasuries to raise dollars, hedge funds unwound basis trades, and investors fled bond funds, all at the same time. Dealers, constrained by capital rules, couldn't absorb the flood. Yields on 10-year Treasuries jumped when they should have fallen, and bid-ask spreads widened sharply. The Fed restored order by buying more than $1 trillion of Treasuries in a few weeks, opening repo facilities, and giving foreign central banks the FIMA repo facility. Since then, regulators have pushed for central clearing and a standing Fed repo facility to make the market sturdier.</p>
+</div>
+
+<h2 id="who-owns">Who owns the debt</h2>
+<figure class="fig figbox">
+  <p class="chart-title">Who holds the $32.8 trillion of debt held by the public</p>
+  <p class="chart-sub">Late 2026, trillions of dollars.</p>
+  <div id="chOwn"></div>
+  <figcaption>Sources: Treasury TIC (foreign holdings, September 2026), Federal Reserve H.4.1 (Fed holdings, October 28, 2026), Treasury Debt to the Penny (total, November 10, 2026). US holders include banks, money market funds, mutual funds and ETFs, pensions, insurers, state and local governments, households and stablecoin issuers.</figcaption>
+</figure>
+<p>Most of the debt is owned by Americans: banks hold Treasuries for liquidity, money market funds and stablecoin issuers hold bills as near-cash, pension funds and insurers hold long bonds to match long-term promises, and households hold them directly and through funds. The Fed holds about $4.6 trillion, a legacy of QE. Foreigners hold about 28%, as covered in the <a href="foreign-central-banks.html">next part</a>.</p>
+
+<div class="box myth">
+<p class="bh">Myth vs fact</p>
+<p class="claim">"The Fed buys new debt straight from the Treasury to fund the government."</p>
+<p>The Fed is barred from buying Treasuries directly from the Treasury at auction for new money. It buys in the open market from dealers and other investors, a separation meant to keep monetary policy from becoming a tool for financing the government. (When the Fed's own holdings mature, it can roll them into new securities at auction, as an add-on that doesn't change the amount the public must buy.)</p>
+</div>
+
+<div class="box key">
+<p class="bh">Key takeaways</p>
+<ul>
+  <li>The Treasury borrows through regular, pre-announced auctions of bills, notes, bonds, TIPS and floating rate notes.</li>
+  <li>Auctions are single-price: bids are filled from the lowest yield up, and everyone pays the stop-out yield.</li>
+  <li>Primary dealers guarantee every auction is covered; indirect bidders, including foreign central banks and funds, usually take the most.</li>
+  <li>Bid-to-cover, tails and bidder shares are read as signs of demand.</li>
+  <li>Auction cash flows into the TGA at the Fed, draining bank reserves until it's spent.</li>
+  <li>Treasuries trade about $1 trillion a day and back roughly $3 trillion of daily repo; stresses like March 2020 show the plumbing matters.</li>
+</ul>
+</div>
+
+<div class="quiz" data-title="How the Treasury borrows">
+<script type="application/json">
+[
+{"q":"In a single-price Treasury auction, what yield do accepted bidders get?","o":["Whatever yield they each bid","The lowest yield bid","The highest accepted yield (the stop-out)","The when-issued yield"],"a":2,"w":"Everyone accepted pays the same price, set by the highest accepted yield."},
+{"q":"An auction clears at 4.53% when the when-issued yield was 4.50%. That's...","o":["A stop-through, showing strong demand","A tail, showing weak demand","A default","Normal and meaningless"],"a":1,"w":"Clearing above the when-issued yield means the Treasury had to pay more than expected: a tail."},
+{"q":"Which group includes foreign central banks bidding through the New York Fed?","o":["Primary dealers","Direct bidders","Indirect bidders","Non-competitive retail"],"a":2,"w":"Bids placed via the New York Fed or through a dealer for a client are classified as indirect."},
+{"q":"What happens to bank reserves when Treasury auction proceeds flow into the TGA?","o":["They rise","They fall","Nothing","They move to foreign banks"],"a":1,"w":"Money moves from banks' reserve accounts to the Treasury's account at the Fed, so reserves fall until the Treasury spends it."}
+]
+</script>
+</div>
+
+<div class="box deeper">
+<p class="bh">Go deeper: sources and reading</p>
+<ul>
+  <li>TreasuryDirect, <a href="https://www.treasurydirect.gov/auctions/">Auctions: how they work, announcements and results</a>.</li>
+  <li>US Treasury, <a href="https://home.treasury.gov/policy-issues/financing-the-government/quarterly-refunding">Quarterly Refunding</a> and Treasury Borrowing Advisory Committee materials.</li>
+  <li>Federal Reserve Bank of New York, <a href="https://www.newyorkfed.org/markets/primarydealers">Primary Dealers</a>, and SOFR data.</li>
+  <li>Federal Reserve, <a href="https://www.federalreserve.gov/releases/h41/">H.4.1</a> (Fed holdings and the TGA).</li>
+  <li>Darrell Duffie, "Still the World's Safe Haven? Redesigning the U.S. Treasury Market After the COVID-19 Crisis" (Hutchins Center, 2020).</li>
+  <li>Inter-Agency Working Group on Treasury Market Surveillance, "Recent Disruptions and Potential Reforms in the U.S. Treasury Market" (2021).</li>
+  <li>Kenneth Garbade, <i>Birth of a Market: The U.S. Treasury Securities Market from the Great War to the Great Depression</i> (2012).</li>
+</ul>
+</div>
+
+</article>
+</div>
+</main>
+<footer class="site-foot"></footer>
+<script src="../assets/icons.js"></script>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/sections.js"></script>
+<script src="../assets/site.js"></script>
+<script src="../assets/films.js"></script>
+<script src="../assets/film.js"></script>
+<script src="../assets/charts.js"></script>
+<script>
+(function () {
+  "use strict";
+  function $(id) { return document.getElementById(id); }
+  HEWChart.bars($("chOwn"), {
+    aria: "Who holds US debt", labelW: 200, valueW: 110,
+    fmt: function (v) { return "$" + v.toFixed(2) + "T (" + Math.round(v / 32.8 * 100) + "%)"; },
+    items: [
+      { label: "US investors and institutions", v: 18.98, color: "var(--s1)" },
+      { label: "Foreign holders", v: 9.24, color: "var(--s3)", note: "About 42% of it official (central banks, governments)" },
+      { label: "Federal Reserve", v: 4.58, color: "var(--note)" }
+    ]
+  });
+  // Auction simulator
+  var OFFER = 42, NONCOMP = 0.5, FED_ADDON = 0;
+  var seed = 7;
+  function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
+  function makeBids(total, center, spread, group) {
+    var bids = [], left = total;
+    while (left > 0.01) {
+      var amt = Math.min(left, 0.5 + rnd() * 2.5);
+      var y = center + (rnd() + rnd() + rnd() - 1.5) * spread;
+      bids.push({ g: group, a: amt, y: Math.round(y * 1000) / 1000 });
+      left -= amt;
+    }
+    return bids;
+  }
+  function run(newSeed) {
+    if (newSeed) seed = Math.floor(Math.random() * 233280);
+    else seed = 7;
+    var F = +$("aF").value, D = +$("aD").value, wi = parseFloat($("aWI").value) || 4.5;
+    $("aFO").textContent = "$" + F + "B";
+    $("aDO").textContent = "$" + D + "B";
+    // Dealers always bid a large amount at slightly higher yields
+    var dealerBid = 55;
+    // Strong demand bids below WI; weak demand above
+    var strength = (F + D * 1.2) / 52; // about 1 at defaults
+    var shift = (1 - strength) * 0.05;
+    var bids = makeBids(F, wi + shift - 0.004, 0.02, "Indirect").concat(makeBids(D, wi + shift - 0.002, 0.018, "Direct")).concat(makeBids(dealerBid, wi + 0.012 + shift * 0.6, 0.02, "Primary dealers"));
+    bids.sort(function (a, b) { return a.y - b.y; });
+    var need = OFFER - NONCOMP, filled = 0, stop = null;
+    var won = { "Indirect": 0, "Direct": 0, "Primary dealers": 0 }, bid = { "Indirect": 0, "Direct": 0, "Primary dealers": 0 };
+    bids.forEach(function (b) { bid[b.g] += b.a; });
+    for (var i = 0; i < bids.length && filled < need; i++) {
+      var b = bids[i];
+      // bids at the stop-out yield get pro-rated
+      var same = bids.filter(function (x) { return x.y === b.y; });
+      var tot = same.reduce(function (s, x) { return s + x.a; }, 0);
+      var room = need - filled;
+      var ratio = Math.min(1, room / tot);
+      same.forEach(function (x) { won[x.g] += x.a * ratio; });
+      filled += tot * ratio;
+      stop = b.y;
+      i += same.length - 1;
+    }
+    var totalBid = bids.reduce(function (s, x) { return s + x.a; }, 0) + NONCOMP;
+    var compWon = won["Indirect"] + won["Direct"] + won["Primary dealers"];
+    $("aHY").textContent = stop.toFixed(3) + "%";
+    $("aBC").textContent = (totalBid / OFFER).toFixed(2);
+    var tail = stop - wi;
+    $("aT").textContent = (tail >= 0 ? "+" : "−") + Math.abs(tail * 100).toFixed(1) + " bp";
+    $("aT").style.color = tail > 0.0049 ? "var(--seal)" : tail < -0.0049 ? "var(--note)" : "";
+    $("aBody").innerHTML = ["Indirect", "Direct", "Primary dealers"].map(function (g) {
+      return "<tr><th>" + g + "</th><td class=\"r\">" + bid[g].toFixed(1) + "</td><td class=\"r\">" + won[g].toFixed(1) + "</td><td class=\"r\">" + (won[g] / compWon * 100).toFixed(1) + "%</td></tr>";
+    }).join("") + "<tr><th>Non-competitive</th><td class=\"r\">" + NONCOMP.toFixed(1) + "</td><td class=\"r\">" + NONCOMP.toFixed(1) + "</td><td class=\"r\">–</td></tr>";
+    var verdict = tail > 0.0049 ? "The auction <b>tailed</b> by " + (tail * 100).toFixed(1) + " basis points: the Treasury had to pay more than the market expected. Expect headlines about weak demand and a jump in yields across the market."
+      : tail < -0.0049 ? "The auction <b>stopped through</b> by " + Math.abs(tail * 100).toFixed(1) + " basis points: demand was strong enough that the Treasury borrowed below the expected yield."
+      : "The auction cleared right around the when-issued yield: solid but unremarkable.";
+    $("aTxt").innerHTML = verdict + " Dealers took " + (won["Primary dealers"] / compWon * 100).toFixed(0) + "% of the competitive amount" + (won["Primary dealers"] / compWon > 0.2 ? ", a sign end investors were hesitant." : ", a low share, meaning end investors bought most of it.");
+  }
+  ["aF", "aD", "aWI"].forEach(function (id) { $(id).addEventListener("input", function () { run(false); }); });
+  $("aRun").addEventListener("click", function () { run(true); });
+  run(false);
+})();
+</script>
+</body>
+</html>

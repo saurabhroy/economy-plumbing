@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inflation · How the US Economy Works</title>
+<meta name="description" content="What causes inflation, who wins and loses, how expectations and wage-price spirals work, the quantity theory of money, hyperinflations from Weimar to Zimbabwe, deflation, the 1970s, Volcker, the 2021–23 surge and the 2026 oil shock. With US inflation since 1960 and calculators.">
+<meta property="og:title" content="Inflation">
+<meta property="og:description" content="What causes prices to rise, who wins and loses, and how central banks fight back.">
+<meta property="og:site_name" content="How the US Economy Works">
+<meta property="og:image" content="https://saurabhroy.github.io/economy-plumbing/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="How the US economy works: a free, plain-English, interactive guide to money, banks, governments and global markets.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<script>try{var t=localStorage.getItem("hew-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body data-root="../" data-chapter="inflation">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><div class="topbar-in"><a class="brand" href="../index.html">How the US Economy Works</a><a class="tb-btn" href="../index.html#chapters">Chapters</a></div></header>
+<main id="main">
+<header class="chap-head">
+  <p class="kicker">Part 6 · The big picture · Chapter 18</p>
+  <h1>Inflation</h1>
+  <p class="dek">Inflation is the most hated economic problem: it quietly shrinks paychecks and savings. Here's what causes it, why a little is deliberate, how it spirals out of control, and how central banks bring it back down.</p>
+  <p class="meta"></p>
+</header>
+<div class="chap-grid">
+<nav class="toc" aria-label="In this chapter"></nav>
+<article class="prose">
+
+<h2 id="what-it-is">What inflation is, and isn't</h2>
+<p class="lead-in"><span class="g" data-g="inflation">Inflation</span> is a general, sustained rise in prices: not one thing getting pricier, but the cost of living as a whole. Equivalently, it's a fall in the purchasing power of money. If inflation is 4% a year, a dollar buys about 4% less each year.</p>
+<p>A few distinctions matter. A one-time jump in the price of eggs or gasoline is a relative price change; it becomes inflation only if it spreads and persists. <span class="g" data-g="disinflation">Disinflation</span> means inflation is slowing (prices still rising, just more slowly). <span class="g" data-g="deflation">Deflation</span> means prices are actually falling. Measurement is covered in <a href="measuring.html#inflation">Measuring the economy</a>.</p>
+<figure class="fig figbox">
+  <p class="chart-title">US consumer price inflation since 1960</p>
+  <p class="chart-sub">Annual average change in the CPI, percent.</p>
+  <div id="chI"></div>
+  <figcaption>Source: Bureau of Labor Statistics, CPI-U annual averages. 2025 approximate. The Great Inflation of 1965–1982, the long calm, and the 2021–23 surge stand out.</figcaption>
+</figure>
+
+<h2 id="causes">What causes inflation?</h2>
+<h3>Too much spending chasing too few goods</h3>
+<p><span class="g" data-g="demand-pull">Demand-pull inflation</span> happens when total spending grows faster than the economy can produce. Firms can raise prices without losing customers, workers can demand higher pay, and the economy runs above its potential. Causes include easy monetary policy, large government deficits, a credit boom or a surge in savings being spent at once.</p>
+<h3>Costs pushing up</h3>
+<p><span class="g" data-g="cost-push">Cost-push inflation</span> comes from <span class="g" data-g="supply-shock">supply shocks</span> that raise production costs: an oil embargo, a war, a drought, a pandemic that shuts factories and snarls shipping. Prices rise while output falls. Whether a one-time shock turns into lasting inflation depends on what happens next.</p>
+<h3>Expectations</h3>
+<p>The most important ingredient is <span class="g" data-g="inflation-expectations">inflation expectations</span>. If workers expect 5% inflation, they ask for 5% raises; if firms expect their costs to rise 5%, they raise prices 5%. Expectations can make inflation self-fulfilling, producing a <span class="g" data-g="wage-price-spiral">wage-price spiral</span>. That's why central banks obsess over keeping expectations "anchored" near 2%, and why their credibility is their most valuable asset.</p>
+<h3>Money</h3>
+<p>Milton Friedman's famous line was that "inflation is always and everywhere a monetary phenomenon." The <span class="g" data-g="quantity-theory">quantity theory of money</span> puts it in an equation:</p>
+<p class="eq">M × V = P × Y<small>Money supply × velocity (how often each dollar is spent) = price level × real output</small></p>
+<p>If velocity and output are steady, more money means proportionally higher prices. Over long periods and in hyperinflations, money growth and inflation do move together. Over shorter periods in modern economies, velocity swings a lot, so the money supply is a poor guide. M2 rose about 40% in 2020–21 and inflation followed, but in the 2010s QE quadrupled the monetary base with little inflation, because banks held the new reserves and velocity fell.</p>
+<div class="widget" id="qtm">
+<p class="wh">Calculator</p>
+<p class="wt">The quantity equation</p>
+<div class="row">
+  <div><label for="qM">Money growth (%)</label><input type="number" id="qM" value="10" step="1"></div>
+  <div><label for="qV">Change in velocity (%)</label><input type="number" id="qV" value="0" step="1"></div>
+  <div><label for="qY">Real output growth (%)</label><input type="number" id="qY" value="2" step="0.5"></div>
+</div>
+<div class="readouts"><div>Implied inflation<span class="o" id="qP">–</span></div></div>
+<p class="result-line" id="qTxt"></p>
+</div>
+
+<h2 id="winners-losers">Who wins and who loses</h2>
+<p>Inflation isn't just higher prices; it moves wealth around, usually without anyone voting on it.</p>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th>Hurt by surprise inflation</th><th>Helped by surprise inflation</th></tr></thead>
+<tbody>
+<tr><td>Savers holding cash or low-rate deposits</td><td>Borrowers with fixed-rate debt, like a 30-year mortgage at 3%</td></tr>
+<tr><td>Lenders and bondholders with fixed payments</td><td>Governments with large debts, whose real burden shrinks</td></tr>
+<tr><td>Workers whose pay lags behind prices</td><td>Owners of real assets: homes, land, stocks over time</td></tr>
+<tr><td>People on fixed incomes not indexed to inflation</td><td>Workers with strong bargaining power or cost-of-living raises</td></tr>
+</tbody>
+</table>
+</div>
+<p>There are other costs too: time wasted shopping around and renegotiating, "<span class="g" data-g="menu-costs">menu costs</span>" of changing prices, distorted taxes (inflation pushes people into higher brackets wherever brackets aren't indexed, and taxes nominal capital gains), and the uncertainty that makes long-term planning harder. People also simply hate it: surveys find many feel their raises were earned while price rises were imposed on them.</p>
+<div class="widget" id="pp">
+<p class="wh">Calculator</p>
+<p class="wt">What inflation does to $100</p>
+<label for="ppR">Inflation rate: <span id="ppRO"></span></label>
+<input type="range" id="ppR" min="0" max="15" step="0.5" value="3">
+<label for="ppY">Years: <span id="ppYO"></span></label>
+<input type="range" id="ppY" min="1" max="40" step="1" value="20">
+<div class="readouts"><div>$100 then buys<span class="o" id="ppV">–</span></div><div class="right">Price of a $100 basket<span class="o" id="ppP">–</span></div></div>
+<p class="result-line" id="ppTxt"></p>
+</div>
+
+<h2 id="why-two-percent">Why aim for 2%, not 0%?</h2>
+<p>The Fed, the European Central Bank, the Bank of England and the Bank of Japan all target 2% inflation. Why not zero?</p>
+<ul>
+  <li><strong>Room to cut.</strong> Interest rates include expected inflation. With 2% inflation, normal rates are higher, giving central banks more room to cut in a recession before hitting zero.</li>
+  <li><strong>Avoiding deflation.</strong> A small buffer keeps the economy away from the dangerous zone of falling prices.</li>
+  <li><strong>Greasing wages.</strong> Employers rarely cut pay; mild inflation lets real wages adjust without nominal cuts.</li>
+  <li><strong>Measurement bias.</strong> Price indexes tend to overstate inflation slightly because they can't fully capture quality improvements and new products.</li>
+</ul>
+<p>New Zealand set the first formal <span class="g" data-g="inflation-target">inflation target</span> in 1990; the Fed formally adopted 2% in 2012.</p>
+
+<h2 id="hyperinflation">Hyperinflation</h2>
+<p>When governments pay their bills by creating money and trust collapses, inflation can spiral beyond imagining. Economist Phillip Cagan defined <span class="g" data-g="hyperinflation">hyperinflation</span> as prices rising more than 50% a month.</p>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th>Country</th><th>Peak</th><th>What happened</th></tr></thead>
+<tbody>
+<tr><th>Germany, 1923</th><td>Prices doubled every few days</td><td>War reparations, a government printing money to pay workers during the occupation of the Ruhr. A loaf of bread cost 200 billion marks by November.</td></tr>
+<tr><th>Hungary, 1946</th><td>Prices doubled about every 15 hours</td><td>The worst hyperinflation on record, after World War II. The pengő was replaced by the forint.</td></tr>
+<tr><th>Zimbabwe, 2008</th><td>About 80 billion percent a month</td><td>Collapse of farm output, money printing to fund the government. The country issued a 100 trillion dollar note, then abandoned its currency.</td></tr>
+<tr><th>Venezuela, 2018</th><td>Over 100,000% a year</td><td>Oil revenue collapse, price controls and money financing. Millions emigrated.</td></tr>
+<tr><th>Argentina, 2023</th><td>211% a year (not technically hyper)</td><td>Decades of deficits financed by the central bank. Inflation fell sharply in 2024–25 after spending cuts.</td></tr>
+</tbody>
+</table>
+</div>
+<p>The common thread: a government that can't or won't raise taxes or borrow, so it finances itself by creating money, and a population that stops trusting the currency, spending it as fast as possible (velocity soars). Hyperinflations usually end with a new currency, a credible fiscal plan and an independent central bank, sometimes all at once.</p>
+
+<h2 id="deflation">The opposite danger: deflation</h2>
+<p>Falling prices sound great, but persistent deflation is dangerous. If prices are expected to fall, people delay purchases, which weakens demand further. Debts are fixed in dollars, so their real burden rises as prices and incomes fall, a spiral economist Irving Fisher called "debt deflation" after the Great Depression, when US prices fell about 25%. Japan struggled with mild deflation for much of 1998–2012, a period of stagnant growth, and central banks have treated it as something to avoid at almost any cost.</p>
+
+<h2 id="history">Three American inflation stories</h2>
+<h3>The Great Inflation, 1965–1982</h3>
+<p>Spending on the Vietnam War and Great Society programs, a Fed reluctant to fight inflation (and pressured by President Nixon to keep rates low), the end of Bretton Woods, and two oil shocks in 1973 and 1979 pushed inflation to 13.5% in 1980. Expectations became unanchored: everyone assumed high inflation would continue.</p>
+<h3>Volcker's cure</h3>
+<p>Paul Volcker became Fed Chair in 1979 and raised short-term rates to around 20%. Mortgage rates topped 18%. Two recessions followed, and unemployment hit 10.8% in late 1982. Farmers blockaded the Fed with tractors. But inflation fell below 4% by 1983, and the Fed's credibility was restored for a generation. The lesson: once expectations are unanchored, bringing inflation down is very costly.</p>
+<h3>The 2021–23 surge</h3>
+<p>After the pandemic, demand roared back, fueled by stimulus checks, savings and near-zero rates, just as supply chains were tangled and workers scarce. Russia's invasion of Ukraine in 2022 sent energy and food prices soaring. CPI inflation peaked at 9.1% in June 2022, a 40-year high. The Fed, which had called the rise "transitory," raised rates from near zero to 5.25–5.50% by July 2023. Inflation fell back toward 3% by 2024 without a recession, as supply chains healed and expectations stayed anchored, a much less painful outcome than 1980.</p>
+<div class="box now">
+<p class="bh">2026: an oil shock tests the Fed again</p>
+<p>The 2026 Iran war and disruption to shipping through the Strait of Hormuz sent oil prices surging. US gasoline peaked at about $4.55 a gallon in May and was still 34% higher than a year earlier in September, pushing the energy index up 20%. Headline CPI inflation climbed back to 3.7% in September, while core inflation, excluding food and energy, was a calmer 2.6%. The Fed raised rates a quarter point in September, signaling it wouldn't let an energy shock become a broader inflation problem, the mistake of the 1970s.</p>
+</div>
+
+<h2 id="greedflation">Greed, shrinkflation and other modern debates</h2>
+<p>During the 2021–23 surge, corporate profit margins rose and "greedflation" became a political slogan. Economists mostly concluded that companies didn't suddenly get greedier; rather, strong demand and supply shortages let them raise prices further than usual, and margins came back down as conditions normalized. <span class="g" data-g="shrinkflation">Shrinkflation</span>, selling a smaller package at the same price, is real but is largely captured by the CPI, which measures price per unit.</p>
+
+<div class="box myth">
+<p class="bh">Myth vs fact</p>
+<p class="claim">"Printing money always causes inflation."</p>
+<p>Money creation that funds spending the economy can't meet does cause inflation, as Zimbabwe and Weimar Germany show. But when the economy has idle capacity, or when new money sits as bank reserves, as with QE in the 2010s, inflation can stay low for years. What matters is whether total spending outruns the economy's ability to produce.</p>
+</div>
+
+<div class="box key">
+<p class="bh">Key takeaways</p>
+<ul>
+  <li>Inflation is a sustained rise in the general price level, equivalent to falling purchasing power.</li>
+  <li>It comes from demand outrunning supply, supply shocks, and above all from expectations that feed into wages and prices.</li>
+  <li>Money growth and inflation move together over long periods and in hyperinflations, less so in the short run.</li>
+  <li>Surprise inflation shifts wealth from savers and lenders to borrowers and debtor governments.</li>
+  <li>Central banks target 2% to leave room to cut rates and avoid deflation.</li>
+  <li>Unanchored expectations make inflation costly to reverse, as Volcker's recessions showed.</li>
+</ul>
+</div>
+
+<div class="quiz" data-title="Inflation">
+<script type="application/json">
+[
+{"q":"Inflation falls from 6% to 3%. Prices are now...","o":["Falling","Rising more slowly","Unchanged","Rising faster"],"a":1,"w":"That's disinflation. Prices are still rising, at a slower pace."},
+{"q":"Who benefits from unexpectedly high inflation?","o":["People with cash savings","Lenders at fixed rates","Borrowers with fixed-rate debts","Retirees on fixed pensions"],"a":2,"w":"The real value of fixed debts shrinks, so borrowers gain at lenders' expense."},
+{"q":"Money grows 8%, velocity is constant, real output grows 3%. Approximate inflation?","o":["11%","8%","5%","3%"],"a":2,"w":"From MV = PY in growth rates: 8% + 0% ≈ inflation + 3%, so inflation ≈ 5%."},
+{"q":"Why do central banks target 2% rather than 0%?","o":["To shrink the national debt","To leave room to cut rates and avoid deflation","Because it's required by the Constitution","To help exporters"],"a":1,"w":"A small positive target gives policy room and keeps the economy away from deflation."},
+{"q":"What made the 1970s inflation so hard to reverse?","o":["Gold was too cheap","Inflation expectations became unanchored","There was no central bank","Oil prices fell"],"a":1,"w":"Once everyone expected high inflation, it took the Volcker recessions to break the cycle."}
+]
+</script>
+</div>
+
+<div class="box deeper">
+<p class="bh">Go deeper: sources and reading</p>
+<ul>
+  <li>Bureau of Labor Statistics, <a href="https://www.bls.gov/cpi/">Consumer Price Index</a>; Federal Reserve Bank of Cleveland, <a href="https://www.clevelandfed.org/indicators-and-data/inflation-expectations">inflation expectations</a>.</li>
+  <li>Milton Friedman, <i>Money Mischief</i> (1992); Phillip Cagan, "The Monetary Dynamics of Hyperinflation" (1956).</li>
+  <li>Irving Fisher, "The Debt-Deflation Theory of Great Depressions," <i>Econometrica</i> (1933).</li>
+  <li>Allan Meltzer, <i>A History of the Federal Reserve</i>, volume 2, on the Great Inflation.</li>
+  <li>Ben Bernanke and Olivier Blanchard, "What Caused the U.S. Pandemic-Era Inflation?" (Brookings/Hutchins, 2023).</li>
+  <li>Adam Fergusson, <i>When Money Dies</i> (1975), on Weimar Germany.</li>
+  <li>Stephen King, <i>We Need to Talk About Inflation</i> (2023).</li>
+</ul>
+</div>
+
+</article>
+</div>
+</main>
+<footer class="site-foot"></footer>
+<script src="../assets/icons.js"></script>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/sections.js"></script>
+<script src="../assets/site.js"></script>
+<script src="../assets/charts.js"></script>
+<script>
+(function () {
+  "use strict";
+  function $(id) { return document.getElementById(id); }
+  var I = [1.7,1.0,1.0,1.3,1.3,1.6,2.9,3.1,4.2,5.5,5.7,4.4,3.2,6.2,11.0,9.1,5.8,6.5,7.6,11.3,13.5,10.3,6.2,3.2,4.3,3.6,1.9,3.6,4.1,4.8,5.4,4.2,3.0,3.0,2.6,2.8,3.0,2.3,1.6,2.2,3.4,2.8,1.6,2.3,2.7,3.4,3.2,2.8,3.8,-0.4,1.6,3.2,2.1,1.5,1.6,0.1,1.3,2.1,2.4,1.8,1.2,4.7,8.0,4.1,2.9,2.7];
+  HEWChart.line($("chI"), {
+    aria: "US CPI inflation 1960 to 2025", h: 280,
+    series: [{ name: "Inflation", color: "var(--s2)", data: I.map(function (v, i) { return [1960 + i, v]; }) }],
+    x: { min: 1960, max: 2025, ticks: [1960, 1970, 1980, 1990, 2000, 2010, 2025] },
+    y: { min: -2, max: 14, ticks: [-2, 0, 2, 4, 6, 8, 10, 12, 14], fmt: function (v) { return v + "%"; } },
+    ann: [{ x: 1980, label: "13.5% (1980)", dy: 0 }, { x: 2022, label: "8.0% (2022)", left: true, dy: 70 }],
+    tipX: String, tipFmt: function (v) { return v.toFixed(1) + "%"; }, xName: "Year", tableRows: 70
+  });
+  function qtm() {
+    var m = parseFloat($("qM").value) || 0, v = parseFloat($("qV").value) || 0, y = parseFloat($("qY").value) || 0;
+    if (y <= -100 || m < -100 || v < -100) { $("qP").textContent = "–"; $("qTxt").textContent = "Each change must be above −100%."; return; }
+    var p = ((1 + m / 100) * (1 + v / 100) / (1 + y / 100) - 1) * 100;
+    $("qP").textContent = HEW.pct(p);
+    $("qTxt").innerHTML = "With money growing " + m + "%, velocity " + (v >= 0 ? "up " : "down ") + Math.abs(v) + "% and real output up " + y + "%, prices must rise about <b>" + p.toFixed(1) + "%</b> for the equation to balance. " + (v < 0 ? "Falling velocity (people and banks holding money instead of spending it) offsets money growth, as in the 2010s." : v > 0 ? "Rising velocity (people spending money faster) adds to inflation, as in every hyperinflation." : "");
+  }
+  ["qM", "qV", "qY"].forEach(function (id) { $(id).addEventListener("input", qtm); }); qtm();
+  function pp() {
+    var r = +$("ppR").value / 100, y = +$("ppY").value;
+    $("ppRO").textContent = (r * 100).toFixed(1) + "% a year"; $("ppYO").textContent = y;
+    var f = Math.pow(1 + r, y);
+    $("ppV").textContent = HEW.usd(100 / f, 2); $("ppP").textContent = HEW.usd(100 * f, 2);
+    $("ppTxt").innerHTML = "At " + (r * 100).toFixed(1) + "% inflation, prices " + (f >= 2 ? "more than double" : "rise " + ((f - 1) * 100).toFixed(0) + "%") + " in " + y + " years. Money stuffed in a mattress loses " + ((1 - 1 / f) * 100).toFixed(0) + "% of its purchasing power. " + (r > 0 ? "Prices double roughly every " + (70 / (r * 100)).toFixed(0) + " years at this rate." : "");
+  }
+  ["ppR", "ppY"].forEach(function (id) { $(id).addEventListener("input", pp); }); pp();
+})();
+</script>
+</body>
+</html>

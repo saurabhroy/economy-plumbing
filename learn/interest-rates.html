@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interest rates and bonds · How the US Economy Works</title>
+<meta name="description" content="Compound interest, present value, why bond prices and yields move in opposite directions, duration, the yield curve and recession signals, real rates, credit spreads and ratings. With calculators.">
+<meta property="og:title" content="Interest rates and bonds">
+<meta property="og:description" content="The price of time and the price of risk: compounding, bonds, the yield curve and credit ratings.">
+<meta property="og:site_name" content="How the US Economy Works">
+<meta property="og:image" content="https://saurabhroy.github.io/economy-plumbing/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="How the US economy works: a free, plain-English, interactive guide to money, banks, governments and global markets.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<script>try{var t=localStorage.getItem("hew-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body data-root="../" data-chapter="interest-rates">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><div class="topbar-in"><a class="brand" href="../index.html">How the US Economy Works</a><a class="tb-btn" href="../index.html#chapters">Chapters</a></div></header>
+<main id="main">
+<header class="chap-head">
+  <p class="kicker">Part 2 · Money and banking · Chapter 6</p>
+  <h1>Interest rates and bonds</h1>
+  <p class="dek">An interest rate is the price of time: what it costs to use money now instead of later. Understand that one price, and bonds, mortgages, stock valuations and the yield curve all fall into place.</p>
+  <p class="meta"></p>
+</header>
+<div class="chap-grid">
+<nav class="toc" aria-label="In this chapter"></nav>
+<article class="prose">
+
+<h2 id="price-of-time">The price of time</h2>
+<p class="lead-in">Would you rather have $100 today or $100 in a year? Today, obviously: you could spend it now, or invest it and have more than $100 next year, and who knows what might happen in between. To give up money now, a lender wants to be paid. That payment, as a percentage per year, is the <span class="g" data-g="interest-rate">interest rate</span>.</p>
+<p>Any interest rate can be broken into pieces:</p>
+<ul>
+  <li><strong>A real return</strong> for waiting, even with no inflation and no risk.</li>
+  <li><strong>Expected inflation</strong>, because dollars repaid later will buy less.</li>
+  <li><strong>A credit premium</strong> for the chance the borrower doesn't pay you back.</li>
+  <li><strong>A term premium</strong> for locking your money up for longer.</li>
+  <li><strong>A liquidity premium</strong> if the loan is hard to sell before it's due.</li>
+</ul>
+<p>That's why a Treasury bill pays less than a credit card: the US government is very likely to repay, and a 3-month loan carries little risk of inflation surprises.</p>
+
+<h2 id="compounding">Compounding: interest on interest</h2>
+<p>With <span class="g" data-g="compound-interest">compound interest</span>, each year's interest is added to the balance and earns interest too. Over long periods the effect is enormous. A handy shortcut, the rule of 72: divide 72 by the interest rate to get the years needed to double your money. At 6%, money doubles in about 12 years; at 9%, in about 8.</p>
+<div class="widget" id="cmp">
+<p class="wh">Calculator</p>
+<p class="wt">Watch money compound</p>
+<div class="row">
+  <div><label for="cmA">Starting amount ($)</label><input type="number" id="cmA" value="10000" step="500"></div>
+  <div><label for="cmM">Added each month ($)</label><input type="number" id="cmM" value="200" step="50"></div>
+  <div><label for="cmR">Annual return (%)</label><input type="number" id="cmR" value="6" step="0.5"></div>
+  <div><label for="cmY">Years</label><input type="number" id="cmY" value="30" step="1" min="1" max="60"></div>
+</div>
+<div class="readouts"><div>You put in<span class="o" id="cmIn">–</span></div><div>Growth<span class="o" id="cmG">–</span></div><div class="right">Final balance<span class="o" id="cmF">–</span></div></div>
+<div id="cmChart" style="margin-top:12px"></div>
+</div>
+<p>Compounding works in reverse on debts: a $5,000 credit card balance at 22% interest, with only minimum payments, can take well over a decade to pay off.</p>
+
+<h2 id="present-value">Present value: what future money is worth today</h2>
+<p>Compounding tells you what money today grows into. <span class="g" data-g="present-value">Present value</span> runs it backward: what is a future payment worth now? At a 5% interest rate, $105 a year from now is worth $100 today, because $100 invested at 5% would grow to $105.</p>
+<p class="eq">Present value = Future payment ÷ (1 + rate)<sup>years</sup></p>
+<div class="box example">
+<p class="bh">Worked example: the lottery choice</p>
+<p>You win a jackpot advertised at $100 million, paid as 30 annual installments of about $3.33 million, or a lump sum of $50 million today. Which is better? At a 5% interest rate, the present value of the installments is about $51 million, close to the lump sum. At 7% it's about $41 million, so the lump sum wins easily. The "$100 million" headline is the undiscounted total; the lump sum is roughly what the lottery needs to invest today to fund the payments.</p>
+</div>
+<p>Present value is the most important idea in finance. A stock is worth the present value of its future profits; a bond the present value of its coupons and principal; a house the present value of its future rents. That's why rising interest rates push down the prices of almost every asset at once.</p>
+
+<h2 id="bonds">How bonds work</h2>
+<p>A <span class="g" data-g="bond">bond</span> is a loan you can buy and sell. The borrower (a government or company) promises to pay a fixed <span class="g" data-g="coupon">coupon</span> each year and repay the <span class="g" data-g="face-value">face value</span> at <span class="g" data-g="maturity">maturity</span>. A 10-year, $1,000 bond with a 5% coupon pays $50 a year for ten years, then $1,000.</p>
+<p>Once issued, bonds trade in the market, and their prices change. The coupon is fixed, so if new bonds pay more, nobody will pay full price for an old one with a smaller coupon. Its price falls until its <span class="g" data-g="yield">yield</span> matches the market.</p>
+<div class="widget">
+  <p class="wh">Interactive</p>
+  <p class="wt">Why bond prices and yields move in opposite directions</p>
+  <svg class="seesaw" viewBox="0 0 360 140" aria-hidden="true">
+    <line x1="20" y1="124" x2="340" y2="124" class="gr" stroke-width="2"/>
+    <path d="M180 82 L158 124 L202 124 Z" class="fulcrum"/>
+    <g id="beam">
+      <line x1="40" y1="80" x2="320" y2="80" class="beam-l" stroke-width="5" stroke-linecap="round"/>
+      <rect x="36" y="46" width="78" height="30" rx="6" class="pbox"/>
+      <text x="75" y="66" text-anchor="middle" class="pt">Price</text>
+      <rect x="246" y="46" width="78" height="30" rx="6" class="ybox"/>
+      <text x="285" y="66" text-anchor="middle" class="yt">Yield</text>
+    </g>
+  </svg>
+  <label for="price">Drag the bond's market price</label>
+  <input type="range" id="price" min="600" max="1400" step="10" value="1000">
+  <div class="readouts">
+    <div>Price<output id="pOut">$1,000</output></div>
+    <div>Coupon<output>$50</output></div>
+    <div class="right">Current yield<output id="yOut">5.00%</output></div>
+  </div>
+  <p class="note" id="bondNote"></p>
+  <p class="note">Current yield = coupon ÷ price. <span class="g" data-g="ytm">Yield to maturity</span> also counts the gain or loss between today's price and the $1,000 repaid at the end.</p>
+</div>
+
+<h3>Duration: how much a bond's price moves</h3>
+<p>Long-term bonds are much more sensitive to interest rates than short-term ones, because their payments stretch further into the future. <span class="g" data-g="duration">Duration</span> measures that sensitivity: if a bond has a duration of 8, a 1-point rise in yields cuts its price by about 8%.</p>
+<div class="widget" id="dur">
+<p class="wh">Calculator</p>
+<p class="wt">What a rate rise does to bond prices</p>
+<label for="duR">Change in interest rates: <span id="duRO"></span></label>
+<input type="range" id="duR" min="-3" max="4" step="0.25" value="1">
+<div class="tbl-wrap" style="margin:6px 0 0"><table class="tbl"><thead><tr><th>Bond (coupon 4%, starts at par)</th><th class="r">Duration</th><th class="r">Price change</th></tr></thead><tbody id="duBody"></tbody></table></div>
+<p class="note">Exact prices, not the duration shortcut, so you can see convexity: prices rise more when rates fall than they drop when rates rise by the same amount.</p>
+</div>
+<p>This is how "safe" bonds can lose a lot of money. Some long-term Treasuries issued in 2020 with coupons near 1.25% had lost more than half their market value by late 2023, after yields rose by about 3.5 points. If held to maturity they still repay in full, but anyone forced to sell, like Silicon Valley Bank, books the loss.</p>
+
+<h2 id="yield-curve">The yield curve</h2>
+<p>Line up the yields on Treasuries from 1 month to 30 years and you get the <span class="g" data-g="yield-curve">yield curve</span>. Its shape tells you what markets expect.</p>
+<div class="widget" id="yc">
+<p class="wh">Interactive</p>
+<p class="wt">Four shapes, four stories</p>
+<div class="wbtns" role="group" aria-label="Curve shape">
+  <button type="button" class="pill" data-s="normal" aria-pressed="true">Normal</button>
+  <button type="button" class="pill" data-s="steep" aria-pressed="false">Steep</button>
+  <button type="button" class="pill" data-s="flat" aria-pressed="false">Flat</button>
+  <button type="button" class="pill" data-s="inverted" aria-pressed="false">Inverted</button>
+</div>
+<div id="ycChart"></div>
+<p class="result-line" id="ycTxt"></p>
+</div>
+<p>Long-term yields are roughly the average of expected short-term rates over the bond's life, plus a <span class="g" data-g="term-premium">term premium</span> for the risk of holding a long bond. So when markets expect the Fed to cut rates, long yields fall below short ones and the curve inverts.</p>
+<h3>The recession signal</h3>
+<p>An <span class="g" data-g="inverted-yield-curve">inverted yield curve</span> has preceded every US recession since the late 1960s, a pattern first documented by economist Campbell Harvey in 1986. The logic: inversion means markets expect the Fed to cut rates, usually because they expect a slowdown, and it squeezes banks that borrow short and lend long. But it's not infallible. The curve (10-year minus 2-year) inverted in July 2022 and stayed inverted for over two years, the longest stretch on record, without a recession following.</p>
+<div class="box now">
+<p class="bh">The curve in 2026</p>
+<p>By autumn 2026 the curve had turned steep: the 10-year Treasury yield climbed above 5% in late September for the first time since 2007 and closed at 5.31% on October 5, its highest since 2002, while the Fed's policy rate sat below 4%. Investors were demanding more to hold long bonds, worried about inflation after the oil shock and about how much new Treasury debt was being sold. Because 30-year mortgage rates track the 10-year yield, home loans stayed expensive even though the Fed wasn't hiking aggressively.</p>
+</div>
+
+<h3 id="borrowing-costs">From the yield curve to what you pay</h3>
+<p>The Fed sets only the overnight rate. Nearly every other loan is priced from a Treasury yield of similar length, plus a <span class="g" data-g="credit-spread">spread</span> for the extra risk. A 30-year fixed mortgage is usually paid off or refinanced within about ten years, so lenders price it from the 10-year Treasury yield, typically adding 1.5 to 3 points. A company rated Baa (BBB) pays the 10-year yield plus its own credit spread. So when long-term yields rise, mortgages and corporate loans cost more even if the Fed does nothing, and when investors panic, spreads can widen even as Treasury yields fall.</p>
+<div class="widget" id="ych">
+<p class="wh">Interactive · real data</p>
+<p class="wt">Six days in the life of the yield curve</p>
+<div class="wbtns" role="group" aria-label="Pick a date">
+  <button type="button" class="pill" data-d="0" aria-pressed="false">Dec 2006</button>
+  <button type="button" class="pill" data-d="1" aria-pressed="false">Dec 2008</button>
+  <button type="button" class="pill" data-d="2" aria-pressed="false">Dec 2017</button>
+  <button type="button" class="pill" data-d="3" aria-pressed="false">Aug 2020</button>
+  <button type="button" class="pill" data-d="4" aria-pressed="false">Jul 2023</button>
+  <button type="button" class="pill" data-d="5" aria-pressed="true">Nov 2026</button>
+</div>
+<div id="ychChart"></div>
+<div class="tbl-wrap" style="margin:10px 0 0"><table class="tbl ych-tbl"><thead><tr><th>Rate that day</th><th class="r">Level</th><th class="r">Over the 10-year</th></tr></thead><tbody id="ychBody"></tbody></table></div>
+<p class="result-line" id="ychTxt"></p>
+<p class="note">Treasury yields at the close (US Treasury, via FRED); the effective fed funds rate (Federal Reserve); Freddie Mac's weekly average 30-year fixed mortgage rate for the nearest week; and Moody's seasoned Baa corporate bond yield. When you pick an earlier date, the dashed line shows the November 25, 2026 curve for comparison.</p>
+</div>
+
+<h2 id="real-rates">Real rates and inflation protection</h2>
+<p>If your savings account pays 4% and inflation is 3.7%, you're barely gaining purchasing power. The <span class="g" data-g="real-rate">real interest rate</span> is the nominal rate minus inflation. Real rates are what matter for decisions: a 10% loan during 9% inflation is cheap; a 3% loan during deflation is expensive.</p>
+<p>The Treasury sells <span class="g" data-g="tips">Treasury Inflation-Protected Securities (TIPS)</span>, whose principal rises with the CPI, so their yield is a real yield. The gap between a regular Treasury's yield and a TIPS yield of the same maturity is the <span class="g" data-g="breakeven">breakeven inflation rate</span>, the market's implied forecast of inflation. The Fed watches it closely for signs that inflation expectations are slipping.</p>
+<p>Real rates can even go negative. In the 2010s, some European and Japanese government bonds paid negative <em>nominal</em> yields: investors paid governments to hold their money. At the peak in late 2020, about $18 trillion of bonds worldwide had negative yields.</p>
+
+<h2 id="credit">Credit risk, spreads and ratings</h2>
+<p>A company is riskier than the US government, so its bonds must pay more. The extra yield is its <span class="g" data-g="credit-spread">credit spread</span>. In calm times, high-grade corporate bonds pay perhaps 1 point over Treasuries, and junk bonds 3 to 4 points; in a crisis, spreads explode. Junk spreads topped 20 points at the end of 2008.</p>
+<p>Investors lean on <span class="g" data-g="credit-rating">credit ratings</span> from Moody's, S&amp;P and Fitch to judge default risk. Lower grades pay higher interest because default is more likely.</p>
+<ol class="ladder">
+  <li><span class="r">AAA</span><span class="m">Aaa</span><span>Highest quality. Only a couple of US companies (Microsoft, Johnson &amp; Johnson) still hold it.</span></li>
+  <li><span class="r">AA</span><span class="m">Aa</span><span>Very strong. The US government: Aa1 at Moody's since May 2025, AA+ at S&amp;P and Fitch.</span></li>
+  <li><span class="r">A</span><span class="m">A</span><span>Strong</span></li>
+  <li><span class="r">BBB</span><span class="m">Baa</span><span>Adequate; the lowest <span class="g" data-g="investment-grade">investment grade</span></span></li>
+  <li class="line">Investment grade above, junk (high-yield) below</li>
+  <li class="junk"><span class="r">BB</span><span class="m">Ba</span><span>Speculative</span></li>
+  <li class="junk"><span class="r">B</span><span class="m">B</span><span>Highly speculative</span></li>
+  <li class="junk"><span class="r">CCC</span><span class="m">Caa</span><span>Substantial risk</span></li>
+  <li class="junk"><span class="r">CC–C</span><span class="m">Ca–C</span><span>Near default</span></li>
+  <li class="junk"><span class="r">D</span><span class="m"></span><span>In <span class="g" data-g="default">default</span></span></li>
+</ol>
+<p style="font-family:var(--sans);font-size:14.5px;color:var(--ink2);margin-top:12px">Pluses and minuses fine-tune each grade. Moody's uses 1, 2 and 3 instead: B+ is B1, BB is Ba2, AA is Aa2. The issuer pays for its own rating, a conflict of interest that helped inflate the AAA ratings on mortgage securities before 2008.</p>
+
+<div class="box myth">
+<p class="bh">Myth vs fact</p>
+<p class="claim">"Bonds are safe; you can't lose money on them."</p>
+<p>A bond held to maturity by a borrower who doesn't default returns its face value. But its market price can fall sharply when rates rise, and that's a real loss if you sell, or if you own a bond fund, which never "matures." In 2022 the broad US bond market had its worst year on record, losing about 13%.</p>
+</div>
+
+<div class="box key">
+<p class="bh">Key takeaways</p>
+<ul>
+  <li>Interest is the price of time, built from a real return, expected inflation, and premiums for credit risk, term and liquidity.</li>
+  <li>Compounding makes small rate differences huge over decades; present value runs the math backward and prices every asset.</li>
+  <li>Bond prices and yields move in opposite directions; long bonds (high duration) move most.</li>
+  <li>The yield curve reflects expected future rates plus a term premium; inversions have preceded recessions but aren't infallible.</li>
+  <li>Real rates subtract inflation; TIPS and breakevens show the market's inflation expectations.</li>
+  <li>Riskier borrowers pay credit spreads, graded by rating agencies from AAA down to D.</li>
+</ul>
+</div>
+
+<div class="quiz" data-title="Interest rates and bonds">
+<script type="application/json">
+[
+{"q":"Using the rule of 72, roughly how long does money take to double at 8%?","o":["4 years","9 years","12 years","18 years"],"a":1,"w":"72 ÷ 8 = 9 years."},
+{"q":"Interest rates rise. What happens to the price of a bond you already own?","o":["It rises","It falls","It stays at face value","It depends on the stock market"],"a":1,"w":"Its fixed coupon is now less attractive than new bonds', so its price falls until its yield matches the market."},
+{"q":"Which bond's price is most sensitive to a 1-point rise in rates?","o":["A 3-month Treasury bill","A 2-year note","A 10-year note","A 30-year bond"],"a":3,"w":"Longer bonds have higher duration, so their prices move most."},
+{"q":"Your savings pay 4% and inflation is 5%. What's your real return?","o":["9%","4%","1%","−1%"],"a":3,"w":"Real return ≈ nominal rate − inflation = −1%. You're losing purchasing power."},
+{"q":"What is a credit spread?","o":["The bid-ask spread on a stock","The extra yield a risky borrower pays over a Treasury of the same maturity","The gap between short and long rates","A credit card fee"],"a":1,"w":"It compensates investors for the risk of default."}
+]
+</script>
+</div>
+
+<div class="box deeper">
+<p class="bh">Go deeper: sources and reading</p>
+<ul>
+  <li>US Treasury, <a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve">Daily Treasury Par Yield Curve Rates</a>.</li>
+  <li>Federal Reserve Bank of New York, <a href="https://www.newyorkfed.org/research/capital_markets/ycfaq">The Yield Curve as a Leading Indicator</a>.</li>
+  <li>Campbell Harvey, "The Real Term Structure and Consumption Growth," <i>Journal of Financial Economics</i> (1988), from his 1986 dissertation.</li>
+  <li>Moody's, S&amp;P and Fitch rating scale definitions; Moody's US sovereign downgrade, May 16, 2025.</li>
+  <li>Frank Fabozzi, <i>Bond Markets, Analysis, and Strategies</i>, the standard textbook.</li>
+  <li>Sidney Homer and Richard Sylla, <i>A History of Interest Rates</i> (4th ed., 2005), 5,000 years of interest rates.</li>
+</ul>
+</div>
+
+</article>
+</div>
+</main>
+<footer class="site-foot"></footer>
+<script src="../assets/icons.js"></script>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/sections.js"></script>
+<script src="../assets/site.js"></script>
+<script src="../assets/charts.js"></script>
+<script>
+(function () {
+  "use strict";
+  function $(id) { return document.getElementById(id); }
+  // Compounding
+  function cmp() {
+    var A = Math.max(0, parseFloat($("cmA").value) || 0), M = Math.max(0, parseFloat($("cmM").value) || 0), r = Math.max(-50, Math.min(50, parseFloat($("cmR").value) || 0)) / 100, Y = Math.max(1, Math.min(60, parseInt($("cmY").value, 10) || 1));
+    var bal = A, inp = A, pts = [[0, A]], ins = [[0, A]], mr = r / 12;
+    for (var m = 1; m <= Y * 12; m++) { bal = bal * (1 + mr) + M; inp += M; if (m % 12 === 0) { pts.push([m / 12, bal]); ins.push([m / 12, inp]); } }
+    $("cmIn").textContent = HEW.usd(inp); $("cmG").textContent = HEW.usd(bal - inp); $("cmF").textContent = HEW.usd(bal);
+    HEWChart.line($("cmChart"), {
+      aria: "Growth of savings over time", h: 260,
+      series: [{ name: "Balance", color: "var(--note)", data: pts, area: true }, { name: "Paid in", color: "var(--s2)", data: ins }],
+      x: { min: 0, max: Y }, y: { min: 0, fmt: function (v) { return v >= 1e6 ? "$" + (v / 1e6).toFixed(1) + "M" : "$" + Math.round(v / 1000) + "k"; } },
+      tipX: function (v) { return "Year " + v; }, tipFmt: function (v) { return HEW.usd(v); }, xName: "Year", tableRows: 20
+    });
+  }
+  ["cmA", "cmM", "cmR", "cmY"].forEach(function (id) { $(id).addEventListener("change", cmp); $(id).addEventListener("input", cmp); }); cmp();
+  // Seesaw
+  var price = $("price"), beam = $("beam");
+  function bond() {
+    var p = +price.value, y = 50 / p * 100, ang = (p - 1000) / 400 * 11;
+    beam.setAttribute("transform", "rotate(" + ang.toFixed(2) + " 180 80)");
+    $("pOut").textContent = HEW.usd(p); $("yOut").textContent = y.toFixed(2) + "%";
+    var dir = p < 1000 ? "Price below $1,000, so the yield rises above 5%." : p > 1000 ? "Price above $1,000, so the yield falls below 5%." : "At $1,000, the yield equals the 5% coupon rate.";
+    $("bondNote").textContent = "The bond pays a fixed $50 a year. A buyer paying " + HEW.usd(p) + " earns " + y.toFixed(2) + "%. " + dir;
+  }
+  price.addEventListener("input", bond); bond();
+  // Duration
+  function pv(c, y, n) { var s = 0; for (var t = 1; t <= n; t++) s += c / Math.pow(1 + y, t); return s + 100 / Math.pow(1 + y, n); }
+  function dur(c, y, n) { var s = 0, P = pv(c, y, n); for (var t = 1; t <= n; t++) s += t * c / Math.pow(1 + y, t); s += n * 100 / Math.pow(1 + y, n); return s / P / (1 + y); }
+  function du() {
+    var d = +$("duR").value;
+    $("duRO").textContent = (d > 0 ? "+" : "") + d.toFixed(2) + " points";
+    $("duBody").innerHTML = [["2-year note", 2], ["5-year note", 5], ["10-year note", 10], ["30-year bond", 30]].map(function (b) {
+      var p = pv(4, 0.04 + d / 100, b[1]), ch = p - 100;
+      return "<tr><th>" + b[0] + "</th><td class=\"r\">" + dur(4, 0.04, b[1]).toFixed(1) + "</td><td class=\"r " + (ch < 0 ? "neg" : "pos") + "\">" + (ch >= 0 ? "+" : "") + ch.toFixed(1) + "%</td></tr>";
+    }).join("");
+  }
+  $("duR").addEventListener("input", du); du();
+  // Yield curve shapes
+  var M = [0.25, 0.5, 1, 2, 3, 5, 7, 10, 20, 30];
+  var SH = {
+    normal: [[3.6, 3.7, 3.8, 3.9, 4.0, 4.2, 4.35, 4.5, 4.75, 4.8], "<b>Normal:</b> longer loans pay more, because investors want extra pay for tying money up and for inflation risk. The usual state of affairs in a healthy economy."],
+    steep: [[3.8, 3.8, 3.8, 3.9, 4.1, 4.4, 4.7, 5.0, 5.3, 5.35], "<b>Steep:</b> long rates far above short ones. Often seen early in a recovery, when the Fed has cut but growth and inflation are expected to pick up, or when investors demand a big term premium, as in 2026."],
+    flat: [[4.3, 4.3, 4.3, 4.25, 4.25, 4.25, 4.25, 4.3, 4.35, 4.35], "<b>Flat:</b> similar rates at every maturity. Typical late in a tightening cycle, when markets think the Fed is near its peak."],
+    inverted: [[5.4, 5.45, 5.3, 4.9, 4.6, 4.3, 4.2, 4.1, 4.3, 4.2], "<b>Inverted:</b> short rates above long rates. Markets expect the Fed to cut, usually because they expect a slowdown. Similar to 2023, when bills paid over 5% and 10-year notes about 4%."]
+  };
+  function yc(k) {
+    Array.prototype.forEach.call(document.querySelectorAll("#yc [data-s]"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-s") === k ? "true" : "false"); });
+    HEWChart.line($("ycChart"), {
+      aria: "Stylized " + k + " yield curve", h: 260, labelRight: false, table: false,
+      series: [{ name: "Yield", color: "var(--s1)", data: M.map(function (m, i) { return [Math.log(m * 4), SH[k][0][i]]; }) }],
+      x: { min: Math.log(1), max: Math.log(120), ticks: [Math.log(1), Math.log(4), Math.log(8), Math.log(20), Math.log(40), Math.log(120)], fmt: function (v) { var m = Math.exp(v) / 4; return m < 1 ? Math.round(m * 12) + "mo" : Math.round(m) + "y"; } },
+      y: { min: 3, max: 6, ticks: [3, 4, 5, 6], fmt: function (v) { return v + "%"; } },
+      tipX: function (v) { var m = Math.exp(v) / 4; return m < 1 ? Math.round(m * 12) + "-month" : Math.round(m) + "-year"; }, tipFmt: function (v) { return v.toFixed(2) + "%"; }
+    });
+    $("ycTxt").innerHTML = SH[k][1] + " Illustrative shapes, not live data.";
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("#yc [data-s]"), function (b) { b.addEventListener("click", function () { yc(b.getAttribute("data-s")); }); });
+  yc("normal");
+  // Yield curve history: real closing yields on six dates, and the borrowing costs built on them
+  var HM = [1 / 12, 0.25, 0.5, 1, 2, 3, 5, 7, 10, 20, 30];
+  var HD = [
+    { d: "December 29, 2006", c: [4.75, 5.02, 5.09, 5.0, 4.82, 4.74, 4.7, 4.7, 4.71, 4.91, 4.81], ff: 5.17, mort: 6.18, baa: 6.35,
+      t: "<b>Inverted.</b> The Fed had raised its rate to 5.25% to cool a housing boom. Three-month bills paid more than 10-year notes because markets expected rate cuts ahead. A recession began a year later." },
+    { d: "December 31, 2008", c: [0.11, 0.11, 0.27, 0.37, 0.76, 1.0, 1.55, 1.87, 2.25, 3.05, 2.69], ff: 0.14, mort: 5.1, baa: 8.07,
+      t: "<b>Crisis.</b> The Fed had just cut to nearly zero, and investors fleeing to safety pushed Treasury yields down. But companies paid more, not less: Baa bonds yielded over 8%, nearly 6 points above Treasuries, because lenders feared defaults. Cheap Treasuries don't help borrowers when spreads blow out." },
+    { d: "December 29, 2017", c: [1.28, 1.39, 1.53, 1.76, 1.89, 1.98, 2.2, 2.33, 2.4, 2.58, 2.74], ff: 1.33, mort: 3.95, baa: 4.17,
+      t: "<b>Normal.</b> A slow, steady expansion. The Fed was raising rates gradually, and the curve sloped gently up: the longer the loan, the more it paid. Spreads were narrow and ordinary." },
+    { d: "August 4, 2020", c: [0.09, 0.09, 0.11, 0.14, 0.11, 0.1, 0.19, 0.36, 0.52, 0.96, 1.19], ff: 0.1, mort: 2.88, baa: 3.14,
+      t: "<b>Rock bottom.</b> In the pandemic the Fed cut to zero and bought Treasuries and mortgage bonds in bulk. The 10-year yield closed at 0.52%, its lowest on record, and the average 30-year mortgage rate had fallen below 3% for the first time since Freddie Mac's survey began in 1971." },
+    { d: "July 3, 2023", c: [5.27, 5.44, 5.53, 5.43, 4.94, 4.56, 4.19, 4.03, 3.86, 4.08, 3.87], ff: 5.08, mort: 6.81, baa: 5.71,
+      t: "<b>Deeply inverted.</b> After the fastest rate hikes since the early 1980s, 6-month bills paid over 5.5% while 10-year notes paid 3.86%. The 10-year yield sat 1.08 points below the 2-year, the deepest inversion since 1981. Mortgage spreads were unusually wide, near 3 points. No recession followed." },
+    { d: "November 25, 2026", c: [4.27, 4.34, 4.44, 4.56, 4.61, 4.64, 4.65, 4.74, 4.85, 5.28, 5.24], ff: 3.88, mort: 7.21, baa: 6.52,
+      t: "<b>Steep, and expensive for borrowers.</b> The Fed's rate is under 4%, but long yields are higher: worries about inflation and the amount of new Treasury debt being sold pushed the 10-year to 5.31% in October. So the average mortgage rate is higher now than in mid-2023, when the Fed's rate was more than a point higher." }
+  ];
+  var hx = function (m) { return Math.log(m * 12); };
+  function ych(i) {
+    var h = HD[i], now = HD[HD.length - 1];
+    Array.prototype.forEach.call(document.querySelectorAll("#ych [data-d]"), function (b) { b.setAttribute("aria-pressed", +b.getAttribute("data-d") === i ? "true" : "false"); });
+    var series = [{ name: h.d, color: "var(--s1)", data: HM.map(function (m, j) { return [hx(m), h.c[j]]; }) }];
+    if (h !== now) series.push({ name: "Nov 2026", color: "var(--slate)", dash: "5 5", data: HM.map(function (m, j) { return [hx(m), now.c[j]]; }) });
+    HEWChart.line($("ychChart"), {
+      aria: "Treasury yield curve on " + h.d + (h !== now ? ", with the November 25, 2026 curve for comparison" : ""), h: 260, labelRight: false, xName: "Maturity",
+      w: Math.max(300, Math.min(720, $("ychChart").clientWidth || 720)),
+      series: series,
+      x: { min: hx(1 / 12), max: hx(30), ticks: [hx(1 / 12), hx(0.5), hx(2), hx(5), hx(10), hx(30)], fmt: function (v) { var m = Math.exp(v) / 12; return m < 1 ? Math.round(m * 12) + "mo" : Math.round(m) + "y"; } },
+      y: { min: 0, max: 6, ticks: [0, 1, 2, 3, 4, 5, 6], fmt: function (v) { return v + "%"; } },
+      tipX: function (v) { var m = Math.exp(v) / 12; return m < 1 ? Math.round(m * 12) + "-month" : Math.round(m) + "-year"; }, tipFmt: function (v) { return v.toFixed(2) + "%"; }
+    });
+    var t10 = h.c[8];
+    function row(name, v, sp) {
+      return "<tr><th>" + name + '</th><td class="r"><b>' + v.toFixed(2) + '%</b></td><td class="r">' + (sp === null ? "" : (sp >= 0 ? "+" : "−") + Math.abs(sp).toFixed(2)) + "</td></tr>";
+    }
+    $("ychBody").innerHTML = row("Overnight fed funds rate", h.ff, null) + row("10-year Treasury", t10, null) +
+      row("30-year fixed mortgage", h.mort, h.mort - t10) + row("Baa-rated corporate bond", h.baa, h.baa - t10);
+    $("ychTxt").innerHTML = h.d + ". " + h.t;
+  }
+  var ychCur = 5, ychW = 0;
+  Array.prototype.forEach.call(document.querySelectorAll("#ych [data-d]"), function (b) { b.addEventListener("click", function () { ychCur = +b.getAttribute("data-d"); ych(ychCur); }); });
+  // Draw at the width the chart gets on screen, so axis text stays readable on phones
+  window.addEventListener("resize", function () { var w = $("ychChart").clientWidth; if (Math.abs(w - ychW) > 20) { ychW = w; ych(ychCur); } });
+  ychW = $("ychChart").clientWidth; ych(5);
+})();
+</script>
+</body>
+</html>

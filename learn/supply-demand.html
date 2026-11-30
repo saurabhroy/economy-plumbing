@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prices, supply and demand · How the US Economy Works</title>
+<meta name="description" content="How prices form and why they move: supply, demand, equilibrium, elasticity, price ceilings and floors, and who really pays a tax. With an interactive market you can shock, and real examples from egg prices to rent control.">
+<meta property="og:title" content="Prices, supply and demand">
+<meta property="og:description" content="How prices form, why they move, and what happens when governments cap or floor them.">
+<meta property="og:site_name" content="How the US Economy Works">
+<meta property="og:image" content="https://saurabhroy.github.io/economy-plumbing/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="How the US economy works: a free, plain-English, interactive guide to money, banks, governments and global markets.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<script>try{var t=localStorage.getItem("hew-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body data-root="../" data-chapter="supply-demand">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><div class="topbar-in"><a class="brand" href="../index.html">How the US Economy Works</a><a class="tb-btn" href="../index.html#chapters">Chapters</a></div></header>
+<main id="main">
+<header class="chap-head">
+  <p class="kicker">Part 1 · The basics · Chapter 2</p>
+  <h1>Prices, supply and demand</h1>
+  <p class="dek">Why did eggs cost $6 a dozen in 2025 and gasoline more than $4.50 a gallon in 2026? Two curves explain most price changes you'll ever see, and why caps and floors on prices so often backfire.</p>
+  <p class="meta"></p>
+</header>
+<div class="chap-grid">
+<nav class="toc" aria-label="In this chapter"></nav>
+<article class="prose">
+
+<h2 id="demand">Demand: what buyers want</h2>
+<p class="lead-in"><span class="g" data-g="demand">Demand</span> describes how much of something people want to buy at each possible price. For almost everything, the lower the price, the more people buy. When strawberries drop to $2 a box you buy two; at $6 you might skip them. That inverse relationship is the <b>law of demand</b>, and plotted on a chart it gives a downward-sloping demand curve.</p>
+<p>A change in the good's own price moves you <em>along</em> the curve. Other changes shift the <em>whole curve</em>:</p>
+<ul>
+  <li><strong>Income.</strong> Higher incomes raise demand for most goods (restaurant meals, travel), and lower it for some cheaper substitutes (instant noodles, bus rides).</li>
+  <li><strong>Prices of related goods.</strong> If coffee gets pricier, demand for tea (a substitute) rises and demand for coffee creamer (a complement) falls.</li>
+  <li><strong>Tastes and news.</strong> A viral health study, a fashion trend, a pandemic.</li>
+  <li><strong>Expectations.</strong> If people expect prices to rise, they buy now, which is one way inflation feeds on itself.</li>
+  <li><strong>Number of buyers.</strong> Population growth, new markets abroad.</li>
+</ul>
+
+<h2 id="supply">Supply: what sellers offer</h2>
+<p><span class="g" data-g="supply">Supply</span> is how much sellers will offer at each price. Higher prices make it worth producing more: farmers plant more acres, oil companies drill riskier wells, workers take extra shifts. So the supply curve slopes upward. It shifts when costs or capacity change:</p>
+<ul>
+  <li><strong>Input costs:</strong> wages, energy, raw materials, interest rates.</li>
+  <li><strong>Technology:</strong> fracking roughly doubled US oil output in a decade; better chips made computing ever cheaper.</li>
+  <li><strong>Shocks:</strong> droughts, disease, wars, factory fires, blocked shipping lanes.</li>
+  <li><strong>Government:</strong> taxes, subsidies, regulations, tariffs.</li>
+  <li><strong>Number of sellers:</strong> new entrants or firms going out of business.</li>
+</ul>
+
+<h2 id="equilibrium">Where they meet: the market price</h2>
+<p>Put the two curves together and they cross at the <span class="g" data-g="equilibrium">equilibrium</span>: the one price where the quantity buyers want equals the quantity sellers offer. If the price is higher, unsold goods pile up and sellers cut prices. If it's lower, buyers find empty shelves and sellers can charge more. Either way, the price is pushed toward the crossing point, with nobody planning it.</p>
+
+<div class="widget" id="sd">
+<p class="wh">Interactive market</p>
+<p class="wt">Shock the market</p>
+<p class="wd">Shift demand and supply, or impose a legal maximum or minimum price, and watch what happens. Or try a real-world scenario.</p>
+<div class="wbtns" role="group" aria-label="Scenarios">
+  <button type="button" class="pill" data-p="reset">Reset</button>
+  <button type="button" class="pill" data-p="eggs">Bird flu hits egg farms</button>
+  <button type="button" class="pill" data-p="heat">Heat wave: fans sell out</button>
+  <button type="button" class="pill" data-p="both">Oil shock plus panic buying</button>
+  <button type="button" class="pill" data-p="ceiling">Rent cap below market</button>
+  <button type="button" class="pill" data-p="floor">Price floor above market</button>
+</div>
+<svg id="sdSvg" viewBox="0 0 460 330" style="display:block;width:100%;max-width:560px;margin:4px auto 8px" role="img" aria-label="Supply and demand chart"></svg>
+<div class="row">
+  <div><label for="sdD">Demand shift: <span id="sdDO"></span></label><input type="range" id="sdD" min="-40" max="40" step="5" value="0"></div>
+  <div><label for="sdS">Supply shift: <span id="sdSO"></span></label><input type="range" id="sdS" min="-40" max="40" step="5" value="0"></div>
+</div>
+<div class="row">
+  <div><label for="sdC">Price control</label><select id="sdC"><option value="none">None</option><option value="ceiling">Ceiling (legal maximum)</option><option value="floor">Floor (legal minimum)</option></select></div>
+  <div><label for="sdL">Control level: <span id="sdLO"></span></label><input type="range" id="sdL" min="1" max="9" step="0.5" value="4"></div>
+</div>
+<div class="readouts"><div>Price<span class="o" id="sdP">–</span></div><div>Quantity sold<span class="o" id="sdQ">–</span></div><div class="right">Shortage or surplus<span class="o" id="sdG">–</span></div></div>
+<p class="result-line" id="sdTxt"></p>
+</div>
+
+<div class="box example">
+<p class="bh">Real example: $6 eggs</p>
+<p>Starting in 2022, highly pathogenic bird flu forced US farmers to cull tens of millions of egg-laying hens. That's a supply shock: the supply curve shifts left. Demand for eggs barely changes with price (people still want breakfast), so a modest cut in supply produced a big jump in price. The average price of a dozen large Grade A eggs hit a record $6.23 in March 2025, according to the Bureau of Labor Statistics, then fell back by the summer as flocks were rebuilt and the outbreak eased.</p>
+</div>
+
+<div class="box example">
+<p class="bh">Real example: the 2026 gasoline spike</p>
+<p>When fighting with Iran disrupted shipping through the Strait of Hormuz in 2026, crude oil prices surged, and crude is more than half the cost of a gallon of gasoline. US pump prices peaked at about $4.55 a gallon in May, the highest since 2022, and eased to around $3.90 in June. But the disruption dragged on: prices were back above $4 from July into the autumn, and only dropped below $4 again in November. Fear of shortages can add a temporary demand shift on top of a supply shock, as drivers top up their tanks and businesses stockpile, which is one reason prices overshoot.</p>
+</div>
+
+<h2 id="elasticity">Elasticity: how much do people react?</h2>
+<p>The shape of the curves matters as much as their position. <span class="g" data-g="elasticity">Elasticity</span> measures how strongly quantity responds to price. If a 10% price rise cuts purchases by 20%, demand is elastic (elasticity of 2). If it cuts purchases by 2%, demand is inelastic (0.2).</p>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th>Usually inelastic (people buy anyway)</th><th>Usually elastic (people switch or skip)</th></tr></thead>
+<tbody>
+<tr><td>Gasoline in the short run, insulin, electricity, eggs, cigarettes</td><td>A particular brand of cereal, restaurant meals, airline tickets for vacations, luxury goods</td></tr>
+<tr><td>No close substitutes, necessities, small share of budget</td><td>Many substitutes, luxuries, big share of budget, plenty of time to adjust</td></tr>
+</tbody>
+</table>
+</div>
+<p>Elasticity explains a lot. Inelastic goods see huge price spikes when supply is disrupted (oil, eggs). Taxes on inelastic goods raise lots of revenue without cutting consumption much, which is why governments tax cigarettes and gasoline. And elasticity grows with time: in the short run you have to drive to work, but over years you can buy a more efficient car or move closer.</p>
+
+<h2 id="price-controls">When governments set prices</h2>
+<p>Sometimes the market price seems unfair, and governments step in. The supply and demand model predicts what happens, and the evidence mostly agrees.</p>
+
+<h3>Price ceilings: rent control</h3>
+<p>A <span class="g" data-g="price-ceiling">price ceiling</span> set below the market price helps the people who get the good at the lower price, but creates a <span class="g" data-g="shortage">shortage</span>, because buyers want more and sellers offer less. The shortage gets rationed some other way: waiting lists, discrimination, bribes, or quality cuts.</p>
+<p>Rent control is the classic case. Studying San Francisco's 1994 expansion of rent control, economists Rebecca Diamond, Tim McQuade and Franklin Qian found that tenants who were covered benefited a lot and were more likely to stay in their homes. But landlords converted or sold affected buildings, reducing the supply of rental housing in those buildings by 15% and pushing up rents across the rest of the city by about 5%. The policy helped incumbents and hurt future renters.</p>
+
+<h3>Price floors: the minimum wage</h3>
+<p>A <span class="g" data-g="price-floor">price floor</span> set above the market price creates a <span class="g" data-g="surplus">surplus</span>: sellers offer more than buyers want. Farm price supports in the 1980s produced literal mountains of butter and cheese in government warehouses.</p>
+<p>The minimum wage is a price floor on labor, and it's the most debated application in economics. The simple model predicts fewer jobs. But in a famous 1994 study of fast-food restaurants in New Jersey and Pennsylvania, David Card and Alan Krueger found no job losses after New Jersey raised its minimum. One explanation: when a few big employers dominate a local labor market, they can hold wages below what workers produce, and a moderate minimum wage can raise pay without cutting jobs. Most economists now think small increases cost few jobs, while very large ones relative to local wages carry real risks. In 2019 the Congressional Budget Office estimated that a $15 federal minimum would raise pay for about 17 million workers and lift 1.3 million people out of poverty, while possibly eliminating about 1.3 million jobs. The federal minimum has been $7.25 since 2009; most states and many cities set higher ones.</p>
+
+<h3>Price gouging laws</h3>
+<p>After hurricanes, many states ban sharp price rises for necessities like water and generators. It feels fair. But high prices also do a job: they discourage hoarding, and they pull in supplies from far away. Economists tend to prefer letting prices rise while helping the poor directly; much of the public strongly disagrees. It's a real trade-off between fairness and getting goods where they're needed.</p>
+
+<h2 id="taxes">Who really pays a tax?</h2>
+<p>When the government taxes a good, it doesn't matter much who writes the check. What matters is <span class="g" data-g="tax-incidence">who bears the burden</span>, and that depends on elasticity: whoever is less able to walk away pays more.</p>
+<div class="box example">
+<p class="bh">Worked example: a $1 tax on gasoline</p>
+<p>Gas stations send a new $1-a-gallon tax to the government. In the short run, drivers can't easily cut back, but oil refiners can sell elsewhere in the world. So the pump price rises by perhaps 80 to 90 cents: drivers bear most of the tax, even though stations pay it. A tax on a good where buyers have easy substitutes, like one brand of bottled water, would instead mostly come out of the seller's margin.</p>
+</div>
+<p>Taxes also shrink the market. Some trades that would have benefited both buyer and seller no longer happen, a loss to society economists call <span class="g" data-g="deadweight-loss">deadweight loss</span>. The more elastic the market, the bigger the loss. That's one reason economists favor taxing things with inelastic demand, or things we want less of, like pollution.</p>
+
+<h2 id="surplus">Who gains from a market?</h2>
+<p>If you'd happily pay $10 for a movie ticket and it costs $7, you get $3 of <span class="g" data-g="consumer-surplus">consumer surplus</span>. If the theater would have shown the film for $4 a seat, it gets $3 of producer surplus. A competitive market maximizes the sum of the two. That's the formal version of the idea that voluntary exchange creates value, and it's the yardstick economists use to measure the cost of taxes, monopolies and price controls.</p>
+
+<div class="box myth">
+<p class="bh">Myth vs fact</p>
+<p class="claim">"Prices are set by greedy companies."</p>
+<p>Companies always want higher prices; they're equally greedy in cheap years and expensive ones. What changes is what the market will bear. When supply is short or demand surges, companies can raise prices without losing customers; when competition is fierce, they can't. Market power does matter, and concentrated industries can keep margins higher, but "greed" alone can't explain why prices rise in one year and fall in another.</p>
+</div>
+
+<div class="box key">
+<p class="bh">Key takeaways</p>
+<ul>
+  <li>Demand slopes down, supply slopes up, and the market price settles where they cross.</li>
+  <li>Changes in income, tastes, costs, technology and shocks shift the curves and move prices.</li>
+  <li>Elasticity determines how big the price swing is and who bears a tax.</li>
+  <li>Price ceilings below the market create shortages; floors above it create surpluses.</li>
+  <li>Real-world evidence is more nuanced than the simple model, especially for the minimum wage, but the model is a powerful first guide.</li>
+</ul>
+</div>
+
+<div class="quiz" data-title="Supply and demand">
+<script type="application/json">
+[
+{"q":"A drought destroys half of Brazil's coffee crop. What happens to coffee prices and quantity?","o":["Price up, quantity up","Price up, quantity down","Price down, quantity down","No change"],"a":1,"w":"Supply shifts left: the new equilibrium has a higher price and a lower quantity."},
+{"q":"A city caps rents 20% below the market level. What does the model predict?","o":["More rental housing","A shortage of rental housing","Lower demand for apartments","Nothing, if landlords are fair"],"a":1,"w":"At the capped price, more people want apartments and fewer are offered: a shortage, rationed by waiting lists and other means."},
+{"q":"Which good probably has the most elastic demand?","o":["Insulin","Gasoline next week","A particular brand of potato chips","Electricity"],"a":2,"w":"Many close substitutes mean buyers switch easily when one brand's price rises."},
+{"q":"Who bears most of a tax?","o":["Always the seller","Always the buyer","Whoever pays the government","The side that is less able to change its behavior"],"a":3,"w":"Tax incidence depends on elasticity, not on who sends the check."}
+]
+</script>
+</div>
+
+<div class="box deeper">
+<p class="bh">Go deeper: sources and reading</p>
+<ul>
+  <li>Bureau of Labor Statistics, <a href="https://www.bls.gov/charts/consumer-price-index/">Average price data: eggs, grade A, large, per doz.</a></li>
+  <li>Rebecca Diamond, Tim McQuade and Franklin Qian, "The Effects of Rent Control Expansion on Tenants, Landlords, and Inequality," <i>American Economic Review</i> (2019).</li>
+  <li>David Card and Alan Krueger, "Minimum Wages and Employment," <i>American Economic Review</i> (1994).</li>
+  <li>Congressional Budget Office, <a href="https://www.cbo.gov/publication/55410">The Effects on Employment and Family Income of Increasing the Federal Minimum Wage</a> (2019).</li>
+  <li>Alfred Marshall, <i>Principles of Economics</i> (1890), which introduced the supply and demand diagram.</li>
+  <li>Tim Harford, <i>The Undercover Economist</i>, chapters 1–2.</li>
+</ul>
+</div>
+
+</article>
+</div>
+</main>
+<footer class="site-foot"></footer>
+<script src="../assets/icons.js"></script>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/sections.js"></script>
+<script src="../assets/site.js"></script>
+<script>
+(function () {
+  "use strict";
+  var NS = "http://www.w3.org/2000/svg", svg = document.getElementById("sdSvg");
+  function el(t, a, p) { var e = document.createElementNS(NS, t); for (var k in a) e.setAttribute(k, a[k]); (p || svg).appendChild(e); return e; }
+  function $(id) { return document.getElementById(id); }
+  var X0 = 50, Y0 = 290, W = 380, H = 260, QMAX = 140, PMAX = 12;
+  function x(q) { return X0 + q / QMAX * W; }
+  function y(p) { return Y0 - p / PMAX * H; }
+  // Demand: Q = 100 + D - 10P ; Supply: Q = S + 10P
+  function qd(p, D) { return 100 + D - 10 * p; }
+  function qs(p, S) { return S + 10 * p; }
+  el("line", { x1: X0, y1: Y0, x2: X0 + W, y2: Y0, style: "stroke:var(--slate)" });
+  el("line", { x1: X0, y1: Y0, x2: X0, y2: Y0 - H, style: "stroke:var(--slate)" });
+  var t1 = el("text", { x: X0 + W, y: Y0 + 26, "text-anchor": "end", style: "fill:var(--ink2);font:13px var(--sans)" }); t1.textContent = "Quantity →";
+  var t2 = el("text", { x: X0 - 8, y: Y0 - H - 8, style: "fill:var(--ink2);font:13px var(--sans)" }); t2.textContent = "↑ Price ($)";
+  [0, 2, 4, 6, 8, 10, 12].forEach(function (p) { var tt = el("text", { x: X0 - 8, y: y(p) + 4, "text-anchor": "end", style: "fill:var(--slate);font:12px var(--sans)" }); tt.textContent = p; });
+  var gap = el("rect", { style: "fill:var(--seal-soft)" });
+  var dl0 = el("line", { style: "stroke:var(--s1);stroke-width:1.5;stroke-dasharray:4 4;opacity:.5" });
+  var sl0 = el("line", { style: "stroke:var(--s2);stroke-width:1.5;stroke-dasharray:4 4;opacity:.5" });
+  var dl = el("line", { style: "stroke:var(--s1);stroke-width:2.5" });
+  var sl = el("line", { style: "stroke:var(--s2);stroke-width:2.5" });
+  var cl = el("line", { style: "stroke:var(--seal);stroke-width:2" });
+  var clT = el("text", { style: "fill:var(--seal);font:600 12px var(--sans)" });
+  var dT = el("text", { style: "fill:var(--s1);font:600 13px var(--sans)" }); dT.textContent = "Demand";
+  var sT = el("text", { "text-anchor": "end", style: "fill:var(--s2);font:600 13px var(--sans)" }); sT.textContent = "Supply";
+  var gh = el("line", { style: "stroke:var(--slate);stroke-dasharray:3 3" }), gv = el("line", { style: "stroke:var(--slate);stroke-dasharray:3 3" });
+  var dot = el("circle", { r: 7, style: "fill:var(--ink);stroke:var(--card);stroke-width:2" });
+  function seg(line, f, shift, p0, p1) {
+    // draw curve Q=f(p) from price p0..p1 clipped to q>=0
+    var pts = [];
+    for (var p = p0; p <= p1 + 1e-9; p += 0.05) { var q = f(p, shift); if (q >= 0 && q <= QMAX) pts.push([q, p]); }
+    if (!pts.length) return;
+    var a = pts[0], b = pts[pts.length - 1];
+    line.setAttribute("x1", x(a[0])); line.setAttribute("y1", y(a[1])); line.setAttribute("x2", x(b[0])); line.setAttribute("y2", y(b[1]));
+    return b;
+  }
+  function upd() {
+    var D = +$("sdD").value, S = +$("sdS").value, mode = $("sdC").value, L = +$("sdL").value;
+    $("sdDO").textContent = D === 0 ? "none" : (D > 0 ? "+" : "") + D;
+    $("sdSO").textContent = S === 0 ? "none" : (S > 0 ? "+" : "") + S;
+    $("sdL").disabled = mode === "none";
+    $("sdLO").textContent = mode === "none" ? "choose a price control first" : "$" + L.toFixed(2);
+    seg(dl0, qd, 0, 0, PMAX); seg(sl0, qs, 0, 0, PMAX);
+    var de = seg(dl, qd, D, 0, PMAX), se = seg(sl, qs, S, 0, PMAX);
+    var dEnd = [qd(0.6, D), 0.6], sEnd = [qs(11.2, S), 11.2];
+    dT.setAttribute("x", x(Math.max(0, Math.min(QMAX - 20, qd(1.2, D))))); dT.setAttribute("y", y(1.2) - 8);
+    sT.setAttribute("x", x(Math.max(0, Math.min(QMAX - 20, qs(10.6, S)))) - 8); sT.setAttribute("y", y(10.6));
+    var pe = (100 + D - S) / 20, qe = qd(pe, D);
+    var price = pe, qty = qe, g = 0, kind = "";
+    if (mode === "ceiling" && L < pe) { price = L; var a = qd(L, D), b = qs(L, S); qty = Math.max(0, Math.min(a, b)); g = a - Math.max(0, b); kind = "shortage"; }
+    if (mode === "floor" && L > pe) { price = L; var a2 = qd(L, D), b2 = qs(L, S); qty = Math.max(0, Math.min(a2, b2)); g = b2 - Math.max(0, a2); kind = "surplus"; }
+    if (mode === "none") { cl.style.display = "none"; clT.style.display = "none"; } else {
+      cl.style.display = ""; clT.style.display = "";
+      cl.setAttribute("x1", X0); cl.setAttribute("x2", X0 + W); cl.setAttribute("y1", y(L)); cl.setAttribute("y2", y(L));
+      clT.setAttribute("x", X0 + W - 4); clT.setAttribute("y", y(L) - 6); clT.setAttribute("text-anchor", "end");
+      clT.textContent = (mode === "ceiling" ? "Legal maximum" : "Legal minimum") + " $" + L.toFixed(2);
+    }
+    if (kind) {
+      var qa = Math.max(0, mode === "ceiling" ? qs(L, S) : qd(L, D)), qb = mode === "ceiling" ? qd(L, D) : qs(L, S);
+      gap.setAttribute("x", x(Math.min(qa, qb))); gap.setAttribute("width", Math.abs(x(qb) - x(qa)));
+      gap.setAttribute("y", y(L) - 8); gap.setAttribute("height", 16); gap.style.display = "";
+    } else gap.style.display = "none";
+    // The dot marks what actually trades: the equilibrium, or the controlled price and the smaller side of the market
+    dot.setAttribute("cx", x(qty)); dot.setAttribute("cy", y(price));
+    gh.setAttribute("x1", X0); gh.setAttribute("x2", x(qty)); gh.setAttribute("y1", y(price)); gh.setAttribute("y2", y(price));
+    gv.setAttribute("x1", x(qty)); gv.setAttribute("x2", x(qty)); gv.setAttribute("y1", y(price)); gv.setAttribute("y2", Y0);
+    $("sdP").textContent = "$" + price.toFixed(2);
+    $("sdQ").textContent = qty.toFixed(0);
+    $("sdG").textContent = kind ? Math.round(g) + " " + kind : "none";
+    $("sdG").style.color = kind ? "var(--seal)" : "";
+    var txt = "The market clears at <b>$" + pe.toFixed(2) + "</b>, where " + qe.toFixed(0) + " units are bought and sold (the black dot). Dashed lines show where the curves started.";
+    if (D > 0 && S === 0) txt += " Demand rose, so both price and quantity went up.";
+    if (D < 0 && S === 0) txt += " Demand fell, so price and quantity both dropped.";
+    if (S < 0 && D === 0) txt += " Supply fell: price up, quantity down.";
+    if (S > 0 && D === 0) txt += " Supply grew: price down, quantity up.";
+    if (D > 0 && S < 0) txt += " Higher demand and lower supply together send the price soaring; whether quantity rises or falls depends on which shift is bigger.";
+    if (D < 0 && S > 0) txt += " Lower demand and more supply together push the price down sharply; the change in quantity depends on which shift is bigger.";
+    if (D > 0 && S > 0) txt += " Demand and supply both grew, so quantity rises; the price " + (D > S ? "rises, because demand grew more." : D < S ? "falls, because supply grew more." : "stays put, because they grew by the same amount.");
+    if (D < 0 && S < 0) txt += " Demand and supply both shrank, so quantity falls; the price " + (D < S ? "falls, because demand shrank more." : D > S ? "rises, because supply shrank more." : "stays put, because they shrank by the same amount.");
+    if (kind === "shortage") txt = "The legal maximum of <b>$" + L.toFixed(2) + "</b> is below the market price of $" + pe.toFixed(2) + ". Buyers want " + qd(L, D).toFixed(0) + " but sellers offer only " + Math.max(0, qs(L, S)).toFixed(0) + ": a <b>shortage of " + Math.round(g) + "</b>. Only " + qty.toFixed(0) + " units change hands (the black dot), fewer than the " + qe.toFixed(0) + " a free market would trade. Expect queues, waiting lists and black markets.";
+    if (kind === "surplus") txt = "The legal minimum of <b>$" + L.toFixed(2) + "</b> is above the market price of $" + pe.toFixed(2) + ". Sellers offer " + qs(L, S).toFixed(0) + " but buyers want only " + Math.max(0, qd(L, D)).toFixed(0) + ": a <b>surplus of " + Math.round(g) + "</b> left unsold. Only " + qty.toFixed(0) + " units are bought (the black dot), fewer than the " + qe.toFixed(0) + " a free market would trade.";
+    if (mode !== "none" && !kind) txt += " The " + mode + " at $" + L.toFixed(2) + " doesn't bind, because the market price is already " + (mode === "ceiling" ? "below" : "above") + " it.";
+    $("sdTxt").innerHTML = txt;
+  }
+  var P = { reset: [0, 0, "none", 4], eggs: [0, -35, "none", 4], heat: [35, 0, "none", 4], both: [20, -30, "none", 4], ceiling: [0, 0, "ceiling", 3.5], floor: [0, 0, "floor", 7] };
+  Array.prototype.forEach.call(document.querySelectorAll("#sd [data-p]"), function (b) {
+    b.addEventListener("click", function () { var p = P[b.getAttribute("data-p")]; $("sdD").value = p[0]; $("sdS").value = p[1]; $("sdC").value = p[2]; $("sdL").value = p[3]; upd(); });
+  });
+  ["sdD", "sdS", "sdC", "sdL"].forEach(function (id) { $(id).addEventListener("input", upd); });
+  function fit() { HEW.fitText(svg, 12); }
+  window.addEventListener("resize", fit);
+  upd(); fit();
+})();
+</script>
+</body>
+</html>

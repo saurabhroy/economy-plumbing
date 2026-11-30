@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The complete map of the financial system · How the US Economy Works</title>
+<meta name="description" content="Every major part of the US financial system on one interactive map: savers, banks, money market funds, pensions, insurers, hedge funds, stablecoins, Treasuries, corporate bonds, stocks, mortgage bonds, repo, credit default swaps, derivatives, the Fed, the FDIC, regulators, exchanges, clearinghouses and payment systems. Every arrow is explained in a full sentence.">
+<meta property="og:title" content="The complete map of the financial system">
+<meta property="og:description" content="Every major part of the US financial system on one interactive map, with every arrow explained in plain words.">
+<meta property="og:site_name" content="How the US Economy Works">
+<meta property="og:image" content="https://saurabhroy.github.io/economy-plumbing/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="How the US economy works: a free, plain-English, interactive guide to money, banks, governments and global markets.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{var t=localStorage.getItem("hew-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<style>
+.cm-read{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin:18px 0 6px;font-family:var(--sans)}
+.cm-read div{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:14px 16px}
+.cm-read b{display:block;font:600 17px var(--serif);margin-bottom:4px}
+.cm-read p{margin:0;font-size:14.5px;line-height:1.5;color:var(--ink2)}
+.cm-read .n{font:700 12px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--slate);display:block;margin-bottom:2px}
+.mapidx{font-family:var(--sans)}
+.mapidx h3{font:600 13px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--slate);margin:2.2em 0 .6em;padding-top:12px;border-top:1.5px solid var(--ink)}
+.mapidx .ix{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));align-items:start}
+.mapidx details{margin:0 0 8px}
+.mapidx summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--ink);margin:0 0 6px}
+.mapidx li b{color:var(--ink)}
+.mapidx .ixc{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:14px 16px}
+.mapidx .ixc h4{font:600 18px var(--serif);margin:0 0 2px;display:flex;gap:8px;align-items:center}
+.mapidx .ixc h4 .ico{color:var(--slate)}
+.mapidx .ixc .k{font-size:12.5px;color:var(--slate);margin:0 0 6px}
+.mapidx .ixc p{font-size:14.5px;line-height:1.5;margin:0 0 8px;color:var(--ink2)}
+.mapidx .ixc ul{list-style:none;margin:0;padding:0}
+.mapidx .ixc li{display:flex;gap:9px;align-items:baseline;font-size:14px;line-height:1.45;margin:0 0 6px;color:var(--ink2)}
+.mapidx .ixc button{border:0;background:none;padding:0;font:600 13.5px var(--sans);color:var(--note);cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.notmap{columns:2 300px;column-gap:28px;font-size:15.5px;line-height:1.55;padding-left:20px}
+.notmap li{break-inside:avoid;margin:0 0 8px}
+</style>
+</head>
+<body data-root="" data-page="map">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><div class="topbar-in"><a class="brand" href="index.html">How the US Economy Works</a><a class="tb-btn" href="index.html#chapters">Chapters</a></div></header>
+<main id="main">
+<header class="chap-head">
+  <p class="kicker">Reference</p>
+  <h1>The complete map of the financial system</h1>
+  <p class="dek">Where savings go, who stands in the middle, what gets bought, who ends up using the money, who protects whom, and the plumbing every trade runs through. Every box and every arrow is explained in plain words.</p>
+</header>
+
+<div class="wrapw" style="max-width:1100px">
+  <h2 id="how-to-read" class="sr-only">How to read the map</h2>
+  <div class="cm-read">
+    <div><span class="n">Columns 1 to 4</span><b>Left to right: savers to borrowers</b><p>Money starts with savers (1), passes through middlemen such as banks and funds (2), buys something in a market (3) and ends up with whoever uses it (4).</p></div>
+    <div><span class="n">Top row</span><b>Rules and safety nets</b><p>The Fed, the FDIC, regulators and Congress don't do most of the lending. They set the price of money, insure deposits and write the rules.</p></div>
+    <div><span class="n">Bottom row</span><b>The plumbing</b><p>Dealers, exchanges, clearinghouses, payment systems and custodians carry out almost every arrow above, so they're shown once, underneath.</p></div>
+    <div><span class="n">Arrows</span><b>Always the way money moves</b><p>Green is money, blue is money crossing borders, dotted purple is protection (who covers whose losses), dashed gray is rules with no money moving.</p></div>
+  </div>
+</div>
+
+<div id="cmap" class="wide"></div>
+
+<div class="wrapw" style="max-width:1100px">
+<article class="prose" style="max-width:none">
+
+<h2 id="faq">Questions people ask about this map</h2>
+<div class="qa">
+  <details><summary>Where is the money that pays interest and dividends?</summary><div><p>It flows back along every arrow, in the opposite direction, but it isn't drawn: showing it would double the arrows. When a company sells a bond, cash goes from investors to the company (drawn); interest goes from the company back to investors over the years (not drawn).</p></div></details>
+  <details><summary>Is a credit default swap insurance?</summary><div><p><span class="no">Not legally.</span> It works like insurance (a buyer pays a premium, the seller pays out if a borrower defaults), but the buyer doesn't have to own the debt, and sellers historically didn't have to hold reserves the way insurers do. Buying protection on debt you don't own is a pure bet on default, called a "naked" CDS. Since the 2010 Dodd-Frank Act, most standard CDS are cleared through a clearinghouse that collects collateral every day, and the CFTC and SEC regulate them.</p></div></details>
+  <details><summary>When I buy a share, does the company get my money?</summary><div><p><span class="no">Usually not.</span> Only when a company sells new shares (an IPO or a later share sale) does money reach it. Almost all stock trading is investors buying existing shares from other investors through exchanges and market makers, so the money goes to the seller.</p></div></details>
+  <details><summary>Which of these boxes are insured by the government?</summary><div><p><span class="yes">Bank deposits</span>, up to $250,000 per depositor, per bank, per ownership category, by the FDIC (credit unions have the same cover from the NCUA). <span class="no">Not insured:</span> money market funds, stablecoins, stocks, bonds and funds can all lose value. SIPC protects brokerage customers (up to $500,000, including $250,000 of cash) only if the brokerage firm itself fails and your securities are missing; it doesn't cover investment losses. Fannie Mae and Freddie Mac guarantee mortgage bonds, and the Treasury backs them in turn, but that protects bondholders, not homeowners.</p></div></details>
+  <details><summary>Why are the hedge funds and dealers on the map twice?</summary><div><p>Because they do two different jobs. In column 2 hedge funds invest their clients' money; in column 4 the same funds and dealer banks borrow cash overnight in the repo market to hold far more securities than their own money would buy. The boxes show roles, not companies: JPMorgan, for example, is a bank, a dealer, a protection seller and a custodian at once.</p></div></details>
+  <details><summary>Is the Fed's money on this map?</summary><div><p>Yes, in three places. The Fed creates reserves (the money banks use to pay each other) when it buys Treasuries, it pays interest on those reserves, and it lends to banks, dealers and foreign central banks in emergencies. It doesn't lend to households or ordinary companies.</p></div></details>
+</div>
+
+<h2 id="not-shown">What this map leaves out, and where to find it</h2>
+<ul class="notmap">
+  <li><b>Taxes and government spending.</b> Money moving between the government and households is fiscal policy: <a href="learn/government.html">Taxes, spending and debt</a>.</li>
+  <li><b>Trade.</b> Imports, exports and the balance of payments: <a href="learn/trade.html">Trade and the balance of payments</a>.</li>
+  <li><b>How the rest of the world connects.</b> Foreign central banks, reserves and the global dollar: <a href="learn/foreign-central-banks.html">How foreign central banks buy US Treasuries</a> and <a href="learn/dollar.html">Why the dollar rules the world</a>.</li>
+  <li><b>Private equity and venture capital.</b> They buy whole companies or stakes in startups; the money comes from the same pensions, endowments and wealthy families that fund hedge funds and private credit.</li>
+  <li><b>Credit unions, brokers and fintech apps.</b> Credit unions are member-owned banks (insured by the NCUA). Brokers and apps such as Robinhood are access points: they pass your order to the markets in column 3.</li>
+  <li><b>Cryptocurrencies other than stablecoins.</b> Bitcoin and similar tokens aren't anyone's IOU and fund no borrower: <a href="learn/money.html">What money is</a>.</li>
+  <li><b>Municipal bonds.</b> States and cities borrow about $4 trillion this way; it works like the Treasury market on a smaller scale.</li>
+  <li><b>Who owns what in detail.</b> The Fed's Financial Accounts of the United States (the "Z.1" release) tracks every sector's assets and debts each quarter.</li>
+</ul>
+
+<h2 id="every-box">Every box on the map, in words</h2>
+<p>The same information as the map, written out, for reading on a phone or printing. Each connection is listed under both of its ends.</p>
+<div class="mapidx" id="mapIndex"></div>
+
+<p class="updated">Figures are the latest available as of November 28, 2026. Sizes are dated where they appear; see <a href="sources.html">Sources</a>.</p>
+</article>
+</div>
+</main>
+<footer class="site-foot"></footer>
+<script src="assets/icons.js"></script>
+<script src="assets/glossary.js"></script>
+<script src="assets/sections.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/flowmap.js"></script>
+<script>
+(function () {
+  "use strict";
+  // Grid: four columns, ten rows, plus a top band (rules) and a bottom band (plumbing)
+  var COL = { S: 24, I: 340, M: 720, B: 1130 }, CW = { S: 220, I: 250, M: 250, B: 270 };
+  function R(k) { return 330 + (k - 1) * 112; }
+  var RH = 92;
+  function cell(c, k, extra) { var n = { x: COL[c], y: R(k), w: CW[c], h: RH }; for (var p in extra) n[p] = extra[p]; return n; }
+  function span(c, k1, k2, extra) { var n = cell(c, k1, extra); n.h = R(k2) + RH - R(k1); return n; }
+  var TOPY = 62, TOPH = 112, BOTY = 1520, BOTH = 100;
+
+  var BANDS = [
+    { y: 6, h: 244, t: "Rules, safety nets and the central bank" },
+    { x: 8, y: 262, w: 252, h: 1190, t: "1 · Savers" },
+    { x: 324, y: 262, w: 282, h: 1190, t: "2 · Middlemen who pool it" },
+    { x: 704, y: 262, w: 282, h: 1190, t: "3 · What the money buys" },
+    { x: 1114, y: 262, w: 302, h: 1190, t: "4 · Who uses the money" },
+    { y: 1464, h: 192, t: "Underneath it all: the plumbing every trade and payment runs through" }
+  ];
+
+  var NODES = {
+    // Top band
+    fdic:    { x: 24,   y: TOPY, w: 230, h: TOPH, k: "guard", icon: "shield", t: "FDIC", s: ["Insures bank deposits up", "to $250,000; takes over", "failed banks"] },
+    bankreg: { x: 290,  y: TOPY, w: 240, h: TOPH, k: "actor", icon: "scales", t: "Bank supervisors", s: ["The Fed, OCC, FDIC and", "state agencies examine", "banks and set capital rules"] },
+    fed:     { x: 580,  y: TOPY, w: 250, h: TOPH, k: "central", icon: "central", t: "Federal Reserve", s: ["Sets short-term interest", "rates, creates reserves,", "lends in a panic"] },
+    mktreg:  { x: 870,  y: TOPY, w: 240, h: TOPH, k: "actor", icon: "scales", t: "Market regulators", s: ["SEC: stocks, bonds, funds.", "CFTC: futures and swaps.", "Neither insures losses."] },
+    gov:     { x: 1150, y: TOPY, w: 250, h: TOPH, k: "actor", icon: "gov", t: "Congress & President", s: ["Pass the tax and spending", "laws and the rules that", "regulators enforce"] },
+    // 1 Savers
+    fcbS:    cell("S", 1, { k: "world", icon: "globe", t: "Savers abroad", s: ["Foreign central banks and", "investors buying US assets"] }),
+    hhS:     span("S", 2, 10, { k: "actor", icon: "people", big: "people", t: "Savers at home", s: ["Households, companies and", "institutions with money", "to spare. Every arrow out", "of this box is savings", "going to work."] }),
+    // 2 Middlemen
+    banks:   cell("I", 2, { k: "actor", icon: "bank", t: "Banks", s: ["Take deposits, make loans,", "buy safe bonds"] }),
+    mmf:     cell("I", 3, { k: "actor", icon: "coins", t: "Money market funds", s: ["Pay about the Fed's rate;", "not FDIC-insured"] }),
+    funds:   cell("I", 4, { k: "actor", icon: "box", t: "Mutual funds & ETFs", s: ["Pool savings to buy many", "stocks or bonds at once"] }),
+    pcredit: cell("I", 5, { k: "actor", icon: "briefcase", t: "Private credit funds", s: ["Lend straight to companies,", "skipping banks and markets"] }),
+    pension: cell("I", 6, { k: "actor", icon: "clock", t: "Retirement plans", s: ["Pensions, 401(k)s and IRAs", "invest for retirement"] }),
+    insur:   cell("I", 7, { k: "actor", icon: "umbrella", t: "Insurers", s: ["Invest premiums, mostly in", "bonds, to pay future claims"] }),
+    stable:  cell("I", 8, { k: "actor", icon: "phone", t: "Stablecoin issuers", s: ["Sell $1 digital tokens;", "hold T-bills and cash"] }),
+    gse:     cell("I", 9, { k: "actor", icon: "flag", t: "Fannie & Freddie", s: ["Buy home loans, bundle", "them, guarantee the bonds"] }),
+    hedge:   cell("I", 10, { k: "actor", icon: "chart", t: "Hedge funds", s: ["Private funds that borrow", "and bet on prices"] }),
+    // 3 What the money buys
+    ust:     cell("M", 1, { k: "security", icon: "bond", t: "Treasury securities", s: ["Bills, notes and bonds:", "the US government's IOUs"] }),
+    cp:      cell("M", 2, { k: "security", icon: "doc", t: "Commercial paper", s: ["Companies' IOUs lasting", "270 days or less"] }),
+    corp:    cell("M", 3, { k: "security", icon: "bond", t: "Corporate bonds", s: ["Companies' longer IOUs,", "graded AAA down to junk"] }),
+    stock:   cell("M", 4, { k: "security", icon: "pie", t: "Stocks", s: ["Slices of ownership", "in companies"] }),
+    privl:   cell("M", 5, { k: "actor", icon: "briefcase", t: "Private loans", s: ["Loans negotiated directly;", "not traded on any market"] }),
+    loans:   cell("M", 6, { k: "actor", icon: "cash", t: "Bank loans", s: ["Mortgages, car, card and", "business loans banks hold"] }),
+    mbs:     cell("M", 7, { k: "security", icon: "stack", t: "Mortgage bonds", s: ["Thousands of home loans", "pooled into one security"] }),
+    repo:    cell("M", 8, { k: "actor", icon: "lock", t: "Repo loans", s: ["Overnight loans of cash", "backed by Treasuries"] }),
+    cds:     cell("M", 9, { k: "contract", icon: "umbrella", t: "Credit default swaps", s: ["Contracts that pay out if", "a borrower defaults"] }),
+    derivs:  cell("M", 10, { k: "contract", icon: "swap", t: "Other derivatives", s: ["Futures, options and swaps:", "bets and hedges on prices"] }),
+    // 4 Who uses the money
+    tsy:     cell("B", 1, { k: "actor", icon: "treasury", t: "US Treasury", s: ["Borrows to cover the deficit", "and repay old debt"] }),
+    coB:     span("B", 2, 5, { k: "actor", icon: "factory", big: "factory", t: "Companies", s: ["Raise money to build, hire", "and expand. Interest and", "dividends flow back to", "investors (not drawn)."] }),
+    hhB:     span("B", 6, 7, { k: "actor", icon: "house", t: "Households that borrow", s: ["For homes, cars, school and", "credit cards. Repayments", "flow back (not drawn)."] }),
+    lev:     cell("B", 8, { k: "actor", icon: "exchange", t: "Dealers & hedge funds", s: ["Borrow cash overnight to", "hold Treasuries (leverage)"] }),
+    sellers: cell("B", 9, { k: "actor", icon: "bank", t: "Protection sellers", s: ["Mostly big dealer banks;", "before 2008, also AIG"] }),
+    raters:  cell("B", 10, { k: "actor", icon: "star", t: "Rating agencies", s: ["Moody's, S&P and Fitch", "grade how safe debt is"] }),
+    // Plumbing
+    dealersB: { x: 24,   y: BOTY, w: 214, h: BOTH, k: "pipe", icon: "phone", t: "Dealers", s: ["Banks and trading firms", "that quote prices and", "trade with clients"] },
+    exch:     { x: 254,  y: BOTY, w: 214, h: BOTH, k: "pipe", icon: "screen", t: "Exchanges", s: ["NYSE, Nasdaq, Cboe, CME:", "where orders meet"] },
+    clear:    { x: 484,  y: BOTY, w: 214, h: BOTH, k: "pipe", icon: "gear", t: "Clearinghouses", s: ["DTCC, CME, ICE, LCH and", "the Options Clearing Corp."] },
+    pay:      { x: 714,  y: BOTY, w: 214, h: BOTH, k: "pipe", icon: "network", t: "Payment systems", s: ["Fedwire, ACH, FedNow,", "CHIPS, card networks"] },
+    fxm:      { x: 944,  y: BOTY, w: 214, h: BOTH, k: "world", icon: "globe", t: "Currency market", s: ["Dealer banks, platforms", "and CLS swap currencies"] },
+    cust:     { x: 1174, y: BOTY, w: 214, h: BOTH, k: "pipe", icon: "vault", t: "Custodians", s: ["BNY, State Street: hold", "securities for owners"] }
+  };
+
+  // Offset that points a horizontal arrow from box a at the middle of box b
+  function aim(a, b) { var A = NODES[a], B = NODES[b]; var o = ((B.y + B.h / 2) - (A.y + A.h / 2)) / A.h; return Math.max(-0.46, Math.min(0.46, o)); }
+  function save(a, b, lab, say, ldx) { return { id: a + "-" + b, a: a, b: b, k: "money", fs: "right", ts: "left", fo: aim(a, b), l: lab, say: say, ldx: ldx || 0 }; }
+
+  var EDGES = [
+    // Top band
+    { id: "fed-banks", a: "fed", b: "banks", k: "money", both: true, fs: "bottom", ts: "top", fo: -0.16, to: 0.36, l: "reserves, paid\n3.90% interest", lt: 0.42,
+      say: "Banks keep reserves in accounts at the Fed, which pays 3.90% interest on them. Banks short of cash can borrow from the Fed's discount window at 4.00%." },
+    { id: "fed-ust", a: "fed", b: "ust", k: "money", fs: "bottom", ts: "top", fo: 0.3, to: -0.26, l: "buys Treasuries", lt: 0.5,
+      say: "The Fed buys Treasuries from dealers in the open market, never directly from the Treasury. It pays with newly created reserves. Since December 2025 it has bought small amounts of bills to keep reserves ample; in a crisis it can buy far more (quantitative easing)." },
+    { id: "mmf-fed", a: "mmf", b: "fed", k: "money", fs: "right", ts: "bottom", fo: -0.42, to: -0.3, curve: 46, l: "lends cash\novernight", lt: 0.1, ldx: 22,
+      say: "Money market funds can lend cash to the Fed overnight through its reverse repo facility, at 3.75%. Because funds won't lend to anyone else for less, that rate works as a floor under market rates." },
+    { id: "fed-fcbS", a: "fed", b: "fcbS", k: "fx", fs: "bottom", ts: "top", fo: -0.44, to: 0.32, l: "lends dollars\n(swap lines)", lt: 0.25,
+      say: "In a crisis the Fed lends dollars to other central banks through swap lines, and to those that own Treasuries through a repo facility, so dollar shortages abroad don't force fire sales." },
+    { id: "fdic-banks", a: "fdic", b: "banks", k: "risk", fs: "bottom", ts: "top", fo: 0.32, to: -0.38, l: "insures\ndeposits", lt: 0.15,
+      say: "The FDIC insures each depositor up to $250,000 per bank, per ownership category. Banks pay premiums for the cover. If a bank fails, the FDIC pays insured depositors and sells or closes the bank." },
+    { id: "bankreg-banks", a: "bankreg", b: "banks", k: "infl", fs: "bottom", ts: "top", fo: 0.05, to: -0.08, l: "examine, set\ncapital rules", lt: 0.3,
+      say: "Bank supervisors examine banks and decide how much capital and easy-to-sell assets they must keep. No money moves along this arrow." },
+    { id: "gov-tsy", a: "gov", b: "tsy", k: "infl", fs: "bottom", ts: "top", fo: 0, to: 0.04, l: "budget laws decide\nhow much to borrow", lt: 0.5,
+      say: "Congress and the President pass the tax and spending laws. Whatever spending exceeds taxes ($1.99 trillion in fiscal 2026), the Treasury must borrow. No money moves along this arrow." },
+
+    // 1 Savers to 2 Middlemen
+    save("hhS", "banks", "deposits", "Savers put money in banks. A deposit is a loan to the bank: the bank owes it back whenever you ask, and may pay interest."),
+    save("hhS", "mmf", "buy shares", "Savers buy shares of money market funds, which pay close to the Fed's rate and can be cashed out daily. They aren't FDIC-insured."),
+    save("hhS", "funds", "buy shares", "Savers buy shares of mutual funds and ETFs, directly or through retirement plans. Each share is a slice of everything the fund owns."),
+    save("hhS", "pcredit", "invest", "Money reaches private credit funds mostly through pensions, insurers, endowments and wealthy families, who commit it for years at a time hoping for higher yields than public bonds pay."),
+    save("hhS", "pension", "pay in", "Workers and employers pay part of each paycheck into 401(k)s, IRAs and pension funds. US retirement savings totaled $51.2 trillion in June 2026."),
+    save("hhS", "insur", "premiums", "People and companies pay premiums to insurers, which invest the money, mostly in bonds, until they need it to pay claims."),
+    save("hhS", "stable", "buy tokens", "People and firms swap dollars for stablecoins, digital tokens each meant to be worth $1, usually through a crypto exchange. The issuer keeps the dollars."),
+    save("hhS", "hedge", "invest", "Pension funds, endowments, sovereign wealth funds and wealthy investors put money into hedge funds. Most savers reach hedge funds only through their pension."),
+    { id: "fcbS-ust", a: "fcbS", b: "ust", k: "fx", fs: "right", ts: "left", fo: -0.3, to: -0.3, l: "buy Treasuries with their dollars", lt: 0.5,
+      say: "Foreign central banks and investors abroad buy Treasuries. Foreigners owned $9.24 trillion in September 2026, about 28% of the debt held by the public. Japan holds the most." },
+
+    // 2 Middlemen to 3 What the money buys
+    { id: "banks-ust", a: "banks", b: "ust", k: "money", fs: "right", ts: "left", fo: -0.32, to: 0, say: "Banks buy Treasury securities to hold as safe assets they can sell or borrow against quickly." },
+    { id: "banks-loans", a: "banks", b: "loans", k: "money", fs: "right", ts: "left", fo: 0.04, to: -0.2, say: "Banks make loans: mortgages, car loans, credit cards and business loans. A new loan puts a brand-new deposit in the borrower's account, which is how banks create money." },
+    { id: "banks-mbs", a: "banks", b: "mbs", k: "money", fs: "right", ts: "left", fo: 0.34, to: -0.25, say: "Banks buy mortgage bonds, mostly ones guaranteed by Fannie Mae, Freddie Mac or Ginnie Mae." },
+    { id: "mmf-ust", a: "mmf", b: "ust", k: "money", fs: "right", ts: "left", fo: -0.18, to: 0.18, say: "Money market funds buy short-term Treasury bills. Government money funds, the biggest kind, must keep at least 99.5% in cash, government securities and repo backed by them." },
+    { id: "mmf-cp", a: "mmf", b: "cp", k: "money", fs: "right", ts: "left", fo: 0.06, to: 0.1, say: "Prime money market funds buy commercial paper: short-term IOUs from companies and banks." },
+    { id: "mmf-repo", a: "mmf", b: "repo", k: "money", fs: "right", ts: "left", fo: 0.34, to: -0.2, say: "Money market funds lend cash overnight in the repo market, taking Treasuries as collateral. They are the biggest cash lenders in it." },
+    { id: "funds-corp", a: "funds", b: "corp", k: "money", fs: "right", ts: "left", fo: -0.2, to: -0.28, say: "Bond funds buy corporate bonds (and Treasuries and mortgage bonds)." },
+    { id: "funds-stock", a: "funds", b: "stock", k: "money", fs: "right", ts: "left", fo: 0.2, to: -0.28, say: "Stock funds and ETFs buy shares. Index funds simply buy every stock in an index such as the S&P 500." },
+    { id: "pcredit-privl", a: "pcredit", b: "privl", k: "money", fs: "right", ts: "left", fo: 0, to: 0, say: "Private credit funds lend directly to mid-sized companies, often to pay for private equity buyouts, with no bank or public market in between." },
+    { id: "pension-corp", a: "pension", b: "corp", k: "money", fs: "right", ts: "left", fo: -0.3, to: 0, say: "Pension funds buy corporate bonds, whose fixed payments match the pensions they owe." },
+    { id: "pension-stock", a: "pension", b: "stock", k: "money", fs: "right", ts: "left", fo: -0.06, to: 0.02, say: "Pension funds and retirement plans buy shares, mostly through stock funds." },
+    { id: "insur-corp", a: "insur", b: "corp", k: "money", fs: "right", ts: "left", fo: -0.2, to: 0.28, say: "Insurers are among the biggest buyers of corporate bonds, especially life insurers matching promises that run for decades." },
+    { id: "stable-ust", a: "stable", b: "ust", k: "money", fs: "right", ts: "left", fo: -0.2, to: 0.36, say: "Stablecoin issuers put the dollars they receive mostly into Treasury bills. The 2025 GENIUS Act requires US-regulated issuers to back every token with cash, bank deposits or short-term Treasuries." },
+    { id: "gse-mbs", a: "gse", b: "mbs", k: "risk", fs: "right", ts: "left", fo: -0.2, to: 0.28, l: "guarantees\nthe payments", lt: 0.55,
+      say: "Fannie Mae and Freddie Mac buy mortgages from lenders, pool them into mortgage bonds, and guarantee that bondholders get paid even if homeowners default. They charge a fee for the guarantee." },
+    { id: "hedge-stock", a: "hedge", b: "stock", k: "money", fs: "right", ts: "left", fo: -0.36, to: 0.3, say: "Hedge funds buy shares, and also sell borrowed shares short to bet on falling prices." },
+    { id: "hedge-cds", a: "hedge", b: "cds", k: "money", fs: "right", ts: "left", fo: -0.12, to: 0.1, say: "Hedge funds (and banks and bond funds) buy credit default swaps: they pay premiums for protection against a company or country defaulting, or simply to bet that it will." },
+    { id: "hedge-derivs", a: "hedge", b: "derivs", k: "money", both: true, fs: "right", ts: "left", fo: 0.22, to: 0.22, say: "Hedge funds trade futures, options and swaps. Money flows both ways, often daily: whichever side's bet moved the wrong way pays margin to the other." },
+
+    // 3 What the money buys to 4 Who uses it
+    { id: "ust-tsy", a: "ust", b: "tsy", k: "money", fs: "right", ts: "left", fo: 0, to: 0, l: "cash from\nnew bonds",
+      say: "Money paid for newly issued Treasury securities goes to the Treasury's account at the Fed, covering the deficit and repaying debt that comes due. When investors trade existing Treasuries among themselves, the money doesn't reach the Treasury." },
+    { id: "cp-coB", a: "cp", b: "coB", k: "money", fs: "right", ts: "left", fo: 0, to: aimTo("cp"), l: "short-term cash",
+      say: "Companies sell commercial paper, lasting up to 270 days, to pay for everyday needs such as payroll and stock on their shelves." },
+    { id: "corp-coB", a: "corp", b: "coB", k: "money", fs: "right", ts: "left", fo: -0.14, to: aimTo("corp") - 0.03, l: "cash for bonds",
+      say: "Companies raise long-term money by selling bonds, which they repay with interest." },
+    { id: "stock-coB", a: "stock", b: "coB", k: "money", fs: "right", ts: "left", fo: 0, to: aimTo("stock"), l: "new shares only",
+      say: "Companies get money from the stock market only when they sell new shares, as in an IPO. When investors trade existing shares, the money goes to the seller, not the company." },
+    { id: "privl-coB", a: "privl", b: "coB", k: "money", fs: "right", ts: "left", fo: 0, to: aimTo("privl"), l: "private loans",
+      say: "Loans from private credit funds go straight to mid-sized companies, many of them owned by private equity firms." },
+    { id: "loans-coB", a: "loans", b: "coB", k: "money", fs: "right", ts: "left", fo: -0.3, to: 0.47, l: "business loans", lt: 0.55,
+      say: "Business loans from banks pay for companies' equipment, inventory and expansion." },
+    { id: "loans-hhB", a: "loans", b: "hhB", k: "money", fs: "right", ts: "left", fo: 0.22, to: -0.26, l: "personal loans", lt: 0.5,
+      say: "Bank loans pay for households' homes, cars, education and credit card spending." },
+    { id: "mbs-hhB", a: "mbs", b: "hhB", k: "money", fs: "right", ts: "left", fo: -0.1, to: 0.24, l: "funds mortgages",
+      say: "Money paid for mortgage bonds ends up funding home loans: lenders sell their loans into pools, get cash back and lend again. Homeowners' monthly payments flow back to the bondholders." },
+    { id: "repo-lev", a: "repo", b: "lev", k: "money", fs: "right", ts: "left", fo: 0, to: 0, l: "overnight cash",
+      say: "Repo lenders hand cash to dealers and hedge funds for a day, taking Treasuries as collateral, and get it back with interest the next morning. The borrowers use it to pay for the securities they hold." },
+    { id: "cds-sellers", a: "cds", b: "sellers", k: "money", fs: "right", ts: "left", fo: -0.24, to: -0.24, l: "premiums",
+      say: "Buyers of protection pay a yearly premium, the CDS spread, to the protection seller." },
+    { id: "sellers-cds", a: "sellers", b: "cds", k: "risk", fs: "left", ts: "right", fo: 0.2, to: 0.2, l: "pays if a default",
+      say: "In return, the seller promises to cover the buyer's loss if the borrower defaults. If the defaulted bond is worth 40 cents on the dollar, the seller pays the other 60 cents." },
+    { id: "derivs-sellers", a: "derivs", b: "sellers", k: "money", both: true, fs: "right", ts: "left", fo: -0.2, to: 0.42, l: "payments both ways", lt: 0.5, ldy: 8,
+      say: "Dealer banks take the other side of most swaps and options. Whichever side is losing pays the other, often daily, through margin." },
+    { id: "raters-corp", a: "raters", b: "corp", k: "infl", fs: "left", ts: "right", fo: -0.3, to: 0.36, curve: 70, l: "grades", lt: 0.9,
+      say: "Rating agencies grade corporate bonds from AAA down to D. This arrow is the grade, a judgment rather than a payment: the company that issues the bond pays the agency for it, and investors pay nothing." },
+    { id: "raters-mbs", a: "raters", b: "mbs", k: "infl", fs: "left", ts: "right", fo: -0.1, to: 0.36, curve: 60, l: "grades", lt: 0.85,
+      say: "Rating agencies grade mortgage bonds that aren't guaranteed by Fannie, Freddie or Ginnie. In 2008 many top-rated (AAA) mortgage bonds failed." }
+  ];
+  function aimTo(m) { var A = NODES[m], B = NODES.coB; return ((A.y + A.h / 2) - (B.y + B.h / 2)) / B.h; }
+
+  var ICO = window.HEW_ICON || function () { return ""; };
+  var DETAILS = {
+    fdic: { kind: "Government agency", what: "An independent federal agency created in 1933 after thousands of bank failures.", whatIcon: "shield",
+      who: [["shield", "Deposit Insurance Fund", "paid for by premiums banks pay, not taxes"], ["bank", "Insured banks", "about 4,400 banks and savings institutions"], ["gear", "Resolution teams", "take over a failing bank, usually over a weekend"]],
+      more: "banks", html: "<p>The FDIC insures deposits up to <b>$250,000 per depositor, per bank, per ownership category</b> (a joint account and a retirement account count separately). Since it started, no one has lost a penny of insured deposits.</p><p>When a bank fails, the FDIC either sells it to a healthier bank or pays depositors directly. In 2023 regulators went further and covered all deposits at Silicon Valley Bank and Signature Bank, insured or not, to stop a wider run.</p><div class='mixup'><strong>Common mix-up</strong>The FDIC insures deposits, not investments. Money market funds, stocks, bonds and stablecoins bought through a bank aren't covered.</div>" },
+    bankreg: { kind: "Regulators", what: "Several agencies split the job, depending on the bank's charter.",
+      who: [["central", "Federal Reserve", "big bank holding companies and state banks in the Fed system"], ["scales", "OCC", "the Office of the Comptroller of the Currency, for national banks (names ending in N.A.)"], ["shield", "FDIC", "state banks outside the Fed system"], ["flag", "State banking departments", "banks with state charters"]],
+      more: "banks", html: "<p>Supervisors send examiners into banks, check their loans, and set <b>capital rules</b> (how much of the bank's own money must stand behind its loans, so losses hit shareholders before depositors) and <b>liquidity rules</b> (how much cash and Treasuries it must hold to survive a run).</p><p>The biggest banks also face yearly <b>stress tests</b> that ask whether they'd stay solvent through a deep recession.</p>" },
+    fed: { kind: "Central bank", what: "An independent central bank: a federal agency in Washington (the Board of Governors) plus 12 regional Reserve Banks, which are set up as private corporations.",
+      who: [["people", "FOMC", "the committee that votes on interest rates, eight times a year"], ["bank", "New York Fed trading desk", "buys and lends in markets to carry out the decisions"], ["server", "Fedwire and FedNow", "the Fed's systems for moving money between banks"]],
+      more: "fed", html: "<p>The Fed sets the price of overnight money for everyone else. It does this mostly by choosing what it pays banks on reserves (3.90%) and what it pays money funds in reverse repo (3.75%), which pins the fed funds rate inside its 3.75–4.00% target.</p><p>It's also the <b>lender of last resort</b>: in a panic it lends to banks (the discount window, 4.00%), to dealers (the standing repo facility) and, with the Treasury Secretary's approval, to non-banks through broad emergency programs (Section 13(3) of the Federal Reserve Act).</p><div class='mixup'><strong>Common mix-up</strong>The Fed doesn't lend to households or ordinary businesses, and it can't buy bonds directly from the Treasury.</div>" },
+    mktreg: { kind: "Regulators", what: "Two federal agencies that police markets. Neither insures anyone's investment.",
+      who: [["scales", "SEC", "the Securities and Exchange Commission: stocks, bonds, mutual funds, money market funds, exchanges, brokers"], ["scales", "CFTC", "the Commodity Futures Trading Commission: futures, options on futures and most swaps"], ["people", "FINRA", "an industry-funded body that licenses and polices brokers"]],
+      more: "stocks", html: "<p>Market regulators require companies to publish honest accounts before selling securities, ban insider trading and market manipulation, and set rules for funds (what a money market fund may hold, for example) and for the exchanges and clearinghouses at the bottom of this map.</p><p>Credit default swaps on a single company are overseen by the SEC; swaps on indexes, interest rates and currencies by the CFTC. Since the 2010 Dodd-Frank Act, most standard swaps must be reported and cleared.</p>" },
+    gov: { kind: "Fiscal policy", what: "Congress and the President, acting through laws.",
+      who: [["gov", "Congress", "writes tax and spending laws and the laws that create regulators"], ["person", "The President", "proposes a budget, signs or vetoes bills, appoints regulators"], ["doc", "Congressional Budget Office", "Congress's nonpartisan scorekeeper"]],
+      more: "government", html: "<p>Congress decides how much the government spends and taxes. The gap, the deficit, is what the Treasury has to borrow: $1.99 trillion in fiscal 2026. Congress also writes the laws behind every regulator on this row, such as the Dodd-Frank Act after 2008 and the GENIUS Act for stablecoins in 2025.</p>" },
+    fcbS: { kind: "Savers outside the US", what: "Foreign central banks, governments, banks, companies and people that own US assets.",
+      who: [["central", "Central banks", "Japan, China, Switzerland, India and others hold dollar reserves"], ["globe", "Sovereign wealth funds", "Norway, Saudi Arabia, Abu Dhabi"], ["people", "Private investors", "pension funds, insurers and savers in Japan, Europe and elsewhere"]],
+      more: "foreign-central-banks", html: "<p>Foreigners owned <b>$9.24 trillion</b> of Treasuries in September 2026, plus large amounts of US stocks and corporate bonds. Central banks hold Treasuries mostly through custody accounts at the New York Fed.</p><p>Their dollars come from trade surpluses and from managing their own currencies; buying US assets often goes through the currency market at the bottom of this map.</p>" },
+    hhS: { kind: "Where savings start", what: "Anyone with more money than they need right now.",
+      who: [["people", "Households", "paychecks they don't spend, inheritances, retirement savings"], ["factory", "Companies", "cash waiting to be spent, often in money market funds"], ["clock", "Institutions", "university endowments, foundations, state and local governments"]],
+      more: "economy", html: "<p>Savings are the raw material of the whole financial system: every loan, bond and share on this map is paid for, in the end, by someone who didn't spend money they had (plus new money banks create when they lend).</p><p>Most savers never deal with a market directly. Their money moves through a middleman in column 2: a bank account, a fund, a retirement plan or an insurance policy. Some buy directly through a broker, which is just an access point to the markets in column 3.</p>" },
+    banks: { kind: "Banks", what: "Private companies with a government license to take deposits and make loans.",
+      who: [["bank", "Big banks", "JPMorgan Chase, Bank of America, Citi, Wells Fargo"], ["house", "Regional and community banks", "thousands of smaller banks"], ["people", "Credit unions", "member-owned, insured by the NCUA instead of the FDIC"]],
+      more: "banks", html: "<p>About 4,400 US banks and savings institutions hold around $24 trillion of assets. Banks are the only middlemen whose IOUs (deposits) are themselves money, and the only ones that create money when they lend.</p><p>They earn the difference between what they pay on deposits and what they earn on loans and bonds. That is also their weakness: deposits can leave in a day, loans take years to repay, which is why runs happen and why the FDIC exists.</p>" },
+    mmf: { kind: "Funds", what: "Mutual funds that hold only very short, very safe IOUs and aim to keep shares at $1.",
+      who: [["box", "Fund managers", "Fidelity, Vanguard, Schwab, BlackRock, JPMorgan"], ["bond", "Government funds", "hold Treasury bills, repo and cash"], ["doc", "Prime funds", "also hold commercial paper and bank IOUs"]],
+      more: "banks", html: "<p>Money market funds held more than $7.5 trillion at the end of 2025 (Investment Company Institute). They pay close to the Fed's rate because they invest in bills and overnight repo.</p><p>They're the main cash lenders behind three other boxes: Treasury bills, commercial paper and repo. In 2008 and March 2020, runs on prime funds froze the commercial paper market and the Fed had to step in.</p><div class='mixup'><strong>Common mix-up</strong>A money market <i>fund</i> isn't a money market <i>account</i>. The account is a bank deposit and is FDIC-insured; the fund is an investment and isn't.</div>" },
+    funds: { kind: "Funds", what: "Pools of savers' money run by an asset manager, each share a slice of everything the fund owns.",
+      who: [["box", "Asset managers", "Vanguard, BlackRock (iShares), Fidelity, State Street"], ["chart", "Index funds", "buy every stock or bond in an index"], ["person", "Active funds", "managers pick what to buy"]],
+      more: "stocks", html: "<p>A mutual fund prices once a day; an ETF (exchange-traded fund) trades on an exchange all day like a stock. Either way the fund owns the shares or bonds, and you own a slice of the fund.</p><p>The fund manager doesn't own your money and can't lend it out; it's held by a custodian (bottom row) on the fund's behalf.</p>" },
+    pcredit: { kind: "Funds", what: "Investment funds that make loans directly to companies instead of buying bonds.",
+      who: [["briefcase", "Managers", "Apollo, Blackstone, Ares, Blue Owl, HPS"], ["clock", "Investors", "pensions, insurers, endowments, wealthy families"], ["factory", "Borrowers", "mid-sized companies, often owned by private equity firms"]],
+      more: "wall-street", html: "<p>Private credit grew fast after 2008, when banks pulled back from risky lending. It is about $2 trillion worldwide by most 2026 estimates, and larger under broader definitions.</p><p>Because the loans aren't traded, there is no daily market price; the fund values them itself. Regulators watch it because its links to insurers and banks are hard to see.</p>" },
+    pension: { kind: "Retirement savings", what: "Accounts and funds that invest workers' savings until they retire.",
+      who: [["clock", "401(k)s and IRAs", "your own account; you pick the funds"], ["gov", "Public pensions", "for teachers, police and government workers (CalPERS is the biggest)"], ["factory", "Company pensions", "promise a set income for life"]],
+      more: "your-money", html: "<p>US retirement assets were <b>$51.2 trillion</b> in June 2026 (Investment Company Institute): $19.9 trillion in IRAs, $15.0 trillion in workplace plans such as 401(k)s, and the rest mostly in pensions. Most of it is invested through mutual funds and ETFs.</p><p>A traditional pension promises a fixed income for life, so it buys long bonds whose payments line up with those promises.</p>" },
+    insur: { kind: "Insurers", what: "Companies that collect premiums now and pay claims later, investing the money in between.",
+      who: [["umbrella", "Life insurers", "MetLife, Prudential, Northwestern Mutual: long-term promises"], ["house", "Property and casualty insurers", "home, car and business cover"], ["flag", "State regulators", "insurers are regulated by each state, not by Washington"]],
+      more: "wall-street", html: "<p>Insurers are some of the biggest buyers of corporate bonds and, increasingly, private credit. Their reserves are regulated so they can pay claims.</p><p>In 2008 the giant insurer AIG nearly failed, not because of its insurance policies, but because a separate unit had sold hundreds of billions of dollars of credit default swaps.</p>" },
+    stable: { kind: "Payment tokens", what: "Companies that issue crypto tokens designed to always be worth $1, backed by safe assets.",
+      who: [["phone", "Issuers", "Tether (USDT, about 61% of the market) and Circle (USDC, about 24%)"], ["bond", "Reserves", "mostly Treasury bills, repo and bank deposits"], ["scales", "Rules", "the 2025 GENIUS Act sets reserve and audit rules for US issuers"]],
+      more: "money", html: "<p>About $289 billion of stablecoins were in circulation in mid-November 2026 (DefiLlama). Each is a claim on the issuer, which invests the dollars it received, mostly in Treasury bills. That makes stablecoin issuers sizable buyers of bills.</p><div class='mixup'><strong>Common mix-up</strong>A stablecoin isn't a bank deposit. It isn't FDIC-insured, and holding one pays no interest; the issuer keeps the interest on the reserves.</div>" },
+    gse: { kind: "Government-sponsored companies", what: "Companies created by Congress to keep mortgage money flowing; run by the government since 2008.",
+      who: [["flag", "Fannie Mae and Freddie Mac", "buy mortgages from lenders and guarantee the bonds; under federal conservatorship since 2008"], ["gov", "Ginnie Mae", "a government agency that guarantees bonds made of FHA and VA loans"], ["scales", "FHFA", "the Federal Housing Finance Agency, their regulator and conservator"]],
+      more: "wall-street", html: "<p>Fannie and Freddie don't lend to homeowners. They buy loans from lenders that meet their standards, pool them into mortgage bonds and sell those bonds with a promise: if homeowners stop paying, Fannie or Freddie still pays bondholders. That promise is why banks, the Fed and foreigners treat these bonds as almost as safe as Treasuries.</p><p>It's also why the 30-year fixed-rate mortgage is common in the US and rare elsewhere.</p>" },
+    hedge: { kind: "Private funds", what: "Lightly regulated funds for big and wealthy investors, often using borrowed money and derivatives.",
+      who: [["chart", "Managers", "Bridgewater, Citadel, Millennium, D. E. Shaw, Elliott"], ["people", "Investors", "pensions, endowments, sovereign wealth funds, wealthy families"], ["key", "Prime brokers", "banks that lend to them and hold their securities"]],
+      more: "wall-street", html: "<p>Hedge funds can bet on prices falling (short selling), borrow heavily and trade derivatives, which ordinary mutual funds largely can't. Their fees are high: traditionally 2% of assets a year plus 20% of profits, though many now charge less.</p><p>Some appear twice on this map. The <b>basis trade</b> is the big example: funds buy Treasuries with money borrowed in repo (column 4) and sell Treasury futures, earning a small gap many times over.</p>" },
+    ust: { kind: "Security", what: "Electronic IOUs of the US government, recorded in the Fed's book-entry system. No paper exists.",
+      who: [["treasury", "Issuer", "the US Treasury, through regular auctions"], ["bank", "Primary dealers", "about 25 banks that must bid at every auction"], ["people", "Owners", "foreigners ($9.24T), the Fed, money funds, banks, pensions, individuals"]],
+      more: "treasury-market", html: "<p>Bills last a year or less, notes 2 to 10 years and bonds 20 or 30 years. Debt held by the public is <b>$32.8 trillion</b>. Treasuries are treated as the world's safest asset, so most other interest rates are priced as Treasuries plus extra for risk.</p>" },
+    cp: { kind: "Security", what: "Short-term IOUs, lasting up to 270 days, sold by large companies and banks.",
+      who: [["factory", "Issuers", "big companies with good credit ratings, banks, and funding vehicles"], ["coins", "Buyers", "mostly money market funds"], ["bank", "Dealers", "banks that sell the paper to investors"]],
+      more: "banks", html: "<p>Commercial paper is how big companies borrow for weeks or months without a bank loan. Most is repaid by selling new paper when the old paper comes due, so if buyers vanish, as in September 2008, companies can't roll it over. The Fed set up emergency buying in 2008 and again in 2020.</p>" },
+    corp: { kind: "Security", what: "A company's promise to pay interest for years and repay the face value at the end.",
+      who: [["factory", "Issuers", "from Apple and AT&amp;T to smaller, riskier firms"], ["star", "Raters", "Moody's, S&amp;P and Fitch grade each bond"], ["people", "Owners", "insurers, pensions, bond funds, foreigners"]],
+      more: "interest-rates", html: "<p>About <b>$12.1 trillion</b> of US corporate bonds were outstanding in mid-2026 (SIFMA). Bonds rated BBB− or above are <b>investment grade</b>; anything lower is <b>high-yield</b>, or \"junk,\" and pays more because default is likelier.</p><p>Credit default swaps (two boxes down) let investors buy protection against a company's bonds defaulting.</p>" },
+    stock: { kind: "Security", what: "A share of ownership in a company, with a claim on its future profits and a vote.",
+      who: [["screen", "Exchanges", "NYSE and Nasdaq list them; trading also happens off-exchange"], ["phone", "Market makers", "Citadel Securities, Virtu and others fill most small orders"], ["gear", "Settlement", "DTCC settles trades one business day later"]],
+      more: "stocks", html: "<p>Companies raise money from stock only when they sell new shares. After that, shares change hands between investors and the price reflects what buyers expect future profits to be worth.</p><div class='mixup'><strong>Common mix-up</strong>Buying a share on an app doesn't send money to the company. It goes to whoever sold you the share.</div>" },
+    privl: { kind: "Loans", what: "Loans negotiated privately between a lender and a company, held to maturity rather than traded.",
+      who: [["briefcase", "Lenders", "private credit funds, sometimes with banks alongside"], ["factory", "Borrowers", "mid-sized companies, many owned by private equity"]],
+      more: "wall-street", html: "<p>Private loans usually carry floating interest rates several points above a benchmark such as SOFR. Borrowers like the speed and privacy; lenders like the higher yield and tight control over terms.</p>" },
+    loans: { kind: "Loans", what: "Loans that banks make and usually keep on their books.",
+      who: [["house", "Home loans", "about $13 trillion of US mortgages, many sold on to Fannie and Freddie"], ["card", "Consumer loans", "credit cards, car loans, personal loans"], ["factory", "Business loans", "lines of credit and term loans"]],
+      more: "banks", html: "<p>When a bank makes a loan it credits the borrower's account with a brand-new deposit. That's how most money in the economy is created. The loan is an asset for the bank; the deposit is what it owes.</p><p>Student loans are mostly made by the federal government directly, not by banks.</p>" },
+    mbs: { kind: "Security", what: "Bonds backed by a pool of thousands of mortgages; homeowners' payments pass through to bondholders.",
+      who: [["flag", "Guarantors", "Fannie Mae, Freddie Mac, Ginnie Mae"], ["mail", "Servicers", "collect monthly payments from homeowners"], ["people", "Owners", "banks, the Fed, bond funds, foreign investors, insurers"]],
+      more: "wall-street", html: "<p>Most US mortgage bonds are guaranteed by Fannie, Freddie or Ginnie, so investors face little default risk. Their main risk is that homeowners refinance when rates fall, returning money early.</p><p>Bonds without that guarantee (\"private-label\") were the ones sliced into tranches and rated AAA before 2008; many failed when house prices fell.</p>" },
+    repo: { kind: "Loans", what: "Very short loans, usually overnight, where the borrower hands over securities as collateral.",
+      who: [["coins", "Cash lenders", "money market funds, banks, the Fed (in a pinch)"], ["exchange", "Borrowers", "dealers and hedge funds"], ["vault", "Platforms", "BNY's tri-party service; DTCC's FICC clears a large share"]],
+      more: "fed", html: "<p>The borrower gets cash, and the lender holds the securities until the loan is repaid, usually the next morning, with a little interest. Legally it's written as a sale with a promise to buy the securities back. About <b>$13 trillion</b> is outstanding on a typical day (Office of Financial Research, 2026 estimates).</p><p>When repo seized up in September 2019 and March 2020, rates spiked and the Fed stepped in. Its standing repo facility now offers cash to dealers every day.</p>" },
+    cds: { kind: "Derivative contract", what: "A contract between two sides: one pays a yearly premium, the other pays out if a named borrower defaults.", whatIcon: "umbrella",
+      who: [["chart", "Protection buyers", "bondholders, banks hedging loans, hedge funds betting on default"], ["bank", "Protection sellers", "mostly big dealer banks"], ["gear", "Clearinghouse", "ICE Clear Credit clears most standard contracts"], ["doc", "Rulebook", "ISDA documents; a committee decides whether a default has happened"]],
+      more: "wall-street#derivatives", moreText: "How credit default swaps work", html:
+      "<p><b>Example:</b> a pension fund owns $10 million of Company X's bonds. It buys five years of protection at a 2% spread, paying $200,000 a year. If X defaults and its bonds are then worth 40 cents on the dollar, the seller pays $6 million, covering the loss.</p><p>About <b>$11.3 trillion</b> of credit derivatives were outstanding at the end of 2025 (BIS), measured by notional value: the face amount the payments are based on, not money that changes hands. The market was about $60 trillion at its 2007 peak.</p><div class='mixup'><strong>Common mix-up</strong>The buyer doesn't have to own the bonds. Buying protection on debt you don't own (a \"naked\" CDS) is a bet on default.</div>" },
+    derivs: { kind: "Derivative contracts", what: "Contracts whose value depends on something else: an interest rate, a currency, a stock index, oil.",
+      who: [["swap", "Interest rate swaps", "the biggest kind: swap fixed payments for floating ones"], ["chart", "Futures and options", "traded on exchanges like CME and Cboe"], ["globe", "Currency forwards and swaps", "lock in exchange rates"], ["gear", "Clearinghouses", "LCH, CME and the Options Clearing Corporation stand between buyers and sellers"]],
+      more: "wall-street#derivatives", moreText: "How derivatives work", html:
+      "<p>Derivatives move risk from people who don't want it to people who'll take it for a price. An airline buys oil futures so a price spike doesn't sink it; an exporter locks in an exchange rate; a hedge fund bets on rates falling.</p><p>The notional value of over-the-counter derivatives was <b>$846 trillion</b> in mid-2025 (BIS). The money actually at stake is a small fraction of that, because payments are based on changes in value, not the face amount.</p>" },
+    tsy: { kind: "Government department", what: "The government's checkbook and borrower.",
+      who: [["treasury", "Bureau of the Fiscal Service", "runs the auctions and pays the bills"], ["central", "Treasury General Account", "its checking account at the Fed"], ["doc", "IRS", "collects the taxes"]],
+      more: "treasury-market", html: "<p>The Treasury borrows whatever Congress's budget leaves uncovered, plus enough to repay old debt as it matures. It auctions bills, notes and bonds on a published schedule; buyers' cash lands in its account at the Fed.</p>" },
+    coB: { kind: "Users of funds", what: "Businesses raising money to invest, from global giants to local shops.",
+      who: [["factory", "Big companies", "sell bonds, commercial paper and shares"], ["store", "Mid-sized firms", "borrow from banks and private credit"], ["person", "Small businesses", "bank loans, credit cards, SBA-backed loans"]],
+      more: "stocks", html: "<p>Companies use savers' money to build factories, buy equipment, hire and expand. In return they pay interest to lenders and dividends to shareholders, money that flows back along each arrow (not drawn).</p><p>Big firms can tap markets directly; smaller ones depend on banks and private lenders.</p>" },
+    hhB: { kind: "Users of funds", what: "Households that spend borrowed money now and repay it over time.",
+      who: [["house", "Homebuyers", "about $13 trillion of mortgages"], ["card", "Card and car borrowers", "credit cards, auto loans"], ["gov", "Students", "mostly borrow from the federal government directly"]],
+      more: "your-money", html: "<p>The same family can be on both sides of this map: saving in a 401(k) (column 1) while paying a mortgage (column 4). Their monthly payments flow back to the bank or, through a servicer, to mortgage bondholders.</p>" },
+    lev: { kind: "Borrowers in repo", what: "Dealer banks and hedge funds borrowing cash overnight to hold securities.",
+      who: [["bank", "Dealers", "the big banks' trading arms, which hold Treasuries for clients"], ["chart", "Hedge funds", "the basis trade and other leveraged bets"]],
+      more: "fed", html: "<p><b>Example:</b> a hedge fund buys $1 billion of Treasuries with $20 million of its own money and borrows the rest overnight in repo, rolling the loan every day. A small price move is a big gain or loss on its $20 million.</p><p>These are the same firms as the dealers and hedge funds elsewhere on the map, shown here in their role as borrowers.</p>" },
+    sellers: { kind: "Risk takers", what: "Firms that collect premiums for taking on someone else's risk of loss.",
+      who: [["bank", "Dealer banks", "JPMorgan, Goldman Sachs, Morgan Stanley, Citi, BofA"], ["umbrella", "Before 2008: AIG", "sold protection on about $440 billion of debt without enough collateral"]],
+      more: "crises", html: "<p>Protection sellers earn steady premiums, until a default makes them pay out at once. That's why clearinghouses now demand collateral (margin) from both sides every day.</p><p>In 2008 AIG couldn't meet its collateral calls, and the Fed and Treasury committed up to $182 billion to rescue it, because its failure would have left banks worldwide suddenly unprotected.</p>" },
+    raters: { kind: "Private companies", what: "Companies that grade how likely a borrower is to repay.",
+      who: [["star", "The big three", "S&amp;P Global, Moody's and Fitch rate about 95% of debt"], ["scales", "Oversight", "the SEC registers and examines them"]],
+      more: "interest-rates", html: "<p>Ratings run from AAA (safest) down to D (in default). Many investors are only allowed to buy investment-grade debt, BBB− or better, so a downgrade can force selling.</p><div class='mixup'><strong>Common mix-up</strong>The borrower pays for its own rating. That conflict of interest was blamed for the AAA grades on mortgage bonds that failed in 2008.</div>" },
+    dealersB: { kind: "Plumbing", what: "Banks and trading firms that stand ready to buy or sell, profiting from the gap between the two prices.",
+      who: [["bank", "Primary dealers", "about 25 banks that bid at Treasury auctions"], ["phone", "Market makers", "Citadel Securities, Virtu, Jane Street"], ["swap", "Currency dealers", "JPMorgan, UBS, Deutsche Bank, Citi, XTX"]],
+      more: "wall-street", html: "<p>Most bonds, currencies and swaps don't trade on an exchange; investors phone or message a dealer, or trade on an electronic platform the dealers run. Dealers hold securities on their own books for a while, financed in repo.</p>" },
+    exch: { kind: "Plumbing", what: "Companies that run marketplaces where buy and sell orders are matched by rules.",
+      who: [["screen", "Stock exchanges", "NYSE (owned by ICE), Nasdaq, Cboe"], ["chart", "Futures exchanges", "CME Group (Chicago), ICE"]],
+      more: "stocks", html: "<p>Exchanges are for-profit companies that earn fees on trading and data. They match orders but don't own what's traded. Many stock trades now happen off-exchange, with market makers or in private venues.</p>" },
+    clear: { kind: "Plumbing", what: "Companies that step between buyer and seller so that each side's trade goes through even if the other fails.",
+      who: [["gear", "DTCC", "clears and settles US stocks and bonds; its FICC unit clears Treasuries and repo"], ["chart", "CME Clearing and ICE Clear", "futures, credit default swaps"], ["globe", "LCH", "London-based; clears most interest rate swaps"], ["doc", "Options Clearing Corporation", "clears all US-listed stock options"]],
+      more: "stocks", html: "<p>A clearinghouse becomes the buyer to every seller and the seller to every buyer, and collects collateral (margin) from both sides every day. After 2008, rules pushed most standard derivatives into clearinghouses. An SEC rule requires most Treasury trades to be centrally cleared starting at the end of 2026, and Treasury repo from mid-2027.</p>" },
+    pay: { kind: "Plumbing", what: "The networks that actually move money between bank accounts.",
+      who: [["central", "Fedwire Funds", "the Fed's system for large, final, same-second payments between banks"], ["network", "ACH", "batch payments: paychecks, bills (run by the Fed and The Clearing House)"], ["clock", "FedNow and RTP", "instant payments, any time"], ["card", "Card networks", "Visa and Mastercard; they route payments, banks lend the money"]],
+      more: "banks", html: "<p>Every green arrow on this map ends up as a payment between banks, settled by moving reserves between their accounts at the Fed. CHIPS, run by the big banks, handles most large international dollar payments.</p>" },
+    fxm: { kind: "Plumbing (global)", what: "Not one place: a network of dealer banks, electronic platforms and a settlement bank.",
+      who: [["bank", "Dealer banks", "quote prices to clients and each other"], ["screen", "Platforms", "EBS, Refinitiv (LSEG), 360T"], ["vault", "CLS Bank", "settles both sides of a trade at once"]],
+      more: "currency-markets#who-runs-it", moreText: "Who runs the currency market", html: "<p>About $9.6 trillion of currencies are swapped every day (BIS, April 2025). Foreign savers buying Treasuries, US companies paying foreign suppliers, and central banks intervening all pass through it.</p>" },
+    cust: { kind: "Plumbing", what: "Banks that hold securities in safekeeping and keep the records of who owns what.",
+      who: [["vault", "Custody banks", "BNY, State Street, JPMorgan, Citi"], ["central", "Fedwire Securities", "records ownership of Treasuries and agency bonds"], ["gear", "DTC", "part of DTCC; holds almost all US stocks and corporate bonds"]],
+      more: "stocks", html: "<p>Your shares are almost certainly held electronically by DTC in the name of your broker, which keeps a record that they're yours (\"street name\"). If a fund manager goes bust, the fund's securities are still at the custodian.</p>" }
+  };
+
+  var STORIES = {
+    savings: { name: "Your savings at work", steps: [
+      { n: ["hhS"], e: [], t: "Start with savers: households, companies and institutions with money they don't need right now. Every loan, bond and share on this map is paid for, in the end, by savings like theirs." },
+      { n: ["hhS", "banks", "fdic"], e: ["hhS-banks", "fdic-banks"], t: "Most people's first stop is a bank. A deposit is a loan to the bank, and the FDIC insures it up to $250,000." },
+      { n: ["banks", "loans", "hhB", "coB"], e: ["banks-loans", "loans-hhB", "loans-coB"], t: "The bank lends: mortgages, car loans, business loans. Each new loan creates a new deposit in the borrower's account, which is how banks create money." },
+      { n: ["hhS", "pension", "funds", "stock", "corp"], e: ["hhS-pension", "hhS-funds", "pension-stock", "pension-corp", "funds-stock", "funds-corp"], t: "Part of each paycheck goes to a 401(k) or pension, which buys stock and bond funds. The funds buy shares and corporate bonds." },
+      { n: ["stock", "corp", "coB", "exch", "clear"], e: ["stock-coB", "corp-coB"], t: "New bonds and new shares send money to companies. But most trading is investors swapping existing shares through exchanges and clearinghouses (bottom row), and that money goes to the seller, not the company." },
+      { n: ["coB", "hhB"], e: [], t: "Companies and borrowers use the money now and pay it back later with interest and dividends. That return flow runs back along every arrow, and it isn't drawn." }
+    ] },
+    cds: { name: "How a credit default swap works", steps: [
+      { n: ["corp", "hedge"], e: [], t: "Company X has sold bonds. A fund owns $10 million of them and is worried X might default. (Or a hedge fund doesn't own any, and wants to bet that X will default.)" },
+      { n: ["hedge", "cds"], e: ["hedge-cds"], t: "It buys a credit default swap: a contract for protection on $10 million of X's debt for five years, at a 2% spread. It pays $200,000 a year." },
+      { n: ["cds", "sellers"], e: ["cds-sellers"], t: "The premium goes to the protection seller, usually a big dealer bank, which keeps it as long as X keeps paying its debts." },
+      { n: ["sellers", "cds", "corp"], e: ["sellers-cds"], t: "If X defaults and its bonds are then worth 40 cents on the dollar, the seller pays the buyer $6 million, the other 60 cents." },
+      { n: ["cds", "clear", "mktreg"], e: [], t: "Most standard CDS now go through a clearinghouse, which takes collateral from both sides every day, so one firm's failure can't take down everyone it traded with. The SEC and CFTC oversee the market." },
+      { n: ["sellers", "mbs", "fed", "gov"], e: [], t: "Before 2008 there was no such cushion. AIG sold protection on about $440 billion of debt, much of it mortgage bonds. When they collapsed it couldn't pay, and the Fed and Treasury committed up to $182 billion to rescue it." }
+    ] },
+    gov: { name: "Who funds the US government", tone: "world", steps: [
+      { n: ["gov", "tsy"], e: ["gov-tsy"], t: "Congress and the President set spending and taxes. In fiscal 2026 spending beat taxes by $1.99 trillion, so the Treasury had to borrow that much, plus enough to repay maturing debt." },
+      { n: ["ust", "tsy", "dealersB"], e: ["ust-tsy"], t: "It sells bills, notes and bonds at auction, where about 25 primary dealers must bid. The buyers' cash flows into the Treasury's account at the Fed." },
+      { n: ["fcbS", "ust", "fxm"], e: ["fcbS-ust"], t: "Foreigners own $9.24 trillion of Treasuries (September 2026), central banks and private investors alike. Japan holds the most." },
+      { n: ["mmf", "banks", "ust", "hhS"], e: ["mmf-ust", "banks-ust", "hhS-mmf", "hhS-banks"], t: "At home, money market funds are the biggest buyers of bills, and banks, pensions, insurers, funds and individuals hold the rest." },
+      { n: ["stable", "ust"], e: ["stable-ust", "hhS-stable"], t: "A new buyer: stablecoin issuers, which put the dollars behind their tokens mostly into Treasury bills." },
+      { n: ["fed", "ust"], e: ["fed-ust"], t: "The Fed owns trillions too, bought in the open market from dealers. It isn't allowed to buy straight from the Treasury." }
+    ] },
+    repo: { name: "Repo: the overnight loan market", steps: [
+      { n: ["lev"], e: [], t: "A hedge fund wants to own $1 billion of Treasuries, often to profit from a tiny price gap between the bonds and Treasury futures. It has only $20 million of its own money to put up." },
+      { n: ["repo", "lev"], e: ["repo-lev"], t: "The hedge fund borrows the other $980 million in cash overnight in the repo market, handing over the Treasuries as collateral. Tomorrow it repays the cash plus a little interest and gets its Treasuries back." },
+      { n: ["mmf", "repo"], e: ["mmf-repo", "hhS-mmf"], t: "The cash comes mostly from money market funds, which want a safe place to lend overnight. If the borrower fails, the fund keeps the Treasuries." },
+      { n: ["repo", "cust", "clear"], e: [], t: "Much of it is settled on BNY's tri-party platform or cleared through DTCC's FICC. The loan is rolled over every morning. Counting every maturity and every kind of collateral, about $13 trillion of repo is outstanding on a typical day; overnight Treasury repo alone runs about $3 trillion a day." },
+      { n: ["fed", "mmf", "repo"], e: ["mmf-fed"], t: "The Fed sets the corridor. Its reverse repo rate (3.75%) is the floor for lenders; its standing repo facility is a ceiling for borrowers. When repo seized up in 2019 and 2020, the Fed lent hundreds of billions." }
+    ] },
+    mortgage: { name: "A mortgage, start to finish", steps: [
+      { n: ["hhB", "loans", "banks"], e: ["banks-loans", "loans-hhB"], t: "A family borrows $400,000 from a lender to buy a house. The lender creates the money as a new deposit and pays it to the seller." },
+      { n: ["banks", "gse", "mbs"], e: ["gse-mbs"], t: "The lender sells the loan to Fannie Mae or Freddie Mac, which pools it with thousands of others into a mortgage bond and guarantees the payments." },
+      { n: ["banks", "funds", "fcbS", "fed", "mbs", "hhB"], e: ["banks-mbs", "mbs-hhB"], t: "Investors buy the mortgage bond: banks, bond funds, foreign investors and, from 2009 to 2022, the Fed. Their cash replaces the lender's, so it can lend again." },
+      { n: ["mbs", "hhB", "cust"], e: ["mbs-hhB"], t: "Each month the family pays a servicer, which passes the money through to the bondholders. If the family stops paying, Fannie or Freddie still pays the bondholders." },
+      { n: ["raters", "mbs"], e: ["raters-mbs"], t: "Mortgage bonds without that guarantee are graded by rating agencies instead. Before 2008, those were the ones that failed." }
+    ] },
+    safety: { name: "Who protects whom", steps: [
+      { n: ["fdic", "banks", "hhS"], e: ["fdic-banks", "hhS-banks"], t: "Bank deposits are insured by the FDIC up to $250,000 per depositor, per bank, per ownership category." },
+      { n: ["fed", "banks", "repo", "fcbS"], e: ["fed-banks", "fed-fcbS"], t: "The Fed is the lender of last resort: it lends to banks, to dealers through repo, and to foreign central banks through swap lines when a panic starts." },
+      { n: ["gse", "mbs"], e: ["gse-mbs"], t: "Fannie Mae and Freddie Mac guarantee mortgage bondholders against homeowner defaults, and the Treasury backs them in turn." },
+      { n: ["sellers", "cds"], e: ["sellers-cds"], t: "Credit default swaps protect bondholders, but only as well as the seller can pay, which is why clearinghouses now collect daily collateral." },
+      { n: ["mmf", "stable", "funds", "stock", "hedge"], e: [], t: "Not insured: money market funds, stablecoins, stock and bond funds, shares and hedge funds can all lose value. SIPC covers brokerage customers only if the broker itself fails." },
+      { n: ["bankreg", "mktreg", "gov"], e: ["bankreg-banks"], t: "Regulators try to stop failures before they happen: bank supervisors set capital rules, the SEC and CFTC police markets, and Congress writes the laws they enforce." }
+    ] }
+  };
+
+  var host = document.getElementById("cmap");
+  FlowMap({
+    host: host, width: 1430, height: 1664, idPrefix: "cm", aria: "The complete map of the US financial system: savers, middlemen, markets and borrowers, with regulators above and market plumbing below",
+    bands: BANDS, nodes: NODES, edges: EDGES, details: DETAILS, stories: STORIES,
+    storyOrder: ["savings", "cds", "gov", "repo", "mortgage", "safety"], minWidth: 1100, big: true, filters: true, center: 715,
+    headingTag: "h2", storyLabel: "Play a story",
+    tapHint: "Tap any box for what it is, who's involved and every connection in words. Tap any arrow for what it means. Tap a legend item to hide or show that kind of arrow."
+  });
+  var ctrlH = host.querySelector(".controls .ch");
+  if (ctrlH) ctrlH.id = "stories";
+
+  // Text version of the whole map, built from the same data
+  var GROUPS = [
+    ["Top row: rules, safety nets and the central bank", ["fed", "fdic", "bankreg", "mktreg", "gov"]],
+    ["1 · Savers", ["hhS", "fcbS"]],
+    ["2 · Middlemen who pool the money", ["banks", "mmf", "funds", "pension", "insur", "hedge", "pcredit", "stable", "gse"]],
+    ["3 · What the money buys", ["ust", "cp", "corp", "stock", "mbs", "loans", "privl", "repo", "cds", "derivs"]],
+    ["4 · Who uses the money", ["tsy", "coB", "hhB", "lev", "sellers", "raters"]],
+    ["Bottom row: the plumbing", ["dealersB", "exch", "clear", "pay", "fxm", "cust"]]
+  ];
+  function nm(id) { return (DETAILS[id] && DETAILS[id].title) || NODES[id].t; }
+  var out = "";
+  GROUPS.forEach(function (g) {
+    out += "<h3>" + g[0] + '</h3><div class="ix">';
+    g[1].forEach(function (id) {
+      var n = NODES[id], d = DETAILS[id] || {};
+      var lis = EDGES.filter(function (e) { return e.a === id || e.b === id; }).map(function (e) {
+        var other = e.a === id ? e.b : e.a, arrow = e.both ? "↔" : e.a === id ? "→" : "←";
+        return '<li><i class="cx-sw k-' + e.k + '" aria-hidden="true"></i><span>' + arrow + " <b>" + nm(other) + "</b>: " + e.say + "</span></li>";
+      });
+      out += '<div class="ixc" id="box-' + id + '"><h4>' + ICO(n.icon || "doc", 20) + nm(id) + '</h4><p class="k">' + (d.kind || "") + "</p><p>" + (d.what || "") + "</p>" +
+        (lis.length ? "<details><summary>" + lis.length + (lis.length === 1 ? " connection" : " connections") + "</summary><ul>" + lis.join("") + "</ul></details>" : "<p class='k'>No arrows: see the box on the map for what it does.</p>") +
+        '<button type="button" data-show="' + id + '">Show on the map</button></div>';
+    });
+    out += "</div>";
+  });
+  var idx = document.getElementById("mapIndex");
+  idx.innerHTML = out;
+  idx.addEventListener("click", function (ev) {
+    var b = ev.target.closest("button[data-show]");
+    if (!b) return;
+    var g = host.querySelector('.node[data-id="' + b.dataset.show + '"]');
+    if (!g) return;
+    host.scrollIntoView({ behavior: "smooth", block: "start" });
+    setTimeout(function () { g.dispatchEvent(new MouseEvent("click", { bubbles: true })); }, 350);
+  });
+})();
+</script>
+</body>
+</html>

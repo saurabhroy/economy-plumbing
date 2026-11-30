@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taxes, spending and debt · How the US Economy Works</title>
+<meta name="description" content="Where federal money comes from and where it goes, why deficits happen, what the $40 trillion national debt means, interest costs, the debt ceiling, fiscal multipliers, a simulator showing when debt becomes a problem, and how lobbying and regulatory capture shape the rules.">
+<meta property="og:title" content="Taxes, spending and debt">
+<meta property="og:description" content="Where federal money comes from and goes, why deficits happen, and when debt becomes a problem.">
+<meta property="og:site_name" content="How the US Economy Works">
+<meta property="og:image" content="https://saurabhroy.github.io/economy-plumbing/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="How the US economy works: a free, plain-English, interactive guide to money, banks, governments and global markets.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<script>try{var t=localStorage.getItem("hew-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body data-root="../" data-chapter="government">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><div class="topbar-in"><a class="brand" href="../index.html">How the US Economy Works</a><a class="tb-btn" href="../index.html#chapters">Chapters</a></div></header>
+<main id="main">
+<header class="chap-head">
+  <p class="kicker">Part 3 · Government · Chapter 8</p>
+  <h1>Taxes, spending and debt</h1>
+  <p class="dek">In fiscal 2026 the US government spent $7.4 trillion and collected $5.4 trillion. Here's where the money goes, how the gap is filled, what a $40 trillion debt really means, and when debt turns from manageable to dangerous.</p>
+  <p class="meta"></p>
+</header>
+<div class="chap-grid">
+<nav class="toc" aria-label="In this chapter"></nav>
+<article class="prose">
+
+<h2 id="fiscal-policy">Fiscal policy in one paragraph</h2>
+<p class="lead-in"><span class="g" data-g="fiscal-policy">Fiscal policy</span> is the government's decisions about taxes and spending. In the US, Congress writes the laws and the President signs or vetoes them; the Treasury carries them out. Fiscal policy shapes the economy in two ways: in the long run, through what the government provides and how it taxes; and in the short run, by adding to or subtracting from total spending. It's separate from <span class="g" data-g="monetary-policy">monetary policy</span>, which the independent Fed runs, though the two constantly interact.</p>
+
+<h2 id="the-budget">Where the money goes</h2>
+<div class="stats-grid">
+  <div class="stat"><span class="v">$7.4T</span><span class="l">Federal spending, fiscal 2026 (Oct 2025–Sep 2026)</span><span class="s">Up 6% from 2025</span></div>
+  <div class="stat"><span class="v">$5.4T</span><span class="l">Federal revenue</span><span class="s">Up 3%</span></div>
+  <div class="stat"><span class="v">$1.99T</span><span class="l">Deficit: about 6% of GDP</span><span class="s">$218B more than 2025</span></div>
+  <div class="stat"><span class="v">+11%</span><span class="l">Growth in net interest costs, the fastest-rising major item</span><span class="s">CBO</span></div>
+</div>
+<figure class="fig figbox">
+  <p class="chart-title">Federal spending by category, fiscal 2026</p>
+  <p class="chart-sub">Approximate share of $7.4 trillion.</p>
+  <div id="chOut"></div>
+  <figcaption>Source: CBO Monthly Budget Review and Treasury Monthly Treasury Statement, rounded. "Everything else" includes veterans, food assistance, refundable tax credits, federal retirement, education, transportation, science and all other agencies.</figcaption>
+</figure>
+<p>Three things jump out. First, most of the budget is <span class="g" data-g="mandatory-spending">mandatory spending</span> that runs automatically under existing law: <span class="g" data-g="social-security">Social Security</span>, Medicare, Medicaid and other benefits. Congress only votes each year on <span class="g" data-g="discretionary-spending">discretionary spending</span>, about a quarter of the total, and half of that is defense. Second, health care and retirement for an aging population dominate. Third, interest on the debt now costs more than the entire defense budget, which first happened in 2024.</p>
+
+<h2 id="revenue">Where the money comes from</h2>
+<ul>
+  <li><strong>Individual income taxes: about half.</strong> The federal income tax is <span class="g" data-g="progressive-tax">progressive</span>: rates rise from 10% to 37% on higher slices of income. The top 10% of earners pay roughly 70 to 75% of all federal income tax.</li>
+  <li><strong>Payroll taxes: about a third.</strong> 12.4% for Social Security (split between worker and employer, on wages up to an annual cap) plus 2.9% for Medicare. For most workers, payroll taxes are bigger than income taxes.</li>
+  <li><strong>Corporate income taxes: around 6%</strong> in 2026, down sharply from 2025.</li>
+  <li><strong>Everything else:</strong> customs duties (tariffs), excise taxes on things like gasoline and alcohol, estate taxes, and the Fed's profits when it has them.</li>
+</ul>
+<p>As a share of the economy, federal revenue has hovered around 17% of GDP for decades, while spending has crept up toward 23%. That persistent gap is the structural deficit.</p>
+
+<h2 id="deficits">Deficits and debt</h2>
+<p>The <span class="g" data-g="deficit">deficit</span> is the gap in a single year. The <span class="g" data-g="national-debt">national debt</span> is the total of all past deficits minus surpluses. The US last ran a surplus in 2001.</p>
+<div class="stats-grid">
+  <div class="stat"><span class="v">$40.58T</span><span class="l">Total federal debt, November 10, 2026</span><span class="s">Up $240B in a month</span></div>
+  <div class="stat"><span class="v">$32.8T</span><span class="l"><span class="g" data-g="debt-held-by-public">Debt held by the public</span>: owed to investors, the Fed and foreigners</span></div>
+  <div class="stat"><span class="v">$7.78T</span><span class="l"><span class="g" data-g="intragovernmental">Intragovernmental</span>: owed to trust funds like Social Security</span></div>
+  <div class="stat"><span class="v">~100%</span><span class="l">Debt held by the public as a share of GDP, near the 1946 record of 106%</span></div>
+</div>
+<p>Economists focus on debt held by the public, because that's what has to be financed in markets. The intragovernmental part is real (it represents promises to Social Security and other programs), but it's money the government owes itself.</p>
+<p>Ratio to GDP matters more than the dollar amount. A $40 trillion debt in a $31 trillion economy is a very different burden from $40 trillion in a $100 trillion economy. After World War II the US cut its debt ratio from 106% to about 25% by the 1970s, not by paying it off but by growing the economy faster than the debt, with help from inflation and financial rules that kept interest rates low.</p>
+
+<h2 id="interest">The interest problem</h2>
+<p>For most of the 2010s, rock-bottom interest rates made a growing debt cheap to carry. That changed when rates rose in 2022. As old low-rate debt matures, it's refinanced at today's higher rates. Net interest, more than $1 trillion a year and rising about 11% in 2026, now exceeds defense spending and rivals Medicare.</p>
+<div class="box example">
+<p class="bh">Worked example: why rates matter so much</p>
+<p>Debt held by the public is about $32.8 trillion. If the average interest rate on it rises by one percentage point, annual interest costs eventually rise by about <b>$328 billion</b>, more than the entire budget of most federal departments. That's why the gap between interest rates and growth is the key number in debt sustainability.</p>
+</div>
+
+<h2 id="sustainability">When does debt become a problem?</h2>
+<p>A government that borrows in its own currency doesn't have to pay off its debt; it can roll it over forever. The question is whether the debt <em>ratio</em> stabilizes or keeps rising. That depends on three numbers:</p>
+<ul>
+  <li><strong>r</strong>: the average interest rate on the debt.</li>
+  <li><strong>g</strong>: the growth rate of nominal GDP (real growth plus inflation).</li>
+  <li><strong>The <span class="g" data-g="primary-deficit">primary deficit</span></strong>: the deficit excluding interest.</li>
+</ul>
+<p>If <span class="g" data-g="r-g">r is below g</span>, the economy outgrows the interest, and the debt ratio can stabilize even with modest primary deficits. If r is above g, interest compounds faster than the economy grows, and the ratio rises even with a balanced primary budget. Try it.</p>
+<div class="widget" id="dsim">
+<p class="wh">Simulator</p>
+<p class="wt">Debt over the next 30 years</p>
+<p class="wd">Defaults are close to the US in 2026: debt about 100% of GDP, an average interest rate around 3.4%, nominal growth around 4%, and a primary deficit near 2.7% of GDP.</p>
+<div class="row">
+  <div><label for="dsD">Starting debt (% of GDP)</label><input type="number" id="dsD" value="100" step="5"></div>
+  <div><label for="dsR">Interest rate, r (%)</label><input type="number" id="dsR" value="3.4" step="0.1"></div>
+  <div><label for="dsG">Nominal growth, g (%)</label><input type="number" id="dsG" value="4.0" step="0.1"></div>
+  <div><label for="dsP">Primary deficit (% of GDP)</label><input type="number" id="dsP" value="2.7" step="0.1"><span class="hint">Negative = primary surplus</span></div>
+</div>
+<div id="dsChart"></div>
+<p class="result-line" id="dsTxt"></p>
+</div>
+<p>There's no known tipping point. Japan's government debt is above 200% of GDP and it still borrows cheaply, largely from its own citizens and central bank. Greece hit a crisis around 130% in 2010, because it borrowed in euros, a currency it couldn't create. For the US, the realistic risk isn't a sudden default but a slow squeeze: rising interest costs crowding out other spending, higher borrowing costs for everyone, and less room to respond to the next crisis.</p>
+
+<h2 id="multiplier">Can spending boost the economy?</h2>
+<p>In a recession, government spending and tax cuts can support demand. How much each dollar adds to GDP is the <span class="g" data-g="fiscal-multiplier">fiscal multiplier</span>. Estimates vary widely, from below 0.5 to above 2, depending on conditions:</p>
+<ul>
+  <li><strong>Bigger in recessions</strong>, when there are idle workers and factories, and especially when the Fed has cut rates to zero and won't offset the stimulus.</li>
+  <li><strong>Smaller at full employment</strong>, when extra spending mostly raises prices or pushes up interest rates and <span class="g" data-g="crowding-out">crowds out</span> private investment.</li>
+  <li><strong>Bigger when the money goes to people who spend most of what they get</strong>, such as the newly unemployed, than when it goes to households that save more of each extra dollar, which tend to have higher incomes.</li>
+</ul>
+<p>That's the short-run effect on demand. Supply-side economists stress a separate, long-run one: lower tax rates on work and investment can raise output by strengthening the incentive to work, save and build. Economists disagree about how large that effect is.</p>
+<p><span class="g" data-g="automatic-stabilizers">Automatic stabilizers</span> work without anyone voting: in a downturn, income tax receipts fall and unemployment and food assistance rise, cushioning spending. They're one reason recessions since World War II have been milder than before.</p>
+<div class="box world">
+<p class="bh">Case study: the pandemic response</p>
+<p>In 2020–21 Congress passed about $5 trillion of relief: stimulus checks, expanded unemployment benefits, small-business loans and aid to states. The deficit hit about 15% of GDP in 2020, the highest since World War II. It prevented a depression: unemployment, which spiked to 14.8% in April 2020, fell below 4% by early 2022. But combined with supply shortages and near-zero rates, the surge in demand also helped push inflation to 9.1% in June 2022. Most economists now think the policy was right in direction and too large in its final stages.</p>
+</div>
+
+<h2 id="debt-ceiling">The debt ceiling</h2>
+<p>The US is one of very few countries with a <span class="g" data-g="debt-ceiling">debt ceiling</span>: a legal cap on borrowing, separate from the budget. Congress approves spending and taxes, which determine the deficit, then must separately authorize the borrowing to pay for them. When the Treasury hits the limit, it uses "extraordinary measures" (accounting maneuvers) to keep paying bills for a few months. If Congress still didn't act, the Treasury would run out of cash and could miss payments, including on Treasury bonds, something the US has never done.</p>
+<p>Standoffs in 2011 and 2023 rattled markets; the 2011 one led S&amp;P to strip the US of its AAA rating. In July 2025 Congress raised the limit by $5 trillion, to about $41.1 trillion. With the debt at $40.58 trillion in November 2026 and rising, the limit is likely to come back into play in 2027.</p>
+
+<h2 id="entitlements">The long-run challenge: aging</h2>
+<p>The biggest long-term pressure isn't any one year's deficit; it's demography. In 1960 there were about five workers paying into Social Security for every beneficiary; by 2025 there were fewer than three. Health care costs per person keep rising faster than the economy. Social Security's trustees have projected that its main trust fund will run out in the early-to-mid 2030s. At that point, incoming payroll taxes would still cover roughly three-quarters of promised benefits; closing the gap requires higher taxes, lower benefits, or more borrowing. Every option is politically painful, which is why it keeps being postponed.</p>
+
+<h2 id="capture">Who writes the rules: lobbying and regulatory capture</h2>
+<p>Government doesn't just tax and spend. It also writes rules: who may drill offshore, how much capital a bank must hold, how a new airplane is certified, who needs a license to cut hair. Those rules can be worth billions to the industries they cover, so industries work hard to shape them. Companies, trade groups and unions spent more than $5 billion on federal lobbying in 2025, a record, according to OpenSecrets, which tracks the public disclosures.</p>
+<p>When a regulator ends up serving the industry it oversees rather than the public, economists call it <span class="g" data-g="regulatory-capture">regulatory capture</span>. The idea is most closely tied to George Stigler, an economist at the University of Chicago, who argued in 1971 that "as a rule, regulation is acquired by the industry and is designed and operated primarily for its benefit." He won the Nobel Prize in 1982. The reasons are structural rather than sinister. A rule's benefits are concentrated on a few firms, which pay close attention, while its costs are spread thinly over millions of people who don't. Regulators depend on the industry for information and expertise, and many come from it or later go to work for it: the "revolving door."</p>
+<h3>Documented cases</h3>
+<ul>
+  <li><strong>Airlines and trucking.</strong> From 1938 to the late 1970s the Civil Aeronautics Board set airline fares and decided which airlines could fly which routes, and the Interstate Commerce Commission did much the same for trucking. Economists across the spectrum concluded that both mainly shielded established companies from competition. Deregulation in 1978 and 1980 passed with support from both parties and was followed by lower prices; both agencies were later abolished.</li>
+  <li><strong>Offshore drilling.</strong> In 2008 the Interior Department's inspector general found that staff at the Minerals Management Service, which both collected oil royalties and policed drilling, had accepted gifts from the oil companies they dealt with and had improper personal relationships with industry employees. A 2010 report found Gulf of Mexico inspectors had accepted gifts from companies they inspected. Weeks after the Deepwater Horizon rig exploded in April 2010, killing 11 workers and causing the largest marine oil spill in US history, the agency was broken up.</li>
+  <li><strong>Banks shopping for a regulator.</strong> Before 2008 a lender could choose its supervisor by choosing its charter. The Office of Thrift Supervision, funded by fees from the firms it oversaw, had a reputation as the lightest touch. Countrywide, the biggest mortgage lender, switched to OTS supervision in 2007. OTS also supervised AIG's parent company, whose derivatives unit nearly collapsed the system. The Dodd-Frank Act abolished the agency in 2011.</li>
+  <li><strong>Aircraft certification.</strong> The Federal Aviation Administration lets employees of aircraft makers do much of the safety certification work on its behalf. After the two Boeing 737 MAX crashes, which killed 346 people, a 2019 review by the FAA, NASA and nine foreign aviation regulators found that the FAA had too little awareness of the flight-control system involved to assess it independently, partly because so much of the work had been delegated. Congress tightened the rules in 2020 with support from both parties.</li>
+  <li><strong>Occupational licenses.</strong> About 1 in 20 US workers needed a government license to do their job in the 1950s; in 2025 it was about 1 in 5. Many licenses protect the public. Others, critics across the spectrum argue, mainly keep newcomers out and prices up, and the push for them often comes from people already in the trade.</li>
+</ul>
+<p>The <a href="interest-rates.html#credit">credit rating agencies</a>, paid by the companies whose bonds they grade, are another example of the same pull; the <a href="crises.html">Financial crises</a> chapter shows how it played out in 2008.</p>
+<h3>What to do about it</h3>
+<p>Here economists divide. Followers of Stigler and the "public choice" school, which studies how self-interest shapes government, conclude that the best defense is fewer and simpler rules, more competition, and rules that expire unless renewed. Others conclude that regulators need more money, better pay, independence, and limits on the revolving door, plus stronger disclosure of lobbying. Some researchers, such as Daniel Carpenter and David Moss in <i>Preventing Regulatory Capture</i> (2013), warn that "capture" is often claimed loosely, and that it is real but can be prevented. Most agree on one thing: rules that look technical are often where the biggest economic stakes are.</p>
+
+<h2 id="debates">The big debates</h2>
+<ul>
+  <li><strong>Is the debt a crisis?</strong> Deficit hawks warn of rising interest costs, eventual inflation or a loss of market confidence. Others note that the US borrows in its own currency, at rates investors still accept, and that some borrowing for investment pays for itself.</li>
+  <li><strong><span class="g" data-g="mmt">Modern monetary theory</span></strong> argues that a currency-issuing government can't run out of money and should judge spending by its effect on inflation, not by deficits. Critics, including most mainstream economists, respond that MMT underplays how hard it is to raise taxes or cut spending quickly once inflation starts, which is exactly what 2021–22 tested.</li>
+  <li><strong>Taxes or spending?</strong> Closing the structural gap by raising revenue, cutting spending, or both is the central political argument in Washington, and economics can lay out trade-offs but can't settle the values.</li>
+</ul>
+
+<div class="box myth">
+<p class="bh">Myth vs fact</p>
+<p class="claim">"The national debt is just like a family's credit card debt."</p>
+<p>Some lessons carry over: borrowing has to be paid for, and interest compounds. But the differences are big. The US government borrows in a currency it issues, never has to fully repay (it rolls debt over), has an indefinite lifespan, and collects taxes from an economy that grows. Most of its debt is owed to Americans. A better comparison is a company that keeps borrowing to grow: the question isn't the debt's size but whether income grows faster than interest.</p>
+</div>
+
+<div class="box myth">
+<p class="bh">Myth vs fact</p>
+<p class="claim">"Foreign aid is a big part of the budget."</p>
+<p>Polls regularly find Americans think foreign aid is around a quarter of federal spending. It's about 1%. The budget is dominated by Social Security, health care, defense and interest.</p>
+</div>
+
+<div class="box key">
+<p class="bh">Key takeaways</p>
+<ul>
+  <li>The federal government spent $7.4 trillion and collected $5.4 trillion in fiscal 2026; the $1.99 trillion gap is borrowed.</li>
+  <li>Social Security, health programs and interest dominate spending; income and payroll taxes provide most revenue.</li>
+  <li>The debt is $40.58 trillion in total, $32.8 trillion of it held by the public, about 100% of GDP.</li>
+  <li>Whether debt is sustainable depends on the interest rate versus nominal growth, and on the primary deficit.</li>
+  <li>Stimulus works best in deep recessions; at full employment it mostly adds inflation or crowds out investment.</li>
+  <li>The debt ceiling is a self-imposed borrowing cap that creates periodic standoffs; aging is the biggest long-run pressure.</li>
+  <li>Rules can be worth billions to the industries they cover. When a regulator ends up serving the industry instead of the public, that's regulatory capture, documented in cases from airlines to offshore drilling to aircraft safety.</li>
+</ul>
+</div>
+
+<div class="quiz" data-title="Taxes, spending and debt">
+<script type="application/json">
+[
+{"q":"What's the difference between the deficit and the debt?","o":["They're the same thing","The deficit is one year's shortfall; the debt is the accumulated total","The debt is only what foreigners hold","The deficit includes Social Security; the debt doesn't"],"a":1,"w":"Each year's deficit adds to the stock of debt."},
+{"q":"Which costs the federal government more in 2026?","o":["Foreign aid","Net interest on the debt","Both are about 1% of spending","NASA"],"a":1,"w":"Net interest is over $1 trillion, more than defense. Foreign aid is about 1% of spending."},
+{"q":"Interest rate on the debt 5%, nominal growth 3%, balanced primary budget. What happens to debt/GDP?","o":["It falls","It stays constant","It rises","It goes to zero"],"a":2,"w":"When r > g, interest compounds faster than the economy grows, so the ratio rises even without a primary deficit."},
+{"q":"When is the fiscal multiplier likely to be largest?","o":["At full employment","In a deep recession with interest rates near zero","When inflation is high","When the Fed is raising rates"],"a":1,"w":"With idle resources and no offsetting rate hikes, extra spending raises output most."},
+{"q":"Why, according to George Stigler, do industries so often shape the rules that govern them?","o":["Regulators are usually corrupt","A rule's benefits are concentrated on a few firms that pay close attention, while its costs are spread thinly over the public","The Constitution requires industry approval","Consumers prefer less regulation"],"a":1,"w":"Concentrated benefits and dispersed costs give industries far more reason to lobby than the public has to resist. Corruption is the exception, not the mechanism."}
+]
+</script>
+</div>
+
+<div class="box deeper">
+<p class="bh">Go deeper: sources and reading</p>
+<ul>
+  <li>Congressional Budget Office, <a href="https://www.cbo.gov/publication/61986">Monthly Budget Review: Summary for Fiscal Year 2026</a> (November 2026) and <i>The Budget and Economic Outlook</i>.</li>
+  <li>US Treasury, <a href="https://fiscaldata.treasury.gov/">Fiscal Data</a>: Debt to the Penny and Monthly Treasury Statement.</li>
+  <li>Social Security Board of Trustees, <a href="https://www.ssa.gov/oact/tr/">Annual Report</a>.</li>
+  <li>Olivier Blanchard, "Public Debt and Low Interest Rates," AEA Presidential Address (2019), on r versus g.</li>
+  <li>Carmen Reinhart and Kenneth Rogoff, <i>This Time Is Different</i> (2009).</li>
+  <li>Stephanie Kelton, <i>The Deficit Myth</i> (2020), for the MMT view; Jason Furman and Lawrence Summers, "A Reconsideration of Fiscal Policy in the Era of Low Interest Rates" (2020).</li>
+  <li>Committee for a Responsible Federal Budget, <a href="https://www.crfb.org/">analysis and debt trackers</a>.</li>
+  <li>George Stigler, "The Theory of Economic Regulation," <i>Bell Journal of Economics and Management Science</i> (1971); Daniel Carpenter and David Moss, eds., <i>Preventing Regulatory Capture</i> (2013).</li>
+  <li>US Department of the Interior, Office of Inspector General, reports on the Minerals Management Service (2008 and 2010); Financial Crisis Inquiry Commission, <a href="https://www.govinfo.gov/app/details/GPO-FCIC">Final Report</a> (2011), on the Office of Thrift Supervision, Countrywide and AIG.</li>
+  <li>Joint Authorities Technical Review, <i>Boeing 737 MAX Flight Control System: Observations, Findings, and Recommendations</i> (October 2019).</li>
+  <li><a href="https://www.opensecrets.org/federal-lobbying">OpenSecrets lobbying data</a>; Bureau of Labor Statistics, <a href="https://www.bls.gov/cps/certifications-and-licenses.htm">certification and licensing data</a> (2025); Morris Kleiner and Alan Krueger, "Analyzing the Extent and Influence of Occupational Licensing on the Labor Market," <i>Journal of Labor Economics</i> (2013).</li>
+</ul>
+</div>
+
+</article>
+</div>
+</main>
+<footer class="site-foot"></footer>
+<script src="../assets/icons.js"></script>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/sections.js"></script>
+<script src="../assets/site.js"></script>
+<script src="../assets/charts.js"></script>
+<script>
+(function () {
+  "use strict";
+  function $(id) { return document.getElementById(id); }
+  HEWChart.bars($("chOut"), {
+    aria: "Federal spending by category, fiscal 2026", labelW: 210,
+    fmt: function (v) { return "~" + v + "% (~$" + (v * 0.074).toFixed(1) + "T)"; }, valueW: 130,
+    items: [
+      { label: "Social Security", v: 22 }, { label: "Medicare", v: 15 }, { label: "Net interest", v: 15 },
+      { label: "Defense", v: 12 }, { label: "Medicaid", v: 9 }, { label: "Everything else", v: 27, color: "var(--slate)" }
+    ]
+  });
+  function sim() {
+    var d = parseFloat($("dsD").value) || 0, r = (parseFloat($("dsR").value) || 0) / 100, g = (parseFloat($("dsG").value) || 0) / 100, p = parseFloat($("dsP").value) || 0;
+    var pts = [[2026, d]], x = d, interest = [[2026, d * r]];
+    for (var y = 2027; y <= 2056; y++) { x = x * (1 + r) / (1 + g) + p; pts.push([y, x]); interest.push([y, x * r]); }
+    var hi = Math.max.apply(null, pts.map(function (q) { return q[1]; }));
+    HEWChart.line($("dsChart"), {
+      aria: "Projected debt to GDP ratio", h: 260,
+      series: [{ name: "Debt/GDP", color: "var(--seal)", data: pts, area: true }],
+      x: { min: 2026, max: 2056, ticks: [2026, 2036, 2046, 2056] },
+      y: { min: 0, max: Math.max(150, Math.ceil(hi / 50) * 50), fmt: function (v) { return Math.round(v) + "%"; } },
+      tipX: String, tipFmt: function (v) { return v.toFixed(0) + "% of GDP"; }, xName: "Year", tableRows: 16
+    });
+    var end = pts[pts.length - 1][1], intEnd = end * r;
+    var t = "After 30 years, debt would be <b>" + end.toFixed(0) + "% of GDP</b>, with interest costs around " + intEnd.toFixed(1) + "% of GDP. ";
+    if (r < g) {
+      var star = p * (1 + g) / (g - r), keep = (g - r) / (1 + g) * d;
+      t += "Because r is below g, the economy outgrows the interest, and in the very long run the ratio settles " + (p > 0 ? "toward about " + star.toFixed(0) + "% of GDP, " + (star > d + 0.5 ? "rising from today's level." : star < d - 0.5 ? "falling from today's level." : "close to today's level.") : p < 0 ? "below zero: a primary surplus pays the debt off entirely." : "toward zero, since there's no primary deficit adding to it.") +
+        " Holding debt at today's " + d.toFixed(0) + "% would take a primary deficit of about " + keep.toFixed(1) + "% of GDP" + (p > keep ? ", smaller than the " + p.toFixed(1) + "% assumed here." : ".");
+    } else if (r > g) {
+      t += "Because r is above g, the debt ratio keeps rising unless the government runs a primary <i>surplus</i> of at least " + ((r - g) / (1 + g) * d).toFixed(1) + "% of GDP. This is the dangerous case.";
+    } else t += "With r equal to g, the ratio grows exactly by the primary deficit each year.";
+    $("dsTxt").innerHTML = t;
+  }
+  ["dsD", "dsR", "dsG", "dsP"].forEach(function (id) { $(id).addEventListener("input", sim); }); sim();
+})();
+</script>
+</body>
+</html>

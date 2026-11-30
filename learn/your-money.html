@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What it means for your money · How the US Economy Works</title>
+<meta name="description" content="How interest rates, inflation, recessions and the dollar show up in your own budget: mortgage and credit card calculators, real returns on savings, investing basics, and preparing for a downturn. Educational, not financial advice.">
+<meta property="og:title" content="What it means for your money">
+<meta property="og:description" content="Mortgages, savings, credit cards, inflation and the dollar: how the big machine shows up in your budget.">
+<meta property="og:site_name" content="How the US Economy Works">
+<meta property="og:image" content="https://saurabhroy.github.io/economy-plumbing/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="How the US economy works: a free, plain-English, interactive guide to money, banks, governments and global markets.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<script>try{var t=localStorage.getItem("hew-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body data-root="../" data-chapter="your-money">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><div class="topbar-in"><a class="brand" href="../index.html">How the US Economy Works</a><a class="tb-btn" href="../index.html#chapters">Chapters</a></div></header>
+<main id="main">
+<header class="chap-head">
+  <p class="kicker">Part 7 · You · Chapter 21</p>
+  <h1>What it means for your money</h1>
+  <p class="dek">The Fed, inflation, bond markets and the dollar can feel abstract. They aren't. They decide what your mortgage costs, what your savings earn, how fast your credit card balance grows and what your vacation costs. Here's how to read the big machine from your kitchen table.</p>
+  <p class="meta"></p>
+</header>
+<div class="chap-grid">
+<nav class="toc" aria-label="In this chapter"></nav>
+<article class="prose">
+
+<div class="box now">
+<p class="bh">Not financial advice</p>
+<p>This chapter explains how economic forces affect household finances, with calculators to explore the math. It doesn't know your situation and isn't personal advice. For big decisions, consider a fee-only fiduciary adviser.</p>
+</div>
+
+<h2 id="rates-reach-you">How interest rates reach you</h2>
+<p class="lead-in">When the Fed moves its rate, some prices you pay change within days and others barely move. It depends on what each loan or account is priced off:</p>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th>What you have</th><th>Priced off</th><th>When the Fed moves</th></tr></thead>
+<tbody>
+<tr><th>Credit card</th><td><span class="g" data-g="prime-rate">Prime rate</span> + a margin</td><td>Changes within a billing cycle or two</td></tr>
+<tr><th>Home equity line, adjustable loans</th><td>Prime or SOFR + margin</td><td>Changes at the next reset</td></tr>
+<tr><th>30-year fixed mortgage</th><td>Roughly the 10-year Treasury yield + a spread</td><td>Moves with long-term bond yields, which may move before, after or even opposite to the Fed</td></tr>
+<tr><th>Car loan</th><td>2–5 year rates + credit risk</td><td>New loans change fairly quickly; existing fixed loans don't</td></tr>
+<tr><th>High-yield savings, money market funds</th><td>Fed's policy rate, T-bill yields</td><td>Follow within weeks; big banks' standard savings rates often lag far behind</td></tr>
+<tr><th>CDs and Treasury bills</th><td>Market rates when you buy</td><td>Locked in until maturity</td></tr>
+</tbody>
+</table>
+</div>
+<p>That's why in late 2026 mortgages stayed expensive even though the Fed's rate was below 4%: the 10-year Treasury yield had climbed above 5% on inflation and deficit worries. See <a href="interest-rates.html">Interest rates and bonds</a>.</p>
+
+<h2 id="mortgage">Mortgages</h2>
+<p>A fixed-rate mortgage is paid off through <span class="g" data-g="amortization">amortization</span>: equal monthly payments that are mostly interest at first and mostly <span class="g" data-g="principal">principal</span> by the end. The 30-year fixed-rate mortgage is unusual worldwide; it exists in the US largely because Fannie Mae and Freddie Mac buy and guarantee such loans, letting banks offload the interest-rate risk to bond investors.</p>
+<div class="widget" id="mtg">
+<p class="wh">Calculator</p>
+<p class="wt">What a mortgage really costs</p>
+<div class="row">
+  <div><label for="mgP">Loan amount ($)</label><input type="number" id="mgP" value="400000" step="10000"></div>
+  <div><label for="mgR">Interest rate (%)</label><input type="number" id="mgR" value="6.75" step="0.125"></div>
+  <div><label for="mgY">Term (years)</label><select id="mgY"><option value="30" selected>30</option><option value="20">20</option><option value="15">15</option></select></div>
+</div>
+<div class="readouts"><div>Monthly payment<span class="o" id="mgM">–</span></div><div>Total interest<span class="o" id="mgI">–</span></div><div class="right">If the rate were 1 point lower<span class="o" id="mgL">–</span></div></div>
+<div id="mgChart" style="margin-top:12px"></div>
+<p class="note">Principal and interest only; property taxes and insurance come on top. Default rate is illustrative.</p>
+</div>
+<p>Two things the calculator makes clear: a one-point difference in rates changes a monthly payment by hundreds of dollars, which is why rate hikes cool housing so effectively; and over 30 years you can easily pay more in interest than you borrowed. Locked-in low rates also explain why so few homeowners sold after 2022: moving would have meant swapping a 3% mortgage for a 7% one, which froze the housing market.</p>
+
+<h2 id="credit-cards">Credit card debt</h2>
+<p>Credit cards are the most expensive common debt: average interest rates have run above 20% in recent years. Because the rate is variable and tied to prime, every Fed hike raises it almost immediately. Interest compounds monthly, and minimum payments are designed to keep you paying for a very long time.</p>
+<div class="widget" id="cc">
+<p class="wh">Calculator</p>
+<p class="wt">How long to pay off a card?</p>
+<div class="row">
+  <div><label for="ccB">Balance ($)</label><input type="number" id="ccB" value="6000" step="250"></div>
+  <div><label for="ccR">APR (%)</label><input type="number" id="ccR" value="22" step="0.5"></div>
+  <div><label for="ccP">Monthly payment ($)</label><input type="number" id="ccP" value="150" step="10"></div>
+</div>
+<div class="readouts"><div>Time to pay off<span class="o" id="ccT">–</span></div><div class="right">Total interest<span class="o" id="ccI">–</span></div></div>
+<p class="result-line" id="ccTxt"></p>
+</div>
+
+<h2 id="savings">Savings and inflation</h2>
+<p>What matters for savers is the <span class="g" data-g="real-rate">real return</span>: interest minus inflation. In the 2010s, savings accounts paid almost nothing while inflation ran around 2%, so cash slowly lost value. In 2022, with inflation at 8%, even a 2% account lost 6% of its purchasing power. With the Fed's rate near 4% in 2026, competitive savings accounts, money market funds and Treasury bills pay around that, roughly matching inflation.</p>
+<div class="widget" id="sav">
+<p class="wh">Calculator</p>
+<p class="wt">Is your cash keeping up?</p>
+<div class="row">
+  <div><label for="svA">Savings ($)</label><input type="number" id="svA" value="20000" step="1000"></div>
+  <div><label for="svR">Interest rate earned (%)</label><input type="number" id="svR" value="0.5" step="0.25"><span class="hint">Many big banks still pay under 1%</span></div>
+  <div><label for="svI">Inflation (%)</label><input type="number" id="svI" value="3.7" step="0.1"></div>
+  <div><label for="svY">Years</label><input type="number" id="svY" value="5" step="1"></div>
+</div>
+<div class="readouts"><div>Real return per year<span class="o" id="svRR">–</span></div><div class="right">Purchasing power after<span class="o" id="svPP">–</span></div></div>
+<p class="result-line" id="svTxt"></p>
+</div>
+<p>Tools that protect savings from inflation include <span class="g" data-g="tips">TIPS</span> and Series I savings bonds from the Treasury, whose returns rise with the CPI. Interest on Treasuries is exempt from state and local income tax. Always compare the <span class="g" data-g="apy">APY</span> (which includes compounding) across accounts.</p>
+
+<h2 id="investing">Investing basics</h2>
+<p>Over long periods, stocks have beaten bonds, and bonds have beaten cash, at the cost of much bigger swings (see <a href="stocks.html">Stocks and the stock market</a>). Principles most economists and financial planners agree on:</p>
+<ul>
+  <li><strong>Start early.</strong> Compounding does most of the work over decades.</li>
+  <li><strong>Take free money.</strong> An employer match in a <span class="g" data-g="401k">401(k)</span> is an instant, risk-free return.</li>
+  <li><strong><span class="g" data-g="diversification">Diversify</span>.</strong> Owning thousands of companies through low-cost index funds avoids betting everything on a few.</li>
+  <li><strong>Watch costs.</strong> A 1% annual fee can consume a quarter or more of your final savings over a working life.</li>
+  <li><strong>Match risk to time.</strong> Money you need within a few years doesn't belong in stocks.</li>
+  <li><strong>Don't try to time the market.</strong> Some of the best days come right after the worst ones; missing them is costly.</li>
+</ul>
+
+<h2 id="recession-ready">Preparing for a downturn</h2>
+<p>Recessions arrive with little warning (see <a href="cycles.html">Booms and recessions</a>). The standard household playbook:</p>
+<ul>
+  <li><strong>An <span class="g" data-g="emergency-fund">emergency fund</span></strong> of three to six months of essential expenses, in safe, accessible accounts.</li>
+  <li><strong>Pay down variable-rate, high-interest debt</strong>, especially credit cards.</li>
+  <li><strong>Keep skills and networks current</strong>, since layoffs rise in recessions.</li>
+  <li><strong>Know your safety nets</strong>: unemployment insurance, health coverage options, and your employer's severance policies.</li>
+  <li><strong>Don't panic-sell investments</strong> you won't need for years; selling at the bottom locks in losses.</li>
+</ul>
+
+<h2 id="the-dollar-and-you">The dollar and you</h2>
+<p>A strong dollar makes foreign vacations and imported goods cheaper and US-made exports harder to sell abroad; a weak dollar does the reverse. If you travel, avoid airport exchange kiosks and cards with foreign transaction fees, and when a card terminal abroad offers to charge you "in dollars," say no: that dynamic currency conversion usually comes with a poor rate. The <a href="currency-markets.html#reading-a-quote">currency calculator</a> shows how much the channel you use matters.</p>
+
+<h2 id="credit-score">Your credit score</h2>
+<p>Lenders use your <span class="g" data-g="credit-score">credit score</span> to set your interest rate. The difference between a good and a fair score can mean a mortgage rate a point or more higher, tens of thousands of dollars over the loan. Scores reward paying on time, using a small share of available credit, and a long history. You can get free credit reports from each of the three bureaus at AnnualCreditReport.com.</p>
+
+<div class="box myth">
+<p class="bh">Myth vs fact</p>
+<p class="claim">"When the Fed cuts rates, mortgage rates fall right away."</p>
+<p>Mortgage rates follow long-term Treasury yields, which reflect expectations for inflation and the Fed's path over many years. Markets often price in cuts before they happen, and if investors worry about inflation or deficits, long rates can even rise as the Fed cuts, as they did in late 2024.</p>
+</div>
+
+<div class="box key">
+<p class="bh">Key takeaways</p>
+<ul>
+  <li>Variable-rate debts like credit cards move with the Fed; fixed mortgages follow long-term Treasury yields.</li>
+  <li>A one-point rate change moves a typical mortgage payment by hundreds of dollars a month.</li>
+  <li>Credit card debt at 20%+ compounds fast; minimum payments stretch it out for years.</li>
+  <li>Judge savings by real returns; inflation quietly taxes cash.</li>
+  <li>Start early, diversify cheaply, keep an emergency fund, and avoid selling in a panic.</li>
+</ul>
+</div>
+
+<div class="quiz" data-title="What it means for your money">
+<script type="application/json">
+[
+{"q":"Which of these changes fastest after a Fed rate hike?","o":["An existing 30-year fixed mortgage","Your credit card APR","A 5-year CD you already own","A Treasury bond you already own"],"a":1,"w":"Card rates are variable and tied to prime, which moves with the Fed's rate."},
+{"q":"Your savings earn 1% and inflation is 4%. Your real return is roughly...","o":["5%","4%","1%","−3%"],"a":3,"w":"1% − 4% = −3%: your money buys about 3% less each year."},
+{"q":"Mortgage rates are most closely tied to...","o":["The fed funds rate","The 10-year Treasury yield","The stock market","The prime rate"],"a":1,"w":"30-year mortgages are priced off long-term bond yields, roughly the 10-year Treasury plus a spread."},
+{"q":"A card terminal abroad offers to charge you in dollars instead of local currency. Usually you should...","o":["Accept: it's always cheaper","Decline and pay in the local currency","Pay in cash only","Ask for euros"],"a":1,"w":"Dynamic currency conversion typically uses an unfavorable rate; let your card network convert instead."}
+]
+</script>
+</div>
+
+<div class="box deeper">
+<p class="bh">Go deeper: sources and reading</p>
+<ul>
+  <li>Consumer Financial Protection Bureau, <a href="https://www.consumerfinance.gov/">guides on mortgages, credit cards and credit reports</a>.</li>
+  <li>Freddie Mac, <a href="https://www.freddiemac.com/pmms">Primary Mortgage Market Survey</a>; Federal Reserve <a href="https://www.federalreserve.gov/releases/g19/current/">G.19 Consumer Credit</a> (card interest rates).</li>
+  <li>TreasuryDirect, <a href="https://www.treasurydirect.gov/savings-bonds/i-bonds/">I bonds</a>; FINRA, <a href="https://www.finra.org/investors">investor education</a>.</li>
+  <li>Morgan Housel, <i>The Psychology of Money</i> (2020); William Bernstein, <i>The Four Pillars of Investing</i>.</li>
+  <li>AnnualCreditReport.com, the official site for free credit reports.</li>
+</ul>
+</div>
+
+</article>
+</div>
+</main>
+<footer class="site-foot"></footer>
+<script src="../assets/icons.js"></script>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/sections.js"></script>
+<script src="../assets/site.js"></script>
+<script src="../assets/charts.js"></script>
+<script>
+(function () {
+  "use strict";
+  function $(id) { return document.getElementById(id); }
+  function pmt(P, r, n) { var m = r / 12; return m === 0 ? P / n : P * m / (1 - Math.pow(1 + m, -n)); }
+  function mtg() {
+    var P = Math.max(0, parseFloat($("mgP").value) || 0), r = (parseFloat($("mgR").value) || 0) / 100, y = +$("mgY").value, n = y * 12;
+    var p = pmt(P, r, n), lo = pmt(P, Math.max(0, r - 0.01), n);
+    $("mgM").textContent = HEW.usd(p); $("mgI").textContent = HEW.usd(p * n - P); $("mgL").textContent = HEW.usd(lo) + "/mo";
+    var bal = P, ints = [[0, 0]], prins = [[0, 0]], ci = 0, cp = 0;
+    for (var m = 1; m <= n; m++) { var i = bal * r / 12, pr = p - i; bal -= pr; ci += i; cp += pr; if (m % 12 === 0) { ints.push([m / 12, ci]); prins.push([m / 12, cp]); } }
+    HEWChart.line($("mgChart"), {
+      aria: "Cumulative interest and principal paid", h: 240,
+      series: [{ name: "Interest paid", color: "var(--s2)", data: ints }, { name: "Principal paid", color: "var(--s1)", data: prins }],
+      x: { min: 0, max: y }, y: { min: 0, fmt: function (v) { return "$" + Math.round(v / 1000) + "k"; } },
+      tipX: function (v) { return "Year " + v; }, tipFmt: function (v) { return HEW.usd(v); }, xName: "Year", tableRows: 31
+    });
+  }
+  ["mgP", "mgR", "mgY"].forEach(function (id) { $(id).addEventListener("input", mtg); }); mtg();
+  function cc() {
+    var B = Math.max(0, parseFloat($("ccB").value) || 0), r = (parseFloat($("ccR").value) || 0) / 100 / 12, P = Math.max(0, parseFloat($("ccP").value) || 0);
+    var bal = B, m = 0, ti = 0;
+    if (P <= B * r) { $("ccT").textContent = "Never"; $("ccI").textContent = "∞"; $("ccTxt").innerHTML = "Your payment doesn't even cover the monthly interest of " + HEW.usd(B * r, 2) + ", so the balance grows forever."; return; }
+    while (bal > 0 && m < 1200) { var i = bal * r; ti += i; bal = bal + i - P; m++; }
+    $("ccT").textContent = m >= 12 ? Math.floor(m / 12) + " yr " + (m % 12) + " mo" : m + " months";
+    $("ccI").textContent = HEW.usd(ti);
+    var P2 = P * 2, bal2 = B, m2 = 0, ti2 = 0; while (bal2 > 0 && m2 < 1200) { var i2 = bal2 * r; ti2 += i2; bal2 = bal2 + i2 - P2; m2++; }
+    $("ccTxt").innerHTML = "You'd pay " + HEW.usd(ti) + " in interest on a " + HEW.usd(B) + " balance. Doubling the payment to " + HEW.usd(P2) + " would clear it in " + m2 + " months and cost " + HEW.usd(ti2) + " in interest, saving " + HEW.usd(ti - ti2) + ".";
+  }
+  ["ccB", "ccR", "ccP"].forEach(function (id) { $(id).addEventListener("input", cc); }); cc();
+  function sav() {
+    var A = parseFloat($("svA").value) || 0, r = (parseFloat($("svR").value) || 0) / 100, inf = (parseFloat($("svI").value) || 0) / 100, y = Math.max(1, parseInt($("svY").value, 10) || 1);
+    var real = (1 + r) / (1 + inf) - 1, pp = A * Math.pow(1 + real, y);
+    $("svRR").textContent = HEW.pct(real * 100); $("svRR").style.color = real < 0 ? "var(--seal)" : "var(--note)";
+    $("svPP").textContent = HEW.usd(pp);
+    $("svTxt").innerHTML = "After " + y + " years your account shows " + HEW.usd(A * Math.pow(1 + r, y)) + ", but in today's dollars it buys what " + HEW.usd(pp) + " buys now: " + (real < 0 ? "a real loss of " + HEW.usd(A - pp) + "." : "a real gain of " + HEW.usd(pp - A) + ".");
+  }
+  ["svA", "svR", "svI", "svY"].forEach(function (id) { $(id).addEventListener("input", sav); }); sav();
+})();
+</script>
+</body>
+</html>

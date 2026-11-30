@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How currency markets work · How the US Economy Works</title>
+<meta name="description" content="The $9.6-trillion-a-day foreign exchange market explained: how quotes work, who trades, spot, forwards and swaps, what moves exchange rates, carry trades, pegs, the impossible trinity and famous currency crises. With calculators.">
+<meta property="og:title" content="How currency markets work">
+<meta property="og:description" content="The $9.6-trillion-a-day market, explained with calculators and real crises.">
+<meta property="og:site_name" content="How the US Economy Works">
+<meta property="og:image" content="https://saurabhroy.github.io/economy-plumbing/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="How the US economy works: a free, plain-English, interactive guide to money, banks, governments and global markets.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<script>try{var t=localStorage.getItem("hew-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body data-root="../" data-chapter="currency-markets">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><div class="topbar-in"><a class="brand" href="../index.html">How the US Economy Works</a><a class="tb-btn" href="../index.html#chapters">Chapters</a></div></header>
+<main id="main">
+<header class="chap-head">
+  <p class="kicker">Part 4 · The global economy · Chapter 11</p>
+  <h1>How currency markets work</h1>
+  <p class="dek">Every day, $9.6 trillion of one currency is swapped for another, more than every stock market on Earth combined. Here's how a quote works, who's trading, what makes exchange rates move, and why currencies sometimes collapse overnight.</p>
+  <p class="meta"></p>
+</header>
+<div class="chap-grid">
+<nav class="toc" aria-label="In this chapter"></nav>
+<article class="prose">
+
+<h2 id="you-already-use-it">You already use it</h2>
+<p class="lead-in">Buy a sweater from a British website, pay for a hotel in Mexico with your card, or own a fund with Japanese stocks, and you've taken part in the foreign exchange market, usually called <b>FX</b> or forex. Somewhere a bank swapped dollars for pounds, pesos or yen on your behalf, and charged you for it.</p>
+<p>Most of the market's volume has nothing to do with tourists. It's banks, investment funds, companies and central banks managing trillions of dollars of cross-border money. The 2025 survey of the Bank for International Settlements (BIS), taken every three years, found:</p>
+<div class="stats-grid">
+  <div class="stat"><span class="v">$9.6T</span><span class="l">Traded per day in April 2025, up 28% from 2022</span><span class="s">BIS Triennial Survey</span></div>
+  <div class="stat"><span class="v">89%</span><span class="l">Of trades have the US dollar on one side</span><span class="s">Euro 29%, yen 17%</span></div>
+  <div class="stat"><span class="v">38%</span><span class="l">Of all trading is booked in London, the biggest center</span><span class="s">New York is second</span></div>
+  <div class="stat"><span class="v">~12 days</span><span class="l">For FX trading to match a whole year of world GDP</span><span class="s">World GDP ≈ $115T</span></div>
+</div>
+<p>There's no single exchange. FX is an <b>over-the-counter</b> market: a global network of banks, electronic platforms and trading firms quoting prices to each other and to clients. It runs 24 hours a day from Sunday evening (when Wellington and Sydney open) to Friday evening (when New York closes), following the sun through Tokyo, Singapore, Hong Kong, London and New York.</p>
+
+<h2 id="who-runs-it">Who runs the currency market? Straight answers</h2>
+<p>Diagrams, including the map on this site's home page, often draw "the currency market" as a single box with arrows going in and out. That's a shorthand. There's no organization behind the box. Here's exactly what's inside it.</p>
+<div class="qa">
+<details open><summary>Is the currency market a place, or an organization?</summary><div>
+<p><span class="no">Neither.</span> It's the sum of all the trades in which one currency is swapped for another, wherever they happen. Nobody owns it; it has no headquarters, no CEO and no opening bell. If you tried to visit it, you'd end up at bank trading floors in London, New York, Singapore, Hong Kong and Tokyo; at data centers near those cities where electronic trading systems match orders; and at the offices of the special bank that settles trades.</p>
+</div></details>
+<details open><summary>Is it part of the banks?</summary><div>
+<p><span class="yes">Mostly, yes, at its core.</span> About two dozen global banks, such as JPMorgan, UBS, Deutsche Bank, Citi, HSBC, Goldman Sachs and Bank of America, act as <b>dealers</b>: they quote buy and sell prices to customers all day and hold currencies in inventory. Your own bank is how you reach the market. But banks aren't the whole of it: non-bank trading firms such as XTX Markets and Citadel Securities are now among the biggest price-makers, and the electronic platforms are run by exchange and data companies.</p>
+</div></details>
+<details open><summary>Is it run by the central bank?</summary><div>
+<p><span class="no">No.</span> No central bank runs or owns the currency market, and for floating currencies like the dollar, euro and yen, no central bank sets the price. Central banks touch it in three specific ways:</p>
+<p><b>1. They run the final payment systems.</b> Only the Fed can move dollars between banks' accounts at the Fed (through its <span class="g" data-g="fedwire">Fedwire</span> system), only the euro area's central banks can move euros between banks (through <span class="g" data-g="t2">T2</span>), and so on. Every currency trade ultimately settles through these.</p>
+<p><b>2. They supervise.</b> They regulate the dealer banks, and together oversee CLS, the bank that settles most big currency trades.</p>
+<p><b>3. Sometimes they trade.</b> When a central bank or finance ministry manages its reserves or intervenes, as Japan did in 2026, it trades with the same dealer banks as everyone else. It's a customer, a very big one, not the market's operator.</p>
+<p>The exception is countries that fix or manage their exchange rate. Hong Kong's and Saudi Arabia's central banks stand ready to buy or sell at the official rate, and China's central bank sets a reference rate every morning and limits how far the yuan can move from it.</p>
+</div></details>
+<details open><summary>Is it a separate company, like a stock exchange?</summary><div>
+<p><span class="no">No single one.</span> Several companies run important pieces: CME Group owns the EBS <span class="g" data-g="interdealer">interdealer platform</span>; the London Stock Exchange Group runs LSEG Matching and the FXall platform; Deutsche Börse owns 360T; Bloomberg runs FXGO. CLS Bank, owned by the big FX banks, settles trades. But none of them controls the market, and much trading bypasses all of them. Only a small slice of currency trading, futures such as those on the Chicago Mercantile Exchange, happens on an exchange at all.</p>
+</div></details>
+<details><summary>So who decides what a dollar is worth in euros?</summary><div>
+<p>Nobody decides it; it emerges. Each dealer continuously quotes prices based on the latest trades on the interdealer platforms, its own inventory and the orders its customers are sending. If one dealer's price drifts away from everyone else's, traders and algorithms instantly buy from it or sell to it until it moves back. The "exchange rate" you see in a news app is simply the latest price at which banks are trading with each other.</p>
+</div></details>
+<details><summary>Do the dollars ever leave the US?</summary><div>
+<p><span class="no">Mostly, no.</span> Paper cash does travel. But the dollars in bank accounts, which make up almost all of the $9.6 trillion traded each day, stay inside the US banking system. A currency trade changes who owns them, not where they're kept.</p>
+<p><b>Bank-account dollars stay home.</b> A dollar payment between banks finally settles in their <span class="g" data-g="reserves">reserves</span> at the Fed, and those exist only on the Fed's books. So when a German bank "holds dollars," it really has an account at a big US bank such as JPMorgan or Citi (its <span class="g" data-g="nostro">nostro account</span>), or at the Fed itself if it has a US branch. When an American company pays an Italian supplier €10 million, the company's dollars move from its own US bank to the dealer bank's dollar account, also in the US, while the dealer's euros move inside the euro system to the supplier's bank. Only messages cross the Atlantic. CLS works the same way: it has an account at each currency's central bank and moves both sides at once.</p>
+<p><b>Offshore dollars are a partial exception.</b> A bank in London or Singapore can take a dollar deposit and owe you those dollars there. That's a <span class="g" data-g="eurodollar">eurodollar</span>. The promise to pay sits abroad, but to pay anyone at another bank, the London bank uses its own dollar account in the US. The <a href="dollar.html#eurodollars">dollar chapter</a> explains why that leaves offshore banks stranded in a panic.</p>
+<p><b>Paper cash really does leave.</b> Roughly half of all US paper currency, mostly $100 bills, is held abroad, often by people who trust the dollar more than their own currency. It's the one form of the dollar that physically crosses borders.</p>
+<p><b>So what do headlines mean by "dollars flowing abroad"?</b> A change of owner. When Americans buy more from China than China buys from them, Chinese companies, banks and often the central bank end up owning more dollar balances and Treasuries, which are still recorded in the US. The <a href="foreign-central-banks.html#where-dollars-come-from">foreign central banks chapter</a> follows one such payment step by step.</p>
+</div></details>
+<details><summary>Who regulates it?</summary><div>
+<p>There's no single currency regulator. The dealer banks are supervised by their usual bank regulators (in the US, the Fed and the Office of the Comptroller of the Currency; in the UK, the Prudential Regulation Authority and the Financial Conduct Authority). Forwards, swaps and options fall under derivatives rules, and market manipulation is illegal everywhere. After banks were caught rigging a widely used benchmark rate in 2013, authorities fined them more than $10 billion, and central banks and the industry wrote the voluntary <span class="g" data-g="fx-global-code">FX Global Code</span> of conduct (2017).</p>
+</div></details>
+</div>
+
+<div class="anat" data-title="Inside the currency market, layer by layer" data-dek="Every institution involved when one currency is swapped for another, from the customer to the final payment.">
+<script type="application/json">
+{"tiers":[
+{"k":"cust","n":"Layer 1","t":"Customers: who needs to swap currencies","note":"They start almost every trade. Only a few percent of volume comes from companies and travelers, but they're why the market exists.","cards":[
+{"i":"briefcase","b":"Companies","s":"Pay foreign suppliers, bring home foreign profits, hedge future bills.","x":"An importer paying in euros; Toyota converting US sales into yen"},
+{"i":"pie","b":"Asset managers and pension funds","s":"Buy foreign stocks and bonds, and hedge the currency risk.","x":"A Dutch pension fund hedging its US Treasuries back into euros"},
+{"i":"chart","b":"Hedge funds","s":"Speculate on rates and run carry trades, often with borrowed money.","x":"Betting the yen will fall while US rates stay high"},
+{"i":"central","b":"Central banks and governments","s":"Manage reserves and occasionally intervene. A big customer, not the operator.","x":"Japan's Ministry of Finance buying yen through the Bank of Japan"},
+{"i":"bank","b":"Smaller banks","s":"Need currencies for their own customers; reach the market through big banks.","x":"A regional US bank wiring a client's euros"},
+{"i":"people","b":"People and small businesses","s":"Travel, shop online, send money home to family.","x":"Through banks, card networks (Visa, Mastercard), Wise, Western Union"}]},
+{"down":"ask for a price","up":"quote and trade"},
+{"k":"cust","n":"Layer 2","t":"Access points: how customers reach dealers","cards":[
+{"i":"bank","b":"Your bank or card network","s":"Converts for you, usually building its fee into the rate.","x":"Your card's foreign transaction fee; a bank wire"},
+{"i":"screen","b":"Multi-dealer platforms","s":"Show live prices from many dealers at once; the customer picks the best.","x":"FXall (LSEG), 360T (Deutsche Börse), Bloomberg FXGO"},
+{"i":"phone","b":"Banks' own apps","s":"A single dealer streams prices to its clients.","x":"Dealer banks' trading apps for corporate treasurers"},
+{"i":"chart","b":"Retail brokers","s":"Let individuals speculate, usually with leverage. A tiny share of volume.","x":"Online forex and CFD brokers"}]},
+{"down":"orders flow in","up":"prices stream out"},
+{"k":"market","n":"Layer 3","t":"The core: dealers and the places they trade with each other","note":"This is what people mean by “the market.” Dealers quote prices to customers, then rebalance by trading with each other.","cards":[
+{"i":"bank","b":"Global dealer banks","s":"Quote prices to everyone, hold currency inventory, earn the spread.","x":"JPMorgan, UBS, Deutsche Bank, Citi, HSBC, Goldman Sachs, Bank of America"},
+{"i":"server","b":"Non-bank market makers","s":"Algorithmic trading firms that stream prices like dealers.","x":"XTX Markets, Citadel Securities, Jump Trading"},
+{"i":"network","b":"Interdealer platforms","s":"Central order books where dealers trade with each other in milliseconds, and where much price discovery happens.","x":"EBS (owned by CME Group), LSEG Matching"},
+{"i":"phone","b":"Interdealer brokers","s":"Match large or unusual trades by voice or screen.","x":"TP ICAP, BGC, Tradition"},
+{"i":"key","b":"Prime brokers","s":"Big banks that lend their credit so hedge funds and smaller firms can trade with dealers.","x":"Prime brokerage desks at large banks"}]},
+{"down":"send payment instructions","up":"confirm settlement"},
+{"k":"plumb","n":"Layer 4","t":"Settlement plumbing: where the money actually moves","note":"Usually two business days after the trade. This is where central banks come in.","cards":[
+{"i":"lock","b":"CLS Bank","s":"Settles both sides of a trade at the same instant in 18 major currencies, so no one pays without being paid.","x":"Owned by member banks; supervised by the New York Fed with other central banks"},
+{"i":"bank","b":"Correspondent banks","s":"Hold banks' foreign-currency accounts (“nostro” accounts) and make payments for them.","x":"A German bank's dollars sitting in its account at a New York bank"},
+{"i":"central","b":"Central banks' payment systems","s":"The only systems that move a currency between banks' accounts at the central bank.","x":"Fedwire (dollars), T2 (euros), CHAPS (pounds), BOJ-NET (yen)"},
+{"i":"mail","b":"SWIFT","s":"Carries the payment messages between banks. It doesn't hold or move money itself.","x":"A cooperative based in Belgium"}]},
+{"k":"rules","n":"Layer 5","t":"The rules: who watches","cards":[
+{"i":"scales","b":"Bank supervisors","s":"Regulate the dealer banks' capital, conduct and risk.","x":"Fed, OCC, ECB, UK PRA and FCA, Japan's FSA"},
+{"i":"doc","b":"FX Global Code","s":"A voluntary code of conduct written after the 2013 benchmark-rigging scandal.","x":"Maintained by the Global Foreign Exchange Committee"},
+{"i":"shield","b":"Market-abuse and derivatives laws","s":"Ban manipulation; require forwards, swaps and options to be reported.","x":"CFTC and SEC in the US, FCA in the UK"},
+{"i":"clock","b":"Benchmark rates","s":"Reference prices used to value trillions in funds.","x":"The WM/Reuters 4 p.m. London fix; the ECB's daily reference rates"}]}
+]}
+</script>
+</div>
+
+<div class="film" data-film="fx-trade"></div>
+
+<div class="tbl-wrap">
+<table class="tbl">
+<caption>Currency market vs stock market</caption>
+<thead><tr><th></th><th>Currency market</th><th>US stock market</th></tr></thead>
+<tbody>
+<tr><th>Where trades happen</th><td>A network of dealers and electronic platforms; almost nothing on exchanges</td><td>Registered exchanges (NYSE, Nasdaq, Cboe) plus market makers and private venues</td></tr>
+<tr><th>Who owns it</th><td>No one</td><td>Exchanges are public companies; the market as a whole has no owner either</td></tr>
+<tr><th>Hours</th><td>24 hours, Sunday evening to Friday evening</td><td>9:30 a.m. to 4 p.m. Eastern, plus extended sessions</td></tr>
+<tr><th>Official price feed</th><td>None; prices come from dealers and platforms</td><td>A consolidated tape of every trade</td></tr>
+<tr><th>Settlement</th><td>Mostly two days later, through CLS and central banks' payment systems</td><td>Next day (T+1), through DTCC</td></tr>
+<tr><th>Main regulator</th><td>No single one; bank supervisors and derivatives regulators</td><td>The SEC and FINRA</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="reading-a-quote">Reading a quote</h2>
+<p>An <span class="g" data-g="exchange-rate">exchange rate</span> is a price, and like any price it's written as "how many of these for one of those." Currencies are quoted in pairs using three-letter codes:</p>
+<p class="eq">EUR/USD = 1.1200<small>One euro (the <b>base</b> currency) costs 1.12 US dollars (the <b>quote</b> currency).</small></p>
+<p>Conventions are historical and a little arbitrary. The euro, the pound, and the Australian and New Zealand dollars are quoted as the base against the dollar (EUR/USD, GBP/USD). Most others are quoted with the dollar as the base: USD/JPY = 158 means one dollar buys 158 yen.</p>
+<ul>
+  <li><strong>Up means the base currency strengthened.</strong> If EUR/USD rises from 1.12 to 1.15, the euro has <span class="g" data-g="appreciation">appreciated</span> and the dollar has <span class="g" data-g="depreciation">depreciated</span>. If USD/JPY rises from 150 to 158, the dollar has strengthened against the yen.</li>
+  <li><strong>A <span class="g" data-g="pip">pip</span></strong> is the smallest standard step: 0.0001 for most pairs, 0.01 for yen pairs. A move from 1.1200 to 1.1250 is 50 pips.</li>
+  <li><strong>Two prices, not one.</strong> A dealer quotes a <b>bid</b> (the price it will buy the base currency at) and an <b>ask</b> or offer (the price it will sell at): EUR/USD 1.1199 / 1.1201. The gap is the <span class="g" data-g="bid-ask">spread</span>: the dealer's income and your cost.</li>
+  <li><strong><span class="g" data-g="cross-rate">Cross rates</span></strong> link pairs without the dollar. If EUR/USD is 1.12 and USD/JPY is 158, then EUR/JPY = 1.12 × 158 = 176.96.</li>
+</ul>
+
+<div class="widget" id="conv">
+<p class="wh">Calculator</p>
+<p class="wt">What does changing money really cost you?</p>
+<p class="wd">Big banks trade with each other at spreads of a fraction of a cent. Ordinary customers pay far more, often hidden inside the rate rather than shown as a fee. Rates here are round illustrative numbers, not live quotes.</p>
+<div class="row">
+  <div><label for="cvAmt">You change (US dollars)</label><input type="number" id="cvAmt" value="1000" min="1" step="50"></div>
+  <div><label for="cvCur">Into</label><select id="cvCur"></select></div>
+</div>
+<div class="tbl-wrap" style="margin:6px 0 0"><table class="tbl"><thead><tr><th>Where you change it</th><th class="r">Typical markup</th><th class="r">You get</th><th class="r">Cost to you</th></tr></thead><tbody id="cvBody"></tbody></table></div>
+<p class="note" id="cvNote"></p>
+</div>
+
+<h2 id="who-trades">Who trades, and why</h2>
+<p>About half of all trading happens between dealers themselves, laying off risk they picked up from clients. Nearly all the rest is with other financial firms. Non-financial companies are only around 5% of volume, but they're the reason the market exists.</p>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th>Who</th><th>Why they trade</th><th>Example</th></tr></thead>
+<tbody>
+<tr><th>Dealer banks and trading firms</th><td>Make markets: quote bids and offers, earn the spread, manage inventory</td><td>JPMorgan, UBS, Deutsche Bank, Citi, XTX Markets</td></tr>
+<tr><th>Asset managers and pension funds</th><td>Buy foreign stocks and bonds, and hedge the currency risk</td><td>A Dutch pension fund hedging its US Treasuries back into euros</td></tr>
+<tr><th>Hedge funds</th><td>Speculate on rates and currencies, run carry trades</td><td>Betting the yen will fall as US rates stay high</td></tr>
+<tr><th>Companies</th><td>Pay foreign suppliers, bring home foreign profits, hedge future costs</td><td>Apple converting euro sales into dollars; Toyota converting dollar sales into yen</td></tr>
+<tr><th>Central banks and governments</th><td>Manage reserves, intervene to steady the currency</td><td>Japan selling dollars to buy yen in 2026</td></tr>
+<tr><th>Retail traders and travelers</th><td>Speculate or spend abroad</td><td>A tiny share of volume</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="instruments">Spot, forwards, swaps and options</h2>
+<p>"Changing money" can mean several different contracts. In April 2025:</p>
+<ul>
+  <li><strong><span class="g" data-g="spot">Spot</span> ($3.0 trillion a day, 31%).</strong> Exchange at today's rate. Despite the name, delivery normally happens two business days later ("T+2"), or one day for US dollars against Canadian dollars.</li>
+  <li><strong><span class="g" data-g="forward">Outright forwards</span> ($1.8 trillion, 19%).</strong> Lock in a rate today for an exchange on a future date. A US company that must pay €10 million in six months can fix its dollar cost now. Forwards jumped in 2025 as investors rushed to hedge after the dollar fell sharply in April.</li>
+  <li><strong><span class="g" data-g="fx-swap">FX swaps</span> ($4.0 trillion, 42%).</strong> The biggest category: swap currencies today and swap them back later at a pre-agreed rate. Economically it's a short-term loan, with each side's currency as collateral. Banks and funds use swaps to borrow dollars they don't have, or to roll forward hedges.</li>
+  <li><strong>Currency swaps and options (the rest).</strong> Long-term swaps of interest payments in two currencies, and options giving the right to exchange at a set rate.</li>
+</ul>
+<p>A large share of trades go through dollars even when neither side wants them. To turn Thai baht into Mexican pesos, a bank will usually sell baht for dollars, then dollars for pesos, because those two markets are far deeper than any direct baht–peso market. That's the dollar's role as the <b>vehicle currency</b>.</p>
+
+<div class="box example">
+<p class="bh">Worked example: a company hedges</p>
+<p>An American furniture importer agrees in June to pay an Italian factory €10 million in December. Today EUR/USD is 1.1200, so the bill is $11.2 million. But if the euro climbs to 1.2000 by December, the same bill costs $12.0 million: $800,000 more, enough to wipe out the profit on the order.</p>
+<p>So the importer buys a six-month forward at, say, 1.1290 (slightly above spot, for reasons explained below). Whatever happens to the euro, it will pay exactly $11.29 million in December. If the euro falls instead, it misses out on a cheaper bill. Hedging isn't about winning; it's about knowing your costs.</p>
+</div>
+
+<h2 id="settlement">Settlement: the scariest few hours in finance</h2>
+<p>A currency trade has two legs: you pay dollars, they pay euros. If one side pays and the other goes bust before paying its side, you lose the whole amount, not just the price change. This is called <span class="g" data-g="herstatt-risk">Herstatt risk</span>, after a small German bank, Bankhaus Herstatt, that regulators shut down on June 26, 1974, in the middle of the trading day. Banks had already paid it Deutsche marks in Frankfurt; the dollars it owed them in New York never arrived.</p>
+<p>The fix, launched in 2002, is <span class="g" data-g="cls">CLS</span> (Continuous Linked Settlement), a specialized bank that settles both legs of a trade at the same instant, so neither can be paid without the other. It handles trillions of dollars of trades a day in 18 major currencies. Trades outside CLS, especially in emerging-market currencies, still carry settlement risk.</p>
+
+<h2 id="what-moves-rates">What makes exchange rates move</h2>
+<p>A floating exchange rate is set like any price: by supply and demand. The hard part is that demand for a currency comes from many directions at once. Here are the big forces, from the fastest to the slowest.</p>
+
+<h3>1. Interest rates and expectations</h3>
+<p>Money flows toward higher returns. If US Treasury bills pay about 3.9% while the Bank of Japan's policy rate is 1.25%, investors want dollars, so the dollar rises against the yen. What matters most is <em>expected</em> rates: a single surprise in a Fed press conference can move the dollar more than a month of trade data. This is the main reason the yen fell from about 115 per dollar in early 2022 to around 160 by 2024, then past 160 again in 2026, to about 164 in July.</p>
+
+<h3>2. Risk appetite and safe havens</h3>
+<p>In a panic, investors sell risky assets and buy the safest ones: the dollar, the Swiss franc and, historically, the yen. In March 2020 the dollar jumped about 8% in two weeks as the world scrambled for dollar cash. These <span class="g" data-g="safe-haven">safe havens</span> don't always behave: after the US announced sweeping tariffs in April 2025, the dollar fell alongside US stocks, and the dollar index lost about 10% in the first half of 2025, its worst first half since 1973.</p>
+
+<h3>3. Inflation and purchasing power</h3>
+<p>Over long periods, a country with higher inflation sees its currency fall, roughly in line with the inflation gap. If prices in Turkey rise 40% a year and in the US 3%, the lira can't hold its value; it fell about 44% against the dollar in 2021 alone. This idea is <span class="g" data-g="ppp">purchasing power parity (PPP)</span>: in the long run, exchange rates should drift toward levels where the same basket of goods costs the same everywhere.</p>
+
+<h3>4. Trade, commodities and terms of trade</h3>
+<p>Countries that export commodities have currencies that move with commodity prices: the Australian dollar with iron ore, the Canadian dollar and Norwegian krone with oil. A country whose export prices rise relative to its import prices (better <span class="g" data-g="terms-of-trade">terms of trade</span>) tends to see its currency strengthen.</p>
+
+<h3>5. Government credibility</h3>
+<p>Investors punish policy they don't trust. When Britain's government announced large unfunded tax cuts in September 2022, the pound fell to a record low of about $1.035 within days, and government bond yields spiked so fast that pension funds faced margin calls.</p>
+
+<h3>6. Intervention</h3>
+<p>Governments and central banks can buy or sell their own currency to move it; the <a href="foreign-central-banks.html">foreign central banks chapter</a> shows how the money moves when they do. Intervention works best when it confirms what fundamentals already suggest, or when it's coordinated among several countries, like the 1985 Plaza Accord, after which the dollar fell by roughly half against the yen and the Deutsche mark over two years.</p>
+
+<figure class="fig figbox">
+  <p class="chart-title">How many yen a dollar buys, 1971–2026</p>
+  <p class="chart-sub">Annual averages, approximate; 2026 is the year to November 20. Higher means a stronger dollar and a weaker yen.</p>
+  <div id="chJPY"></div>
+  <figcaption>Source: Federal Reserve G.5A/H.10 foreign exchange rates. Under Bretton Woods the rate was fixed at 360 until 1971. The yen's strongest point was 75.3 per dollar in October 2011; its weakest since 1986 was about 164 in July 2026.</figcaption>
+</figure>
+
+<h2 id="interest-parity">Why you can't get a free lunch from interest rates</h2>
+<p>If dollar deposits pay 4% and yen deposits pay 1.25%, why doesn't everyone in Japan borrow yen, buy dollars, earn the higher rate, and convert back? Because the forward market prices that gap away.</p>
+<p>A bank offering a one-year forward has to hedge it. To promise you yen for dollars in a year, it can borrow yen today, convert them to dollars, and invest the dollars for a year. The forward rate has to make that round trip break even, which gives the rule called <span class="g" data-g="cip">covered interest parity</span>:</p>
+<p class="eq">Forward = Spot × (1 + quote-currency rate) ÷ (1 + base-currency rate)<small>For USD/JPY, the quote currency is yen and the base is dollars. The higher-rate currency trades at a discount in the forward market.</small></p>
+
+<div class="widget" id="cip">
+<p class="wh">Calculator</p>
+<p class="wt">Find the forward rate</p>
+<p class="wd">Set today's USD/JPY rate and each country's interest rate. The forward rate that leaves no free lunch appears below.</p>
+<div class="row">
+  <div><label for="cpS">Spot USD/JPY</label><input type="number" id="cpS" value="158" step="0.5"></div>
+  <div><label for="cpU">US interest rate (%)</label><input type="number" id="cpU" value="4.0" step="0.25"></div>
+  <div><label for="cpJ">Japan interest rate (%)</label><input type="number" id="cpJ" value="1.25" step="0.25"></div>
+  <div><label for="cpM">Months ahead</label><select id="cpM"><option value="1">1</option><option value="3">3</option><option value="6">6</option><option value="12" selected>12</option></select></div>
+</div>
+<div class="readouts"><div>Forward USD/JPY<span class="o" id="cpF">–</span></div><div class="right">Forward points<span class="o" id="cpP">–</span></div></div>
+<p class="note">Forward points are the gap between the forward and today's rate, counted in pips (0.01 yen for USD/JPY). Dealers quote forwards this way: −418 points means the forward is 4.18 yen below spot.</p>
+<p class="result-line" id="cpTxt"></p>
+</div>
+
+<p>In practice covered interest parity held almost perfectly before 2008. Since then small gaps, called the <b>cross-currency basis</b>, have persisted, because banks face capital rules that make arbitrage costly and because demand to borrow dollars through FX swaps often outstrips supply. When the basis widens sharply, it's a sign of a global dollar shortage, as in March 2020.</p>
+
+<h2 id="carry-trade">The carry trade</h2>
+<p>The unhedged version of the round trip is the <span class="g" data-g="carry-trade">carry trade</span>: borrow in a low-rate currency, invest in a high-rate one, and don't hedge. Theory (<span class="g" data-g="uip">uncovered interest parity</span>) says the high-rate currency should fall enough to cancel the extra interest. In practice it often doesn't, at least for a while, so the carry trade earns steady profits. Traders describe it as "picking up nickels in front of a steamroller."</p>
+
+<div class="widget" id="carry">
+<p class="wh">Simulator</p>
+<p class="wt">Run a yen carry trade</p>
+<p class="wd">Borrow ¥100 million at Japan's rate, convert to dollars, earn the US rate for a year, then convert back to repay. Drag the slider to change what happens to the yen.</p>
+<div class="row">
+  <div><label for="crS">Starting USD/JPY</label><input type="number" id="crS" value="158" step="0.5"></div>
+  <div><label for="crJ">Borrow yen at (%)</label><input type="number" id="crJ" value="1.25" step="0.25"></div>
+  <div><label for="crU">Earn on dollars (%)</label><input type="number" id="crU" value="4.0" step="0.25"></div>
+</div>
+<label for="crMove">Yen move over the year: <span id="crMoveOut"></span></label>
+<input type="range" id="crMove" min="-20" max="20" step="0.5" value="0">
+<div class="readouts"><div>USD/JPY in a year<span class="o" id="crEnd">–</span></div><div class="right">Profit or loss<span class="o" id="crPL">–</span></div></div>
+<p class="result-line" id="crTxt"></p>
+</div>
+
+<div class="box world">
+<p class="bh">Case study: the August 2024 unwind</p>
+<p>By mid-2024 the yen carry trade was enormous: hedge funds, Japanese households buying foreign funds, and investors worldwide had borrowed cheap yen to buy higher-yielding assets. The yen hit about 162 per dollar on July 3.</p>
+<p>Then the Bank of Japan raised rates on July 31, and weak US jobs data on August 2 raised bets on Fed cuts. The rate gap was set to narrow. Borrowers rushed to repay yen loans, which meant buying yen, which pushed the yen up, which forced more repayment. By August 5 the yen had strengthened to about 142, and Japan's Nikkei stock index fell 12.4% in a single day, its biggest point drop ever. Markets calmed within days, but the episode showed how a crowded, leveraged trade can reverse violently.</p>
+</div>
+
+<h2 id="ppp-big-mac">Is a currency too cheap? The Big Mac test</h2>
+<p>Since 1986 <i>The Economist</i> has published a lighthearted check on PPP: the <span class="g" data-g="big-mac-index">Big Mac index</span>. A Big Mac is the same product almost everywhere, so its price in different countries, converted at market exchange rates, should be similar. When it isn't, the currency may be under- or overvalued, at least in burger terms.</p>
+<div class="widget" id="bm">
+<p class="wh">Calculator</p>
+<p class="wt">Burgernomics</p>
+<p class="wd">Enter what a Big Mac (or anything identical) costs in each country and the market exchange rate. Default prices are illustrative.</p>
+<div class="row">
+  <div><label for="bmU">US price ($)</label><input type="number" id="bmU" value="6.00" step="0.05"></div>
+  <div><label for="bmL">Price abroad (local currency)</label><input type="number" id="bmL" value="480" step="5"></div>
+  <div><label for="bmX">Market rate (local per $)</label><input type="number" id="bmX" value="158" step="0.5"></div>
+</div>
+<div class="readouts"><div>Implied PPP rate<span class="o" id="bmP">–</span></div><div class="right">Currency looks<span class="o" id="bmV">–</span></div></div>
+<p class="result-line" id="bmTxt"></p>
+</div>
+<p>Don't take the burger too literally. Prices of local services, like rent and wages, are naturally lower in poorer countries, so their currencies almost always look "cheap" on PPP. That's the Balassa–Samuelson effect. PPP is a weak guide over months and a decent guide over decades.</p>
+
+<h2 id="regimes">Floats, pegs and everything between</h2>
+<p>Not every currency floats freely. Governments choose an <b>exchange rate regime</b>, a spectrum from "let the market decide" to "give up your own currency":</p>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th>Regime</th><th>How it works</th><th>Examples</th></tr></thead>
+<tbody>
+<tr><th>Free float</th><td>Market sets the rate; intervention is rare</td><td>US dollar, euro, yen, pound, Australian dollar</td></tr>
+<tr><th>Managed float</th><td>Floats, but the central bank leans against big moves</td><td>India, Indonesia, Brazil</td></tr>
+<tr><th>Basket or band</th><td>Kept within a band against a basket of currencies</td><td>Singapore, which uses the exchange rate as its main policy tool</td></tr>
+<tr><th>Crawling or reference-rate system</th><td>Central bank sets a daily reference rate; trading limited around it</td><td>China: the yuan can move 2% either side of the daily fixing</td></tr>
+<tr><th>Hard <span class="g" data-g="peg">peg</span></th><td>Fixed rate defended with reserves and interest rates</td><td>Saudi riyal at 3.75 per dollar since 1986; Danish krone to the euro</td></tr>
+<tr><th><span class="g" data-g="currency-board">Currency board</span></th><td>Every unit of local money backed by foreign reserves by law</td><td>Hong Kong dollar, 7.75–7.85 per US dollar</td></tr>
+<tr><th><span class="g" data-g="dollarization">Dollarization</span></th><td>Use another country's currency outright</td><td>Ecuador (2000), El Salvador (2001), Panama (1904)</td></tr>
+<tr><th><span class="g" data-g="currency-union">Currency union</span></th><td>Share one currency and one central bank</td><td>The euro area: 21 countries since Bulgaria joined on January 1, 2026</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="trilemma">The impossible trinity</h2>
+<p>Why doesn't every country just fix its exchange rate and enjoy the stability? Because of a constraint economists call the <span class="g" data-g="trilemma">impossible trinity</span>, or trilemma, worked out by Robert Mundell and Marcus Fleming in the 1960s. A country can have at most two of these three:</p>
+<ol>
+  <li>A <b>fixed exchange rate</b></li>
+  <li><b>Free movement of capital</b> in and out</li>
+  <li>An <b>independent monetary policy</b>, setting its own interest rates</li>
+</ol>
+<p>The logic: if money can move freely and the rate is fixed, any difference in interest rates would send a flood of money toward the higher rate, and the central bank would have to match the anchor country's rates to stop it. Pick two below to see the trade-off.</p>
+
+<div class="widget" id="tri">
+<p class="wh">Interactive</p>
+<p class="wt">Choose two</p>
+<div class="wbtns" role="group" aria-label="Policy goals">
+  <button type="button" class="pill" data-k="fixed" aria-pressed="false">Fixed exchange rate</button>
+  <button type="button" class="pill" data-k="capital" aria-pressed="false">Free capital flows</button>
+  <button type="button" class="pill" data-k="policy" aria-pressed="false">Own interest rates</button>
+</div>
+<p class="result-line" id="triTxt">Pick any two goals.</p>
+</div>
+
+<h2 id="crises">When pegs break: currency crises</h2>
+<p>A peg is a promise, and markets test promises. If investors suspect a central bank will run out of reserves or lose the will to keep rates high, they sell the currency, which forces the bank to spend more reserves, which makes the peg look weaker still. A peg that looks rock-solid can break in a day.</p>
+
+<div class="box example">
+<p class="bh">Worked example: anatomy of a speculative attack</p>
+<p>Imagine Country X pegs at 10 pesos per dollar and has $40 billion in reserves. Investors hold 600 billion pesos they could convert, worth $60 billion at the peg.</p>
+<ol>
+  <li>A slowdown makes investors doubt the government will keep interest rates high enough to defend the peg.</li>
+  <li>If they're right and the peso falls to 15, anyone holding pesos loses a third of their value in dollars. Anyone who sold early loses nothing. So there's every reason to sell early and little reason to wait.</li>
+  <li>Investors convert 200 billion pesos; the central bank pays out $20 billion, half its reserves. Everyone can see reserves draining.</li>
+  <li>To stop the run it raises interest rates to 30%, crushing borrowers. Or it imposes capital controls. Or it gives up and lets the peso float, and it overshoots to 18 before settling.</li>
+</ol>
+<p>The speculators who sold at 10 can buy back at 18 and pocket 80%. This is roughly what happened, on a vastly larger scale, in the cases below.</p>
+</div>
+
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th>Crisis</th><th>What happened</th></tr></thead>
+<tbody>
+<tr><th>Black Wednesday, UK, 1992</th><td>Sterling was pegged within Europe's Exchange Rate Mechanism. On September 16 the Bank of England raised rates from 10% to 12% and promised 15%, then gave up that evening and left the ERM. George Soros's fund made about $1 billion betting against the pound.</td></tr>
+<tr><th>Asian financial crisis, 1997–98</th><td>Thailand floated the baht on July 2, 1997 after running down its reserves; it fell from about 25 to 56 per dollar by January 1998. The panic spread to Indonesia, South Korea and Malaysia.</td></tr>
+<tr><th>Argentina, 2001–02</th><td>A decade-old law fixing the peso at one dollar collapsed in January 2002; the peso lost about three quarters of its value and bank deposits were frozen.</td></tr>
+<tr><th>Swiss franc, 2015</th><td>The Swiss National Bank had capped the franc at 1.20 per euro since 2011. On January 15, 2015 it scrapped the cap without warning; the franc jumped about 30% in minutes and several retail FX brokers went bust.</td></tr>
+<tr><th>Turkey, 2018–2023</th><td>Cutting interest rates while inflation soared sent the lira down about 44% in 2021 alone. The central bank reversed course in 2023 with steep rate hikes.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="what-it-means">What a stronger or weaker dollar means</h2>
+<p>Exchange rates redistribute winners and losers. When the dollar strengthens:</p>
+<ul>
+  <li><strong>American tourists and importers win.</strong> A €200 hotel costs $224 at 1.12 but only $210 at 1.05.</li>
+  <li><strong>American exporters lose.</strong> A $50,000 tractor costs a European farmer more euros, so they may buy a European one instead.</li>
+  <li><strong>US multinationals' foreign profits shrink</strong> when converted back into dollars.</li>
+  <li><strong>Countries with dollar debts suffer.</strong> A Turkish or Indonesian company that borrowed in dollars but earns in lira or rupiah suddenly owes more in local terms. That's why a strong dollar tightens financial conditions worldwide.</li>
+  <li><strong>US inflation dips a little,</strong> because imports get cheaper. Research suggests only a fraction of exchange rate moves pass through to US consumer prices, partly because so much trade is invoiced in dollars.</li>
+</ul>
+<p>A weaker dollar reverses all of these. Neither is simply "good": a "strong currency" is a price, not a report card.</p>
+
+<div class="box myth">
+<p class="bh">Myth vs fact</p>
+<p class="claim">"Retail forex trading is an easy way to make money."</p>
+<p>In Europe, brokers offering leveraged currency trading must disclose what share of their retail clients lose money. The figures are usually around 70 to 80%. Spreads, fees and leverage of 30 to 1 or more mean small moves can wipe out an account, and the professionals on the other side have better information and lower costs.</p>
+</div>
+
+<div class="box myth">
+<p class="bh">Myth vs fact</p>
+<p class="claim">"A country can choose any exchange rate it likes."</p>
+<p>It can choose one for a while. Holding a currency <em>down</em> is easier, since you can always create more of your own money to buy dollars (China did this for a decade, at the cost of sterilizing trillions). Holding a currency <em>up</em> is limited by your reserves. When they run out, the market wins.</p>
+</div>
+
+<div class="box key">
+<p class="bh">Key takeaways</p>
+<ul>
+  <li>FX is a 24-hour, over-the-counter market trading $9.6 trillion a day, dominated by dealer banks, with the dollar on one side of 89% of trades.</li>
+  <li>A quote like EUR/USD 1.12 is the price of one euro in dollars. You always pay the spread, and retail spreads are far wider than professional ones.</li>
+  <li>Most volume is FX swaps and forwards used for funding and hedging, not spot speculation.</li>
+  <li>Rates move with interest-rate expectations, risk appetite, inflation, commodity prices, credibility and intervention.</li>
+  <li>Forward rates offset interest differences (covered interest parity); carry trades bet that they won't, and can unwind violently.</li>
+  <li>The impossible trinity forces every country to give up one of: a fixed rate, free capital flows, or its own monetary policy.</li>
+</ul>
+</div>
+
+<div class="quiz" data-title="How currency markets work">
+<script type="application/json">
+[
+{"q":"USD/JPY moves from 150 to 158. What happened?","o":["The yen strengthened","The dollar strengthened against the yen","Both currencies fell","Japan raised interest rates"],"a":1,"w":"USD/JPY is the number of yen per dollar. More yen per dollar means each dollar buys more: the dollar strengthened and the yen weakened."},
+{"q":"Which FX instrument has the most daily turnover?","o":["Spot","FX swaps","Options","Retail CFDs"],"a":1,"w":"FX swaps were about $4 trillion a day, 42% of the total, in April 2025. They're mostly used for short-term dollar funding and rolling hedges."},
+{"q":"US rates are 4%, Japan's 1.25%, spot USD/JPY is 158. Where will the 1-year forward be?","o":["Above 158","Exactly 158","Below 158, around 154","It can't be calculated"],"a":2,"w":"158 × 1.0125 ÷ 1.04 ≈ 153.8. The higher-yielding dollar trades at a forward discount, cancelling the interest advantage."},
+{"q":"Hong Kong fixes its currency to the dollar and allows free capital flows. What must it give up?","o":["Its stock market","An independent monetary policy","Its central bank reserves","Exports"],"a":1,"w":"That's the impossible trinity: with a fixed rate and open capital account, Hong Kong's interest rates must track US rates."},
+{"q":"What is Herstatt risk?","o":["The risk a currency falls","The risk you pay your side of an FX trade and never receive the other","The risk of a rate hike","The risk of capital controls"],"a":1,"w":"Named after a German bank closed mid-trade in 1974. CLS now settles both legs simultaneously to eliminate it for major currencies."}
+]
+</script>
+</div>
+
+<div class="box deeper">
+<p class="bh">Go deeper: sources and reading</p>
+<ul>
+  <li>Bank for International Settlements, <a href="https://www.bis.org/statistics/rpfx25.htm">Triennial Central Bank Survey 2025</a> and <a href="https://www.bis.org/statistics/rpfx25_fx.htm">OTC foreign exchange turnover in April 2025</a>.</li>
+  <li>Bank of England, <a href="https://www.bankofengland.co.uk/statistics/bis-survey/2025">UK results of the 2025 survey</a>.</li>
+  <li>Federal Reserve, <a href="https://www.federalreserve.gov/releases/h10/">H.10 Foreign Exchange Rates</a>.</li>
+  <li>Federal Reserve Bank of New York, quarterly reports on Treasury and Federal Reserve foreign exchange operations.</li>
+  <li><i>The Economist</i>, <a href="https://www.economist.com/big-mac-index">The Big Mac index</a>.</li>
+  <li>Maurice Obstfeld and Alan Taylor, "The Great Depression as a Watershed: International Capital Mobility over the Long Run" (1998), and Obstfeld, Shambaugh and Taylor on the trilemma (2005).</li>
+  <li>Paul Krugman, Maurice Obstfeld and Marc Melitz, <i>International Economics: Theory and Policy</i> (Pearson), the standard textbook.</li>
+  <li>Barry Eichengreen, <i>Globalizing Capital: A History of the International Monetary System</i> (Princeton, 3rd ed. 2019).</li>
+</ul>
+</div>
+
+</article>
+</div>
+</main>
+<footer class="site-foot"></footer>
+<script src="../assets/icons.js"></script>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/sections.js"></script>
+<script src="../assets/site.js"></script>
+<script src="../assets/charts.js"></script>
+<script src="../assets/films.js"></script>
+<script src="../assets/film.js"></script>
+<script>
+(function () {
+  "use strict";
+  function $(id) { return document.getElementById(id); }
+  function num(id) { var v = parseFloat($(id).value); return isFinite(v) ? v : 0; }
+
+  // ---------- Converter ----------
+  var CUR = [
+    ["EUR", "euros", 1 / 1.12, "€", 2], ["JPY", "yen", 158, "¥", 0], ["GBP", "pounds", 1 / 1.34, "£", 2],
+    ["MXN", "pesos", 18.5, "MX$", 0], ["CAD", "Canadian dollars", 1.38, "C$", 2], ["INR", "rupees", 88, "₹", 0],
+    ["CHF", "Swiss francs", 0.80, "CHF ", 2], ["CNY", "yuan", 7.1, "¥", 0]
+  ];
+  var CH = [["Interbank (big banks with each other)", 0.0001], ["Online money transfer service", 0.006], ["Card abroad with a 3% foreign fee", 0.03], ["Your bank's branch", 0.045], ["Airport currency kiosk", 0.11]];
+  var sel = $("cvCur");
+  CUR.forEach(function (c, i) { var o = document.createElement("option"); o.value = i; o.textContent = c[1] + " (" + c[0] + ")"; sel.appendChild(o); });
+  function conv() {
+    var amt = Math.max(0, num("cvAmt")), c = CUR[+sel.value], rate = c[2];
+    var fmt = function (v) { return c[3] + HEW.n(v, c[4]); };
+    $("cvBody").innerHTML = CH.map(function (ch) {
+      var got = amt * rate * (1 - ch[1]), cost = amt * ch[1];
+      return "<tr><th>" + ch[0] + "</th><td class=\"r\">" + (ch[1] * 100).toFixed(ch[1] < 0.01 ? 2 : 1) + "%</td><td class=\"r\">" + fmt(got) + "</td><td class=\"r" + (ch[1] > 0.02 ? " neg" : "") + "\">" + HEW.usd(cost, 2) + "</td></tr>";
+    }).join("");
+    var pairTxt = (c[0] === "EUR" || c[0] === "GBP") ? c[0] + "/USD " + (1 / rate).toFixed(4) : "USD/" + c[0] + " " + rate.toFixed(c[4] ? 4 : 2);
+    $("cvNote").textContent = "Mid-market rate used: " + pairTxt + ". The same " + HEW.usd(amt) + " can lose " + HEW.usd(amt * 0.11, 0) + " at an airport kiosk versus about " + HEW.usd(amt * 0.006, 2) + " with a low-cost transfer service. Always compare the rate you're offered with the mid-market rate, not just the advertised fee.";
+  }
+  ["cvAmt", "cvCur"].forEach(function (id) { $(id).addEventListener("input", conv); });
+  conv();
+
+  // ---------- Covered interest parity ----------
+  function cip() {
+    var s = num("cpS"), u = num("cpU") / 100, j = num("cpJ") / 100, m = +$("cpM").value, t = m / 12;
+    if (s <= 0 || u <= -1 || j <= -1) { $("cpF").textContent = "–"; $("cpP").textContent = "–"; $("cpTxt").textContent = "Enter a positive exchange rate and interest rates above −100%."; return; }
+    var f = s * (1 + j * t) / (1 + u * t);
+    $("cpF").textContent = f.toFixed(2);
+    var pts = (f - s) * 100;
+    $("cpP").textContent = (pts < 0 ? "−" : "+") + HEW.n(Math.abs(pts), 0);
+    var stronger = f < s ? "yen" : "dollar";
+    $("cpTxt").innerHTML = "In " + m + " month" + (m > 1 ? "s" : "") + ", one dollar will buy <b>" + f.toFixed(2) + " yen</b> under a forward contract, versus " + s.toFixed(2) + " today. The " + stronger + " trades at a forward premium of " + HEW.pct(Math.abs(f / s - 1) * 100, 2) + ", which almost exactly cancels the interest gap of " + HEW.pct(Math.abs(u - j) * t * 100, 2) + " over the period. Borrowing yen to earn dollar interest <i>and</i> hedging it earns nothing extra.";
+  }
+  ["cpS", "cpU", "cpJ", "cpM"].forEach(function (id) { $(id).addEventListener("input", cip); });
+  cip();
+
+  // ---------- Carry trade ----------
+  function carry() {
+    var s = num("crS"), rj = num("crJ") / 100, ru = num("crU") / 100, mv = +$("crMove").value;
+    if (s <= 0) { $("crEnd").textContent = "–"; $("crPL").textContent = "–"; $("crTxt").textContent = "Enter a positive starting exchange rate."; return; }
+    // mv is the change in the yen's value in dollars: +10 means each yen buys 10% more dollars,
+    // so USD/JPY falls to s / 1.10 (a 9.1% drop), not to s × 0.90
+    var e = s / (1 + mv / 100);
+    var borrowed = 100e6, usd = borrowed / s, usdEnd = usd * (1 + ru), yenBack = usdEnd * e, owe = borrowed * (1 + rj), pl = yenBack - owe;
+    var be = owe / usdEnd, beMove = (s / be - 1) * 100;
+    $("crMoveOut").textContent = mv === 0 ? "no change" : (mv > 0 ? "yen strengthens " : "yen weakens ") + Math.abs(mv) + "%";
+    $("crEnd").textContent = e.toFixed(1);
+    $("crPL").textContent = (pl < 0 ? "−¥" : "+¥") + HEW.n(Math.abs(pl) / 1e6, 2) + "M";
+    $("crPL").style.color = pl < 0 ? "var(--seal)" : "var(--note)";
+    $("crTxt").innerHTML = "You borrow ¥100M, buy " + HEW.usd(usd) + ", and earn interest to " + HEW.usd(usdEnd) + ". Converting back at " + e.toFixed(1) + " gives ¥" + HEW.n(yenBack / 1e6, 2) + "M, against ¥" + HEW.n(owe / 1e6, 2) + "M owed. " +
+      (beMove > 0 ? "<b>Breakeven:</b> the trade loses money if the yen strengthens more than " + beMove.toFixed(1) + "% (to about " + be.toFixed(1) + " per dollar). That breakeven is the one-year forward rate from covered interest parity: hedging the trade would lock in exactly breakeven, with no profit. " : "<b>No cushion:</b> the dollar pays no more than the yen costs, so the trade loses money unless the yen weakens (USD/JPY above about " + be.toFixed(1) + "). ") +
+      "Many carry traders also use leverage, multiplying both the steady gains and the sudden losses.";
+  }
+  ["crS", "crJ", "crU", "crMove"].forEach(function (id) { $(id).addEventListener("input", carry); });
+  carry();
+
+  // ---------- Big Mac ----------
+  function bm() {
+    var u = num("bmU"), l = num("bmL"), x = num("bmX");
+    if (u <= 0 || x <= 0 || l <= 0) { $("bmP").textContent = "–"; $("bmV").textContent = "–"; $("bmTxt").textContent = "Enter positive prices and a positive exchange rate."; return; }
+    var p = l / u, val = (p / x - 1) * 100;
+    $("bmP").textContent = p.toFixed(p > 10 ? 1 : 3);
+    $("bmV").textContent = Math.abs(val) < 1 ? "fairly valued" : (val < 0 ? Math.abs(val).toFixed(0) + "% undervalued" : val.toFixed(0) + "% overvalued");
+    $("bmTxt").innerHTML = "A Big Mac abroad costs " + HEW.n(l, 2) + " local units, which at the market rate is <b>" + HEW.usd(l / x, 2) + "</b>, versus " + HEW.usd(u, 2) + " in the US. For prices to match, the exchange rate would have to be " + p.toFixed(2) + " per dollar instead of " + x.toFixed(2) + ".";
+  }
+  ["bmU", "bmL", "bmX"].forEach(function (id) { $(id).addEventListener("input", bm); });
+  bm();
+
+  // ---------- Trilemma ----------
+  var picked = [];
+  var TXT = {
+    "capital+fixed": "<b>Fixed rate + free capital flows → no independent monetary policy.</b> Interest rates must follow the anchor currency. Hong Kong and Saudi Arabia move their rates in step with the Fed; euro members share the ECB's rate.",
+    "capital+policy": "<b>Free capital flows + own interest rates → the exchange rate must float.</b> The choice of the US, the euro area, Japan, the UK, Canada and Australia.",
+    "fixed+policy": "<b>Fixed rate + own interest rates → capital controls.</b> Money can't move freely, so rates can differ from abroad without breaking the peg. China's approach, and the world's under Bretton Woods (1944–1971)."
+  };
+  var btns = Array.prototype.slice.call(document.querySelectorAll("#tri .pill"));
+  btns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var k = b.getAttribute("data-k"), i = picked.indexOf(k);
+      if (i >= 0) picked.splice(i, 1); else { picked.push(k); if (picked.length > 2) picked.shift(); }
+      btns.forEach(function (x) { x.setAttribute("aria-pressed", picked.indexOf(x.getAttribute("data-k")) >= 0 ? "true" : "false"); });
+      var key = picked.slice().sort().join("+");
+      $("triTxt").innerHTML = picked.length < 2 ? "Pick " + (2 - picked.length) + " more." : TXT[key];
+    });
+  });
+
+  // ---------- USD/JPY chart ----------
+  var D = [[1971,348],[1972,303],[1973,271],[1974,292],[1975,297],[1976,297],[1977,269],[1978,210],[1979,219],[1980,227],[1981,221],[1982,249],[1983,238],[1984,238],[1985,239],[1986,168],[1987,145],[1988,128],[1989,138],[1990,145],[1991,135],[1992,127],[1993,111],[1994,102],[1995,94],[1996,109],[1997,121],[1998,131],[1999,114],[2000,108],[2001,122],[2002,125],[2003,116],[2004,108],[2005,110],[2006,116],[2007,118],[2008,103],[2009,94],[2010,88],[2011,80],[2012,80],[2013,98],[2014,106],[2015,121],[2016,109],[2017,112],[2018,110],[2019,109],[2020,107],[2021,110],[2022,132],[2023,141],[2024,151],[2025,150],[2026,159]];
+  HEWChart.line($("chJPY"), {
+    aria: "Line chart of yen per dollar, annual averages 1971 to 2026 (2026 year to date)",
+    series: [{ name: "Yen per $", color: "var(--s1)", data: D }],
+    x: { min: 1971, max: 2026, ticks: [1971, 1980, 1990, 2000, 2010, 2026] },
+    y: { min: 0, max: 360, ticks: [0, 60, 120, 180, 240, 300, 360] },
+    ann: [{ x: 1985, label: "Plaza Accord" }, { x: 2011, label: "Strongest yen", dy: 150, left: true }],
+    tipX: function (v) { return String(v); }, tipFmt: function (v) { return "¥" + v + " per $"; }, xName: "Year"
+  });
+})();
+</script>
+</body>
+</html>

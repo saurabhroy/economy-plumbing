@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Booms and recessions · How the US Economy Works</title>
+<meta name="description" content="The business cycle explained: how recessions are dated, what causes them, aggregate demand and supply, the output gap, Okun's law, the Phillips curve, and the warning lights economists watch, including the Sahm rule and the yield curve. With an AD/AS model and US unemployment since 1948.">
+<meta property="og:title" content="Booms and recessions">
+<meta property="og:description" content="The business cycle, the output gap, the Phillips curve and the warning lights economists watch.">
+<meta property="og:site_name" content="How the US Economy Works">
+<meta property="og:image" content="https://saurabhroy.github.io/economy-plumbing/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="How the US economy works: a free, plain-English, interactive guide to money, banks, governments and global markets.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<script>try{var t=localStorage.getItem("hew-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body data-root="../" data-chapter="cycles">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><div class="topbar-in"><a class="brand" href="../index.html">How the US Economy Works</a><a class="tb-btn" href="../index.html#chapters">Chapters</a></div></header>
+<main id="main">
+<header class="chap-head">
+  <p class="kicker">Part 6 · The big picture · Chapter 17</p>
+  <h1>Booms and recessions</h1>
+  <p class="dek">Economies don't grow in a straight line. They speed up, overheat, stall and shrink, then recover. Here's how that cycle works, what causes recessions, how economists spot them early, and the trade-off between jobs and inflation that central banks wrestle with.</p>
+  <p class="meta"></p>
+</header>
+<div class="chap-grid">
+<nav class="toc" aria-label="In this chapter"></nav>
+<article class="prose">
+
+<h2 id="the-cycle">The business cycle</h2>
+<p class="lead-in">The <span class="g" data-g="business-cycle">business cycle</span> has four phases: <b>expansion</b>, when output and jobs grow; a <b>peak</b>; a <b>contraction</b> or recession, when activity shrinks; and a <b>trough</b>, after which recovery begins. "Cycle" is a slight misnomer: recessions don't arrive on a schedule, and expansions don't die of old age. The longest US expansion ran almost 11 years, from June 2009 to February 2020; some have lasted barely a year.</p>
+<figure class="fig figbox">
+  <p class="chart-title">US unemployment rate since 1948</p>
+  <p class="chart-sub">Annual averages, percent. Shaded bars are recessions dated by the NBER.</p>
+  <div id="chU"></div>
+  <figcaption>Source: Bureau of Labor Statistics (annual averages; 2025 approximate); National Bureau of Economic Research business cycle dates. Every recession shows up as a jump in unemployment.</figcaption>
+</figure>
+
+<h2 id="what-is-a-recession">What counts as a recession?</h2>
+<p>A popular rule of thumb says a <span class="g" data-g="recession">recession</span> is two consecutive quarters of falling GDP. That's not the official US definition. Recessions are dated by a committee of the <span class="g" data-g="nber">National Bureau of Economic Research</span>, a private nonprofit, which looks for "a significant decline in economic activity that is spread across the economy and lasts more than a few months," judged by employment, real income, spending, industrial production and more. In 2022, the first estimates showed GDP falling for two quarters in a row while jobs grew strongly, and the NBER declared no recession; later revisions turned the second of those quarters positive. In 2020, the recession lasted just two months.</p>
+<p>The NBER announces dates long after the fact (it declared the 2008 recession's start a year later), so it's no use for real-time forecasting. Since 1945 the US has had 12 recessions, averaging about 10 months, while expansions have averaged about five years.</p>
+
+<h2 id="causes">What causes recessions?</h2>
+<ul>
+  <li><strong>Demand shocks:</strong> households and businesses suddenly spend less, from a stock crash, a loss of confidence, or a collapse in housing.</li>
+  <li><strong>Supply shocks:</strong> something cuts the economy's ability to produce, like the oil embargo of 1973, the oil spike of 1990, or the pandemic shutdowns of 2020. These are nasty because they raise prices while cutting output.</li>
+  <li><strong>Financial crises:</strong> when banks and credit markets break, recessions tend to be deeper and recoveries slower (2008).</li>
+  <li><strong>Policy tightening:</strong> central banks fighting inflation often cause recessions deliberately or by overshooting, as in 1981–82 when Paul Volcker pushed rates near 20%.</li>
+</ul>
+<p>Most recessions combine several. Once one starts, the circular flow amplifies it: lower spending means lower incomes, which means lower spending.</p>
+
+<h2 id="ad-as">Aggregate demand and aggregate supply</h2>
+<p>Economists picture the whole economy with two curves. <span class="g" data-g="aggregate-demand">Aggregate demand</span> is total spending at each price level. <span class="g" data-g="aggregate-supply">Aggregate supply</span> is how much firms produce. In the short run, firms produce more when demand is strong (prices and wages adjust slowly); in the long run, output is limited by workers, capital and technology: <span class="g" data-g="potential-output">potential output</span>. The gap between actual and potential output is the <span class="g" data-g="output-gap">output gap</span>.</p>
+<div class="widget" id="adas">
+<p class="wh">Interactive model</p>
+<p class="wt">Shock the economy</p>
+<div class="wbtns" role="group" aria-label="Scenarios">
+  <button type="button" class="pill" data-p="reset">Reset</button>
+  <button type="button" class="pill" data-p="boom">Spending boom</button>
+  <button type="button" class="pill" data-p="slump">Demand collapses</button>
+  <button type="button" class="pill" data-p="oil">Oil shock</button>
+  <button type="button" class="pill" data-p="tech">Productivity boom</button>
+</div>
+<svg id="adSvg" viewBox="0 0 460 310" style="display:block;width:100%;max-width:560px;margin:4px auto 8px" role="img" aria-label="Aggregate demand and supply chart"></svg>
+<div class="row">
+  <div><label for="adD">Aggregate demand: <span id="adDO"></span></label><input type="range" id="adD" min="-20" max="20" step="2" value="0"></div>
+  <div><label for="adS">Short-run supply: <span id="adSO"></span></label><input type="range" id="adS" min="-20" max="20" step="2" value="0"></div>
+</div>
+<div class="readouts"><div>Output vs potential<span class="o" id="adY">–</span></div><div>Price level<span class="o" id="adP">–</span></div><div class="right">Unemployment (Okun)<span class="o" id="adU">–</span></div></div>
+<p class="result-line" id="adTxt"></p>
+</div>
+
+<h2 id="okun">Okun's law: output and jobs</h2>
+<p>In 1962 economist Arthur Okun noticed a stable relationship: when output falls below potential, unemployment rises. The modern rule of thumb, <span class="g" data-g="okuns-law">Okun's law</span>, says that each 1% shortfall of GDP below potential goes with about half a point more unemployment. It's not a law of nature, but it's held up decently for decades, and it's built into the model above.</p>
+<p>Not all unemployment is cyclical. <span class="g" data-g="frictional">Frictional unemployment</span> is people between jobs; <span class="g" data-g="structural">structural unemployment</span> comes from mismatches in skills or location; <span class="g" data-g="cyclical">cyclical unemployment</span> is caused by weak demand. Only the last is what monetary and fiscal policy can fix.</p>
+
+<h2 id="phillips">The Phillips curve: jobs vs inflation</h2>
+<p>In 1958 economist A.W. Phillips found that in Britain, wages grew faster when unemployment was low. The <span class="g" data-g="phillips-curve">Phillips curve</span> became a central idea: policymakers could, it seemed, choose a little more inflation in exchange for less unemployment.</p>
+<p>Then the 1970s broke it. Unemployment and inflation rose together: <span class="g" data-g="stagflation">stagflation</span>. Milton Friedman and Edmund Phelps had predicted why: once people <em>expect</em> inflation, they build it into wages and prices, so trying to hold unemployment below its natural rate only produces ever-rising inflation. The modern version says that inflation depends on expected inflation plus the strength of demand. The unemployment rate consistent with stable inflation is called the <span class="g" data-g="nairu">NAIRU</span>; it can't be observed, only estimated.</p>
+<p>The curve has had a strange recent history. In the late 2010s it looked flat: unemployment fell to 3.5% with little inflation. In 2021–22 it suddenly looked steep, as tight labor markets and supply shocks pushed inflation to 9%. Then inflation fell from 2023 to 2024 without unemployment rising much, the "<span class="g" data-g="soft-landing">soft landing</span>" many economists thought unlikely.</p>
+
+<h2 id="warning-lights">Warning lights</h2>
+<p>Because official recession dates come too late, economists watch indicators that tend to turn first:</p>
+<ul>
+  <li><strong>The yield curve.</strong> An inverted curve has preceded most recessions since the 1960s, though not every inversion led to one (see <a href="interest-rates.html#yield-curve">Interest rates and bonds</a>).</li>
+  <li><strong>The <span class="g" data-g="sahm-rule">Sahm rule</span>.</strong> Economist Claudia Sahm found that when the three-month average unemployment rate rises half a point above its lowest level in the previous year, the economy has almost always been in a recession. It triggered briefly in August 2024 without a recession following, a reminder that every rule has exceptions.</li>
+  <li><strong>Weekly jobless claims</strong>, the fastest read on layoffs.</li>
+  <li><strong>Purchasing managers' surveys</strong> of new orders.</li>
+  <li><strong>Leading indexes</strong> such as the Conference Board's, which combine several indicators.</li>
+  <li><strong>Credit conditions</strong>: banks tightening lending standards and widening credit spreads.</li>
+</ul>
+<div class="widget" id="sahm">
+<p class="wh">Calculator</p>
+<p class="wt">Check the Sahm rule</p>
+<p class="wd">Enter the last three monthly unemployment rates and the lowest three-month average from the past 12 months. Defaults are illustrative.</p>
+<div class="row">
+  <div><label for="sh1">Month 1 (%)</label><input type="number" id="sh1" value="4.3" step="0.1"></div>
+  <div><label for="sh2">Month 2 (%)</label><input type="number" id="sh2" value="4.2" step="0.1"></div>
+  <div><label for="sh3">Latest month (%)</label><input type="number" id="sh3" value="4.1" step="0.1"></div>
+  <div><label for="shL">Lowest 3-month average, past year (%)</label><input type="number" id="shL" value="4.0" step="0.1"></div>
+</div>
+<div class="readouts"><div>Sahm indicator<span class="o" id="shV">–</span></div><div class="right">Signal<span class="o" id="shS">–</span></div></div>
+</div>
+<div class="box now">
+<p class="bh">Where the cycle stands, late 2026</p>
+<p>The signals are mixed. Real GDP grew at a strong 4.3% rate in the third quarter and payrolls rose 165,000 in October, with unemployment at 4.1%. But inflation climbed back to 3.7% after the oil shock, the Fed raised rates in September, the 10-year yield rose above 5% in late September, and the broader U-6 measure of underemployment edged up to 7.9%. The risk economists debate is a mild version of 1970s stagflation: a supply shock that forces the Fed to choose between fighting inflation and protecting jobs.</p>
+</div>
+
+<h2 id="policy">Fighting the cycle</h2>
+<p>Since the 1930s, governments have tried to smooth the cycle. <b>Monetary policy</b> cuts rates in downturns and raises them in booms. <b>Fiscal policy</b> works through automatic stabilizers and, in deep recessions, stimulus. Postwar recessions have been shorter and milder than those before the Depression, partly thanks to these tools, deposit insurance, and a bigger, steadier service economy. But policy can also cause cycles, by staying too loose for too long (inflating bubbles) or tightening too hard.</p>
+
+<div class="box myth">
+<p class="bh">Myth vs fact</p>
+<p class="claim">"Expansions die of old age."</p>
+<p>There's no evidence that the chance of a recession rises simply because an expansion has lasted a long time. Australia went nearly 29 years without a recession, from 1991 to 2020. Expansions end because of shocks, imbalances or policy mistakes, not because of the calendar.</p>
+</div>
+
+<div class="box key">
+<p class="bh">Key takeaways</p>
+<ul>
+  <li>The business cycle alternates between expansions and recessions of very irregular length.</li>
+  <li>US recessions are dated by the NBER using many indicators, not just two quarters of falling GDP.</li>
+  <li>Demand shocks, supply shocks, financial crises and policy tightening cause recessions; the circular flow amplifies them.</li>
+  <li>The output gap links to unemployment through Okun's law and to inflation through the Phillips curve.</li>
+  <li>Expectations matter: the 1970s showed there's no lasting trade-off between inflation and unemployment.</li>
+  <li>Indicators like the yield curve and the Sahm rule give early warnings but aren't infallible.</li>
+</ul>
+</div>
+
+<div class="quiz" data-title="Booms and recessions">
+<script type="application/json">
+[
+{"q":"Who officially dates US recessions?","o":["The Federal Reserve","The Bureau of Economic Analysis","A committee of the National Bureau of Economic Research","Congress"],"a":2,"w":"The NBER's Business Cycle Dating Committee uses a broad set of indicators."},
+{"q":"An oil supply shock typically causes...","o":["Higher output and lower prices","Lower output and higher prices","Higher output and higher prices","No change"],"a":1,"w":"A supply shock shifts short-run aggregate supply left: stagflation."},
+{"q":"By Okun's law, if GDP is 2% below potential, unemployment is roughly...","o":["The same","About 1 point above normal","About 4 points above normal","Lower than normal"],"a":1,"w":"About half a point of unemployment for each point of output gap."},
+{"q":"What broke the simple Phillips curve in the 1970s?","o":["Better data","Rising inflation expectations that got built into wages and prices","Lower oil prices","The gold standard"],"a":1,"w":"Friedman and Phelps showed that once people expect inflation, the trade-off shifts, producing stagflation."}
+]
+</script>
+</div>
+
+<div class="box deeper">
+<p class="bh">Go deeper: sources and reading</p>
+<ul>
+  <li>National Bureau of Economic Research, <a href="https://www.nber.org/research/business-cycle-dating">US Business Cycle Expansions and Contractions</a>.</li>
+  <li>Bureau of Labor Statistics, <a href="https://www.bls.gov/cps/">Current Population Survey</a> (unemployment rate history).</li>
+  <li>Claudia Sahm, "Direct Stimulus Payments to Individuals" (Brookings Hamilton Project, 2019), which introduced the Sahm rule.</li>
+  <li>A.W. Phillips, "The Relation between Unemployment and the Rate of Change of Money Wage Rates," <i>Economica</i> (1958).</li>
+  <li>Milton Friedman, "The Role of Monetary Policy," AEA Presidential Address (1968).</li>
+  <li>Arthur Okun, "Potential GNP: Its Measurement and Significance" (1962).</li>
+  <li>Olivier Blanchard, <i>Macroeconomics</i>, the standard intermediate textbook.</li>
+</ul>
+</div>
+
+</article>
+</div>
+</main>
+<footer class="site-foot"></footer>
+<script src="../assets/icons.js"></script>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/sections.js"></script>
+<script src="../assets/site.js"></script>
+<script src="../assets/charts.js"></script>
+<script>
+(function () {
+  "use strict";
+  function $(id) { return document.getElementById(id); }
+  var U = [3.8,5.9,5.3,3.3,3.0,2.9,5.5,4.4,4.1,4.3,6.8,5.5,5.5,6.7,5.5,5.7,5.2,4.5,3.8,3.8,3.6,3.5,4.9,5.9,5.6,4.9,5.6,8.5,7.7,7.1,6.1,5.8,7.1,7.6,9.7,9.6,7.5,7.2,7.0,6.2,5.5,5.3,5.6,6.8,7.5,6.9,6.1,5.6,5.4,4.9,4.5,4.2,4.0,4.7,5.8,6.0,5.5,5.1,4.6,4.6,5.8,9.3,9.6,8.9,8.1,7.4,6.2,5.3,4.9,4.4,3.9,3.7,8.1,5.4,3.6,3.6,4.0,4.3];
+  var data = U.map(function (v, i) { return [1948 + i, v]; });
+  var REC = [[1948.9, 1949.8], [1953.6, 1954.4], [1957.6, 1958.3], [1960.3, 1961.1], [1969.95, 1970.9], [1973.9, 1975.2], [1980.0, 1980.55], [1981.55, 1982.9], [1990.55, 1991.2], [2001.2, 2001.9], [2007.95, 2009.5], [2020.1, 2020.35]];
+  HEWChart.line($("chU"), {
+    aria: "US unemployment rate 1948 to 2025 with recessions shaded", h: 280,
+    series: [{ name: "Jobless rate", color: "var(--s1)", data: data }],
+    shade: REC, x: { min: 1948, max: 2025, ticks: [1950, 1960, 1970, 1980, 1990, 2000, 2010, 2025] },
+    y: { min: 0, max: 11, ticks: [0, 2, 4, 6, 8, 10], fmt: function (v) { return v + "%"; } },
+    tipX: String, tipFmt: function (v) { return v.toFixed(1) + "%"; }, xName: "Year", tableRows: 80
+  });
+  // AD/AS
+  var NS = "http://www.w3.org/2000/svg", svg = $("adSvg");
+  function el(t, a) { var e = document.createElementNS(NS, t); for (var k in a) e.setAttribute(k, a[k]); svg.appendChild(e); return e; }
+  var X0 = 50, Y0 = 270, W = 380, H = 240, YMIN = 70, YMAX = 130, PMIN = 70, PMAX = 130;
+  function x(y) { return X0 + (y - YMIN) / (YMAX - YMIN) * W; }
+  function y(p) { return Y0 - (p - PMIN) / (PMAX - PMIN) * H; }
+  // AD: P = 200 - Y + d ; SRAS: P = Y + s' where s shift moves left (negative = less supply => higher P)
+  function draw() {
+    var d = +$("adD").value, s = +$("adS").value;
+    $("adDO").textContent = d === 0 ? "normal" : (d > 0 ? "+" : "") + d;
+    $("adSO").textContent = s === 0 ? "normal" : (s > 0 ? "+" : "") + s;
+    svg.innerHTML = "";
+    el("line", { x1: X0, y1: Y0, x2: X0 + W, y2: Y0, style: "stroke:var(--slate)" });
+    el("line", { x1: X0, y1: Y0, x2: X0, y2: Y0 - H, style: "stroke:var(--slate)" });
+    var t1 = el("text", { x: X0 + W, y: Y0 + 24, "text-anchor": "end", style: "fill:var(--ink2);font:13px var(--sans)" }); t1.textContent = "Real output →";
+    var t2 = el("text", { x: X0 - 6, y: Y0 - H - 8, style: "fill:var(--ink2);font:13px var(--sans)" }); t2.textContent = "↑ Price level";
+    el("line", { x1: x(100), x2: x(100), y1: Y0, y2: Y0 - H, style: "stroke:var(--ink);stroke-width:2;stroke-dasharray:6 4" });
+    var lp = el("text", { x: x(100) + 6, y: Y0 - H + 16, style: "fill:var(--ink);font:600 12px var(--sans)" }); lp.textContent = "Potential output";
+    function line(f, col, lab, lx, left) {
+      var a = 72, b = 128;
+      el("line", { x1: x(a), y1: y(f(a)), x2: x(b), y2: y(f(b)), style: "stroke:" + col + ";stroke-width:2.5" });
+      var tt = el("text", { x: x(lx) + (left ? -8 : 4), y: Math.max(16, y(f(lx)) - 6), "text-anchor": left ? "end" : "start", style: "fill:" + col + ";font:600 13px var(--sans)" }); tt.textContent = lab;
+    }
+    line(function (Y) { return 200 - Y; }, "var(--s1)", "", 125);
+    line(function (Y) { return Y; }, "var(--s2)", "", 125);
+    Array.prototype.forEach.call(svg.querySelectorAll("line"), function (l, i) { if (i >= 3) l.style.opacity = 0.3; });
+    line(function (Y) { return 200 - Y + d; }, "var(--s1)", "Demand", 122);
+    line(function (Y) { return Y - s; }, "var(--s2)", "Supply", 112, true);
+    var Ye = (200 + d + s) / 2, Pe = 200 - Ye + d;
+    el("circle", { cx: x(Ye), cy: y(Pe), r: 7, style: "fill:var(--ink);stroke:var(--card);stroke-width:2" });
+    var gap = Ye - 100, u = 4.2 - 0.5 * gap;
+    $("adY").textContent = (gap >= 0 ? "+" : "−") + Math.abs(gap).toFixed(0) + "%";
+    $("adP").textContent = (Pe - 100 >= 0 ? "+" : "−") + Math.abs(Pe - 100).toFixed(0) + "%";
+    $("adU").textContent = u.toFixed(1) + "%";
+    var t, dp = Pe - 100;
+    if (d === 0 && s === 0) t = "The economy is at potential: no output gap, stable prices, unemployment near its natural rate.";
+    else if (gap > 0 && dp > 0) t = "Output is above potential and prices are rising: the economy is <b>overheating</b>. The Fed would raise rates to cool demand.";
+    else if (gap < 0 && dp < 0) t = "Output is below potential and prices are falling: a <b>demand-driven recession</b>. (In practice inflation usually just slows rather than prices actually falling.) Cutting rates and fiscal stimulus both point the same way.";
+    else if (gap < 0 && dp > 0) t = "Output falls <i>and</i> prices rise: <b>stagflation</b>, the classic result of a supply shock. Fighting inflation deepens the slump; fighting the slump worsens inflation. This is the Fed's hardest case, and the 2026 oil shock's risk.";
+    else if (gap > 0 && dp < 0) t = "Output rises and prices fall: a <b>positive supply shock</b>, like the productivity boom of the late 1990s. The best of both worlds, while it lasts.";
+    else if (gap > 0) t = "Demand and supply grew by the same amount: output rises above potential with prices steady.";
+    else if (gap < 0) t = "Demand and supply shrank by the same amount: output falls below potential with prices steady, a slump without the usual drop in inflation.";
+    else t = "Output is back at potential, but the price level is " + (dp > 0 ? "higher: more demand has been met with less supply." : "lower: less demand has been met with more supply.");
+    $("adTxt").innerHTML = t + " (Unemployment uses Okun's rule of thumb from a 4.2% baseline.)";
+    HEW.fitText(svg, 12);
+  }
+  window.addEventListener("resize", function () { HEW.fitText(svg, 12); });
+  var P = { reset: [0, 0], boom: [14, 0], slump: [-16, 0], oil: [0, -14], tech: [0, 14] };
+  Array.prototype.forEach.call(document.querySelectorAll("#adas [data-p]"), function (b) {
+    b.addEventListener("click", function () { var p = P[b.getAttribute("data-p")]; $("adD").value = p[0]; $("adS").value = p[1]; draw(); });
+  });
+  ["adD", "adS"].forEach(function (id) { $(id).addEventListener("input", draw); }); draw();
+  // Sahm
+  function sahm() {
+    var a = (parseFloat($("sh1").value) + parseFloat($("sh2").value) + parseFloat($("sh3").value)) / 3, low = parseFloat($("shL").value);
+    if (!isFinite(a) || !isFinite(low)) { $("shV").textContent = "–"; $("shS").textContent = "–"; $("shS").style.color = ""; return; }
+    var v = a - low;
+    $("shV").textContent = (v >= 0 ? "+" : "−") + Math.abs(v).toFixed(2) + " pts";
+    $("shS").textContent = v >= 0.5 ? "Triggered" : v >= 0.3 ? "Watch" : "No signal";
+    $("shS").style.color = v >= 0.5 ? "var(--seal)" : v >= 0.3 ? "var(--cert-edge)" : "var(--note)";
+  }
+  ["sh1", "sh2", "sh3", "shL"].forEach(function (id) { $(id).addEventListener("input", sahm); }); sahm();
+})();
+</script>
+</body>
+</html>

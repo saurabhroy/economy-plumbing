@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stocks and the stock market · How the US Economy Works</title>
+<meta name="description" content="What a share is, how stock prices are set in an order book, how to value a company, why interest rates move stock prices, bubbles and crashes, and why most investors now buy index funds. With an order book, a valuation model and a fee calculator.">
+<meta property="og:title" content="Stocks and the stock market">
+<meta property="og:description" content="What a share is, how prices are set, how to value a company, and why most investors buy the whole market.">
+<meta property="og:site_name" content="How the US Economy Works">
+<meta property="og:image" content="https://saurabhroy.github.io/economy-plumbing/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="How the US economy works: a free, plain-English, interactive guide to money, banks, governments and global markets.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<script>try{var t=localStorage.getItem("hew-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<style>
+.ob{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-variant-numeric:tabular-nums}
+.ob h5{margin:0 0 6px;font:600 13px var(--sans);text-transform:uppercase;letter-spacing:.05em;color:var(--slate)}
+.ob .lv{display:grid;grid-template-columns:1fr auto;gap:8px;padding:5px 10px;border-radius:8px;font-size:14.5px;margin-bottom:3px;position:relative;overflow:hidden}
+.ob .lv i{position:absolute;top:0;bottom:0;opacity:.18}
+.ob .bids .lv i{right:0;background:var(--note)} .ob .asks .lv i{left:0;background:var(--seal)}
+.ob .lv span,.ob .lv b{position:relative}
+.ob .lv.hit{outline:2px solid var(--ink)}
+</style>
+</head>
+<body data-root="../" data-chapter="stocks">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><div class="topbar-in"><a class="brand" href="../index.html">How the US Economy Works</a><a class="tb-btn" href="../index.html#chapters">Chapters</a></div></header>
+<main id="main">
+<header class="chap-head">
+  <p class="kicker">Part 5 · Markets and finance · Chapter 14</p>
+  <h1>Stocks and the stock market</h1>
+  <p class="dek">A share of stock is a slice of a company's future profits. Here's how those slices are priced every millisecond, how to think about what a company is worth, why interest rates matter so much, and why most investors have stopped trying to pick winners.</p>
+  <p class="meta"></p>
+</header>
+<div class="chap-grid">
+<nav class="toc" aria-label="In this chapter"></nav>
+<article class="prose">
+
+<h2 id="what-is-a-share">What a share is</h2>
+<p class="lead-in">A <span class="g" data-g="stock">share of stock</span> is a fractional ownership stake in a company. If a company has 1 billion shares and you own 1,000, you own one millionth of it: a millionth of its factories, patents and cash, a millionth of its future profits, and a vote at its annual meeting. Unlike a bondholder, you're not promised anything. You get what's left after workers, suppliers, lenders and the tax collector are paid.</p>
+<p>Two inventions made modern stock markets possible. <b>Limited liability</b> means shareholders can lose only what they invested, not their homes, if the company goes bust. And <b>tradable shares</b> mean you can sell your stake to someone else instead of waiting for the company to pay you back. The Dutch East India Company, founded in 1602, was the first company whose shares traded publicly, in Amsterdam. In New York, 24 brokers signed the Buttonwood Agreement under a tree on Wall Street in 1792, the origin of the New York Stock Exchange.</p>
+
+<h3>Why companies sell shares</h3>
+<p>To raise money without borrowing. In an <span class="g" data-g="ipo">initial public offering (IPO)</span>, a company sells new shares to the public, usually with investment banks' help, and lists them on an exchange. After that, most trading is between investors; the company gets no money when you buy its shares from someone else. But a high share price still helps it: it can issue more shares, pay employees in stock, and buy other companies with its shares.</p>
+
+<h3>How shareholders get paid</h3>
+<ul>
+  <li><strong><span class="g" data-g="dividend">Dividends</span>:</strong> cash paid out of profits, often quarterly.</li>
+  <li><strong><span class="g" data-g="buyback">Buybacks</span>:</strong> the company buys its own shares, so each remaining share owns a bigger slice. S&amp;P 500 companies have spent close to $1 trillion a year on buybacks in 2024 and 2025.</li>
+  <li><strong>Growth:</strong> profits reinvested in the business, which raises what the company, and each share, is worth.</li>
+</ul>
+
+<h2 id="how-prices-are-set">How a stock's price is set</h2>
+<p>There's no official price for a stock. There's an <b>order book</b>: a list of everyone currently willing to buy (bids) and sell (asks, or offers), at various prices. The "price" you see is usually the last trade, and it changes whenever someone decides to cross the gap between the best bid and best ask. <span class="g" data-g="market-maker">Market makers</span> keep both sides stocked, earning the small spread in between.</p>
+<div class="widget" id="obw">
+<p class="wh">Interactive</p>
+<p class="wt">Trade against an order book</p>
+<p class="wd">Place a market order and watch it eat through the book. Big orders move the price, which is why large investors break their trades into small pieces.</p>
+<div class="ob"><div class="bids"><h5>Bids (buyers)</h5><div id="obB"></div></div><div class="asks"><h5>Asks (sellers)</h5><div id="obA"></div></div></div>
+<div class="row" style="margin-top:12px">
+  <div><label for="obQ">Shares to trade</label><input type="number" id="obQ" value="1500" step="100" min="100"></div>
+  <div style="align-self:end;display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="pill primary" id="obBuy">Market buy</button><button type="button" class="pill" id="obSell">Market sell</button><button type="button" class="pill" id="obReset">Reset book</button></div>
+</div>
+<p class="result-line" id="obTxt">The best bid is $99.98 and the best ask is $100.02: a spread of 4 cents.</p>
+</div>
+<p>By the mid-2020s close to half of US stock trading happened off the main exchanges, through wholesalers that execute retail orders and through private "dark pools," and high-frequency trading firms act as market makers, trading in microseconds. The result is that spreads for big stocks are a penny or two, far cheaper than a generation ago.</p>
+
+<div class="film" data-film="stock-trade"></div>
+
+<div class="anat" data-title="Who handles a stock trade" data-dek="From your phone to the vault where the shares are recorded.">
+<script type="application/json">
+{
+"tiers": [
+{
+"k": "cust",
+"n": "Layer 1",
+"t": "Investors",
+"cards": [
+{
+"i": "person",
+"b": "Individuals",
+"s": "Through brokerage accounts, 401(k)s and IRAs."
+},
+{
+"i": "pie",
+"b": "Institutions",
+"s": "Pension funds, mutual funds, index funds, hedge funds, often trading via algorithms."
+}
+]
+},
+{
+"down": "orders",
+"up": "fills"
+},
+{
+"k": "cust",
+"n": "Layer 2",
+"t": "Brokers",
+"cards": [
+{
+"i": "briefcase",
+"b": "Brokers",
+"s": "Hold your account and route your orders; legally required to seek the best execution.",
+"x": "Schwab, Fidelity, Robinhood, Interactive Brokers"
+},
+{
+"i": "cash",
+"b": "Payment for order flow",
+"s": "Some wholesalers pay brokers for retail orders. Allowed in the US; banned or restricted in the UK and EU."
+}
+]
+},
+{
+"down": "route orders",
+"up": "report fills"
+},
+{
+"k": "market",
+"n": "Layer 3",
+"t": "Where orders get filled",
+"cards": [
+{
+"i": "screen",
+"b": "Wholesale market makers",
+"s": "Fill most US retail orders from their own inventory.",
+"x": "Citadel Securities, Virtu"
+},
+{
+"i": "exchange",
+"b": "Exchanges",
+"s": "Public order books that set the best displayed prices; about 16 in the US.",
+"x": "NYSE (Intercontinental Exchange), Nasdaq, Cboe"
+},
+{
+"i": "lock",
+"b": "Alternative trading systems",
+"s": "Private venues, sometimes called dark pools, mostly for institutions.",
+"x": "Run by banks and independent firms"
+},
+{
+"i": "server",
+"b": "High-frequency traders",
+"s": "Algorithmic firms supplying much of the liquidity in microseconds."
+}
+]
+},
+{
+"down": "clear and settle",
+"up": "confirm"
+},
+{
+"k": "plumb",
+"n": "Layer 4",
+"t": "Plumbing",
+"cards": [
+{
+"i": "chart",
+"b": "Consolidated tape",
+"s": "Publishes every trade and the best prices across all exchanges.",
+"x": "The securities information processors"
+},
+{
+"i": "shield",
+"b": "NSCC",
+"s": "Clearinghouse that guarantees trades: buyer to every seller, seller to every buyer.",
+"x": "Part of DTCC"
+},
+{
+"i": "vault",
+"b": "DTC",
+"s": "Holds almost all US shares electronically, in the name of its nominee, Cede & Co.",
+"x": "Part of DTCC; settlement is T+1 since May 2024"
+}
+]
+},
+{
+"k": "rules",
+"n": "Layer 5",
+"t": "Who watches",
+"cards": [
+{
+"i": "scales",
+"b": "SEC",
+"s": "Federal securities regulator."
+},
+{
+"i": "doc",
+"b": "FINRA",
+"s": "Industry regulator that oversees brokers."
+},
+{
+"i": "server",
+"b": "Consolidated Audit Trail",
+"s": "Records every order, change and cancellation across US markets."
+}
+]
+}
+]
+}
+</script>
+</div>
+
+<h2 id="valuation">What is a company worth?</h2>
+<p>A share is worth the <span class="g" data-g="present-value">present value</span> of all the cash it will ever deliver to its owners. That's the idea behind a <span class="g" data-g="dcf">discounted cash flow</span> valuation: forecast future profits, then discount them back to today at a rate that reflects interest rates and risk.</p>
+<p>The simplest version, the Gordon growth model, assumes profits grow at a steady rate forever:</p>
+<p class="eq">Value = Next year's cash to shareholders ÷ (Required return − Growth rate)</p>
+<div class="widget" id="val">
+<p class="wh">Model</p>
+<p class="wt">Value a company</p>
+<p class="wd">A company will pay out $5 per share next year. Change the growth rate and the return investors require, and see how sensitive the value is.</p>
+<label for="vlG">Long-run growth: <span id="vlGO"></span></label>
+<input type="range" id="vlG" min="0" max="7" step="0.25" value="4">
+<label for="vlR">Required return (safe rate + risk premium): <span id="vlRO"></span></label>
+<input type="range" id="vlR" min="5" max="14" step="0.25" value="9">
+<div class="readouts"><div>Value per share<span class="o" id="vlV">–</span></div><div class="right">Implied P/E (if $5 is all profit)<span class="o" id="vlPE">–</span></div></div>
+<p class="result-line" id="vlTxt"></p>
+</div>
+<p>Two lessons fall out. First, valuations are extremely sensitive to assumptions: nudge growth or the discount rate by a point and the "right" price can move by a quarter or more. That's why reasonable analysts disagree so much. Second, <strong>interest rates matter</strong>. When safe yields rise, investors demand more from stocks too, and the present value of distant profits shrinks most. That's why fast-growing tech stocks, whose profits lie far in the future, tend to fall hardest when rates rise, as in 2022.</p>
+
+<h3>The P/E ratio</h3>
+<p>The most common shortcut is the <span class="g" data-g="pe-ratio">price-to-earnings ratio</span>: share price divided by annual profit per share. A P/E of 20 means you pay $20 for each $1 of yearly earnings; flipped, that's a 5% "earnings yield." Over the long run the S&amp;P 500 has averaged a P/E in the mid-teens, but it has spent much of the 2020s above 20, reflecting low rates for years and enthusiasm for the biggest technology companies. Economist Robert Shiller's cyclically adjusted P/E, which averages earnings over ten years, is a popular gauge of whether the whole market looks expensive.</p>
+
+<h2 id="indexes">Indexes and the market</h2>
+<ul>
+  <li><strong>The Dow Jones Industrial Average</strong> (1896): 30 large companies, weighted oddly by share price. Famous, but a poor measure.</li>
+  <li><strong>The S&amp;P 500</strong> (1957): 500 large US companies weighted by <span class="g" data-g="market-cap">market capitalization</span>. The standard benchmark. By 2025 its ten biggest companies made up more than a third of its value, the most concentrated in decades; Nvidia became the first company worth $5 trillion in October 2025.</li>
+  <li><strong>The Nasdaq Composite</strong>: everything on the Nasdaq exchange, heavy in technology.</li>
+  <li><strong>Global indexes</strong> like MSCI's, in which US companies make up more than half of the world's stock market value.</li>
+</ul>
+
+<h2 id="returns-and-risk">Returns and risk</h2>
+<p>Over the past century, US stocks have returned roughly 10% a year on average including dividends, about 7% after inflation, far more than bonds or cash. That extra return, the <span class="g" data-g="equity-risk-premium">equity risk premium</span>, is payment for enduring gut-wrenching drops:</p>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th>Bear market</th><th class="r">Peak to trough</th><th>What happened</th></tr></thead>
+<tbody>
+<tr><th>1929–1932</th><td class="r neg">−86%</td><td>The crash and the Great Depression</td></tr>
+<tr><th>1973–1974</th><td class="r neg">−48%</td><td>Oil shock, inflation, Watergate</td></tr>
+<tr><th>1987</th><td class="r neg">−34%</td><td>Black Monday: −20.5% in a single day</td></tr>
+<tr><th>2000–2002</th><td class="r neg">−49%</td><td>The dot-com bust (Nasdaq fell 78%)</td></tr>
+<tr><th>2007–2009</th><td class="r neg">−57%</td><td>The financial crisis</td></tr>
+<tr><th>2020</th><td class="r neg">−34%</td><td>COVID, recovered within five months</td></tr>
+<tr><th>2022</th><td class="r neg">−25%</td><td>Inflation and rate hikes</td></tr>
+</tbody>
+</table>
+</div>
+<p style="font-family:var(--sans);font-size:14px;color:var(--ink2)">S&amp;P 500 (or its predecessor index), price only. A <span class="g" data-g="bear-market">bear market</span> is a fall of 20% or more; a correction is 10%.</p>
+
+<h2 id="index-funds">Why most people buy the whole market</h2>
+<p>In 1976 John Bogle's Vanguard launched the first index mutual fund for ordinary investors, mocked at the time as "Bogle's folly." The idea: instead of paying professionals to pick winners, simply buy every stock in the index at very low cost. Decades of evidence vindicated it. S&amp;P's SPIVA scorecards consistently find that around 90% of actively managed US large-company funds trail the S&amp;P 500 over 15 years, after fees. At the end of 2023, passive funds overtook active ones in US fund assets for the first time.</p>
+<p>Why is beating the market so hard? The <span class="g" data-g="efficient-market">efficient market hypothesis</span>, developed by Eugene Fama, holds that prices already reflect available information, so there's no easy edge. Markets aren't perfectly efficient (Fama shared the 2013 Nobel with Robert Shiller, who documented bubbles), but they're efficient enough that, after fees, most stock pickers lose to the index. And fees compound just like returns:</p>
+<div class="widget" id="fee">
+<p class="wh">Calculator</p>
+<p class="wt">What fees cost over a lifetime</p>
+<div class="row">
+  <div><label for="feA">Invest each month ($)</label><input type="number" id="feA" value="500" step="50"></div>
+  <div><label for="feR">Return before fees (%)</label><input type="number" id="feR" value="7" step="0.5"></div>
+  <div><label for="feY">Years</label><input type="number" id="feY" value="35" step="1"></div>
+</div>
+<div class="readouts"><div>Index fund (0.05% fee)<span class="o" id="feL">–</span></div><div class="right">Active fund (1.0% fee)<span class="o" id="feH">–</span></div></div>
+<p class="result-line" id="feTxt"></p>
+</div>
+
+<h2 id="bubbles">Bubbles and crashes</h2>
+<p>Sometimes prices detach from any reasonable valuation, because people buy expecting prices to keep rising. Historian Charles Kindleberger described the pattern: a new technology or opportunity, easy credit, rising prices that attract newcomers, euphoria ("this time is different"), then a shock and a rush for the exits.</p>
+<ul>
+  <li><strong>The South Sea Bubble (1720):</strong> shares in a British trading company rose eightfold in months, then collapsed. Isaac Newton reportedly lost a fortune.</li>
+  <li><strong>1929:</strong> stocks bought with borrowed money doubled in two years; the crash and the Depression followed.</li>
+  <li><strong>The dot-com bubble (1995–2000):</strong> internet companies with no profits reached huge valuations. The Nasdaq peaked on March 10, 2000 and fell 78% by October 2002. The internet was real; many of the companies weren't.</li>
+  <li><strong>Meme stocks (2021):</strong> retail traders coordinating online drove GameStop up more than tenfold in weeks, squeezing hedge funds that had bet against it with <span class="g" data-g="short-selling">short sales</span>.</li>
+</ul>
+<p>Spotting a bubble in real time is notoriously hard; the debate over whether the artificial intelligence boom of 2023–2026 is one is a live example. The <a href="crises.html">crises chapter</a> covers what happens when bubbles are financed with debt.</p>
+
+<div class="box myth">
+<p class="bh">Myth vs fact</p>
+<p class="claim">"The stock market is the economy."</p>
+<p>The market reflects expected future profits of large public companies, discounted at current interest rates. The economy is everyone's jobs and incomes today. They can diverge for long stretches: stocks soared in 2020 while unemployment was above 10%, because interest rates collapsed and big tech companies thrived. And ownership is concentrated: about six in ten Americans own some stock, directly or through retirement accounts, but the richest 10% of households own roughly 90% of it.</p>
+</div>
+
+<div class="box key">
+<p class="bh">Key takeaways</p>
+<ul>
+  <li>A share is part-ownership of a company's assets and future profits, with limited liability.</li>
+  <li>Prices are set continuously in order books; big orders move prices.</li>
+  <li>A stock is worth the present value of future cash to shareholders, so valuations are sensitive to growth assumptions and interest rates.</li>
+  <li>US stocks have returned about 7% a year after inflation over a century, with deep and sometimes long bear markets.</li>
+  <li>Most active funds trail low-cost index funds after fees; fees compound against you.</li>
+  <li>Bubbles form when people buy because prices are rising; they're easier to identify afterward.</li>
+</ul>
+</div>
+
+<div class="quiz" data-title="Stocks and the stock market">
+<script type="application/json">
+[
+{"q":"When you buy a share on the stock exchange, who usually gets your money?","o":["The company","Another investor who sold it","The exchange","The SEC"],"a":1,"w":"After the IPO, most trading is between investors. The company only raises money when it issues new shares."},
+{"q":"Interest rates rise sharply. Which stocks tend to fall most?","o":["Companies with steady profits today","Fast-growing companies whose profits are far in the future","Utilities","They all fall equally"],"a":1,"w":"Distant profits are discounted more heavily when rates rise, so long-duration growth stocks are most sensitive."},
+{"q":"A stock trades at $60 and earned $3 per share last year. What's its P/E?","o":["3","18","20","63"],"a":2,"w":"60 ÷ 3 = 20. Its earnings yield is 5%."},
+{"q":"What share of actively managed US large-cap funds trail the S&P 500 over 15 years, according to SPIVA?","o":["About 10%","About 50%","About 90%","None"],"a":2,"w":"Around nine in ten, after fees, in S&P's long-running scorecards."}
+]
+</script>
+</div>
+
+<div class="box deeper">
+<p class="bh">Go deeper: sources and reading</p>
+<ul>
+  <li>S&amp;P Dow Jones Indices, <a href="https://www.spglobal.com/spdji/en/research-insights/spiva/">SPIVA scorecards</a>.</li>
+  <li>Federal Reserve, <a href="https://www.federalreserve.gov/releases/z1/dataviz/dfa/">Distributional Financial Accounts</a>, on who owns stocks.</li>
+  <li>Burton Malkiel, <i>A Random Walk Down Wall Street</i>; John Bogle, <i>The Little Book of Common Sense Investing</i>.</li>
+  <li>Robert Shiller, <i>Irrational Exuberance</i> (3rd ed., 2015).</li>
+  <li>Charles Kindleberger and Robert Aliber, <i>Manias, Panics, and Crashes</i>.</li>
+  <li>Elroy Dimson, Paul Marsh and Mike Staunton, <i>Triumph of the Optimists</i> and the annual UBS Global Investment Returns Yearbook.</li>
+  <li>Aswath Damodaran's free <a href="https://pages.stern.nyu.edu/~adamodar/">valuation data and lectures</a> (NYU Stern).</li>
+</ul>
+</div>
+
+</article>
+</div>
+</main>
+<footer class="site-foot"></footer>
+<script src="../assets/icons.js"></script>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/sections.js"></script>
+<script src="../assets/site.js"></script>
+<script src="../assets/films.js"></script>
+<script src="../assets/film.js"></script>
+<script>
+(function () {
+  "use strict";
+  function $(id) { return document.getElementById(id); }
+  // Order book
+  var B0 = [[99.98, 400], [99.95, 600], [99.90, 900], [99.80, 1500], [99.60, 2500], [99.30, 4000]];
+  var A0 = [[100.02, 300], [100.05, 700], [100.10, 1000], [100.25, 1600], [100.50, 2600], [100.90, 4000]];
+  var B, A;
+  function reset() { B = B0.map(function (x) { return x.slice(); }); A = A0.map(function (x) { return x.slice(); }); paint([], []); $("obTxt").textContent = "The best bid is $99.98 and the best ask is $100.02: a spread of 4 cents."; }
+  function paint(hitB, hitA) {
+    var mx = 4000;
+    $("obB").innerHTML = B.map(function (l, i) { return '<div class="lv' + (hitB.indexOf(i) >= 0 ? " hit" : "") + '"><i style="width:' + (l[1] / mx * 100) + '%"></i><span>$' + l[0].toFixed(2) + "</span><b>" + HEW.n(l[1]) + "</b></div>"; }).join("") || "<p>Empty</p>";
+    $("obA").innerHTML = A.map(function (l, i) { return '<div class="lv' + (hitA.indexOf(i) >= 0 ? " hit" : "") + '"><i style="width:' + (l[1] / mx * 100) + '%"></i><span>$' + l[0].toFixed(2) + "</span><b>" + HEW.n(l[1]) + "</b></div>"; }).join("") || "<p>Empty</p>";
+  }
+  function trade(side) {
+    var q = Math.max(1, parseInt($("obQ").value, 10) || 0), book = side === "buy" ? A : B, left = q, cost = 0, last = null;
+    if (!book.length) { $("obTxt").textContent = "Nothing left on that side of the book. Reset it to trade again."; return; }
+    var start = book[0][0]; // best price before this order: impact is measured from here
+    for (var i = 0; i < book.length && left > 0; i++) {
+      var take = Math.min(left, book[i][1]);
+      cost += take * book[i][0]; left -= take; book[i][1] -= take; last = book[i][0];
+    }
+    var done = q - left;
+    if (side === "buy") { A = A.filter(function (l) { return l[1] > 0; }); } else { B = B.filter(function (l) { return l[1] > 0; }); }
+    paint([], []);
+    var avg = cost / done;
+    $("obTxt").innerHTML = "You " + (side === "buy" ? "bought " : "sold ") + HEW.n(done) + " shares at an average of <b>$" + avg.toFixed(3) + "</b>; the last fill was $" + last.toFixed(2) + ". " +
+      (left > 0 ? HEW.n(left) + " shares couldn't be filled. " : "") + "Your order moved the price " + Math.abs((last - start) / start * 100).toFixed(2) + "% and cost about $" + HEW.n(Math.abs(avg - start) * done, 0) + " in market impact versus the best " + (side === "buy" ? "ask" : "bid") + " of $" + start.toFixed(2) + " before you traded. " +
+      (A.length && B.length ? "New spread: $" + B[0][0].toFixed(2) + " / $" + A[0][0].toFixed(2) + "." : "");
+  }
+  $("obBuy").addEventListener("click", function () { trade("buy"); });
+  $("obSell").addEventListener("click", function () { trade("sell"); });
+  $("obReset").addEventListener("click", reset);
+  reset();
+  // Valuation
+  function val() {
+    var g = +$("vlG").value / 100, r = +$("vlR").value / 100;
+    $("vlGO").textContent = (g * 100).toFixed(2) + "% a year";
+    $("vlRO").textContent = (r * 100).toFixed(2) + "%";
+    if (r - g < 0.005) { $("vlV").textContent = "∞?"; $("vlPE").textContent = "–"; $("vlTxt").innerHTML = "When growth approaches the required return, the formula explodes: a sign the assumptions can't hold forever. No company grows faster than the economy indefinitely."; return; }
+    var v = 5 / (r - g);
+    $("vlV").textContent = HEW.usd(v, 2);
+    $("vlPE").textContent = (v / 5).toFixed(1);
+    var v2 = 5 / (r + 0.01 - g);
+    $("vlTxt").innerHTML = "At a " + (r * 100).toFixed(2) + "% required return and " + (g * 100).toFixed(2) + "% growth, each share is worth about <b>" + HEW.usd(v, 2) + "</b>. If interest rates rose and investors demanded one point more, the value would drop to " + HEW.usd(v2, 2) + ", a fall of " + ((1 - v2 / v) * 100).toFixed(0) + "%.";
+  }
+  ["vlG", "vlR"].forEach(function (id) { $(id).addEventListener("input", val); }); val();
+  // Fees
+  function fv(m, r, y) { var mr = r / 12, b = 0; for (var i = 0; i < y * 12; i++) b = b * (1 + mr) + m; return b; }
+  function fee() {
+    var m = Math.max(0, parseFloat($("feA").value) || 0), r = Math.max(-20, Math.min(30, parseFloat($("feR").value) || 0)) / 100, y = Math.max(1, Math.min(60, parseInt($("feY").value, 10) || 1));
+    var lo = fv(m, r - 0.0005, y), hi = fv(m, r - 0.01, y);
+    if (lo <= 0) { $("feL").textContent = HEW.usd(0); $("feH").textContent = HEW.usd(0); $("feTxt").textContent = "Enter a monthly amount to compare."; return; }
+    $("feL").textContent = HEW.usd(lo); $("feH").textContent = HEW.usd(hi);
+    $("feTxt").innerHTML = "A one-point difference in fees costs <b>" + HEW.usd(lo - hi) + "</b> over " + y + " years, " + ((1 - hi / lo) * 100).toFixed(0) + "% of what you'd have had. You contributed " + HEW.usd(m * 12 * y) + " either way.";
+  }
+  ["feA", "feR", "feY"].forEach(function (id) { $(id).addEventListener("input", fee); }); fee();
+})();
+</script>
+</body>
+</html>

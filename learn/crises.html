@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Financial crises · How the US Economy Works</title>
+<meta name="description" content="Why booms end in busts: Minsky's instability, bank runs, fire sales and contagion, with case studies of the Great Depression, 2008, the euro crisis, March 2020, the UK gilt crisis and SVB, and the playbook for fighting panics. Includes a fire-sale spiral simulator.">
+<meta property="og:title" content="Financial crises">
+<meta property="og:description" content="Why booms end in busts, how panics spread, and what 1929, 2008, 2020 and 2023 teach us.">
+<meta property="og:site_name" content="How the US Economy Works">
+<meta property="og:image" content="https://saurabhroy.github.io/economy-plumbing/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="How the US economy works: a free, plain-English, interactive guide to money, banks, governments and global markets.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<script>try{var t=localStorage.getItem("hew-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body data-root="../" data-chapter="crises">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><div class="topbar-in"><a class="brand" href="../index.html">How the US Economy Works</a><a class="tb-btn" href="../index.html#chapters">Chapters</a></div></header>
+<main id="main">
+<header class="chap-head">
+  <p class="kicker">Part 5 · Markets and finance · Chapter 16</p>
+  <h1>Financial crises</h1>
+  <p class="dek">Every financial crisis feels unprecedented while it's happening, and every one rhymes with the last. Here's the common anatomy, the mechanics of how panics spread, the great crises of the past century, and the playbook that stops them.</p>
+  <p class="meta"></p>
+</header>
+<div class="chap-grid">
+<nav class="toc" aria-label="In this chapter"></nav>
+<article class="prose">
+
+<h2 id="anatomy">The anatomy of a crisis</h2>
+<p class="lead-in">In <i>Manias, Panics, and Crashes</i>, economic historian Charles Kindleberger found the same plot in crises across four centuries, building on economist Hyman Minsky's ideas:</p>
+<ol>
+  <li><strong>Displacement.</strong> Something new creates real opportunities: railways, radio, the internet, cheap mortgages, artificial intelligence.</li>
+  <li><strong>Boom.</strong> Credit expands to finance the opportunity. Prices rise, profits are real, skeptics look foolish.</li>
+  <li><strong>Euphoria.</strong> People buy because prices are rising. Lending standards slip. "This time is different."</li>
+  <li><strong>Distress.</strong> Prices stop rising. The most indebted can't pay. Insiders quietly sell.</li>
+  <li><strong>Panic.</strong> Everyone runs for cash at once. Prices collapse, lenders pull back, and healthy borrowers are dragged down with the reckless.</li>
+</ol>
+<h3>Minsky: stability breeds instability</h3>
+<p>Minsky's key insight was that calm periods sow the seeds of crises. As memories of the last bust fade, borrowers and lenders take more risk. He described three kinds of borrowers: <b>hedge</b> borrowers, whose income covers interest and principal; <b>speculative</b> borrowers, who can pay interest but must roll over principal; and <b>Ponzi</b> borrowers, who can only pay by borrowing more or selling assets at higher prices. Long booms shift the economy from the first toward the third, until a small shock tips it over. When that happens, it's called a <span class="g" data-g="minsky-moment">Minsky moment</span>.</p>
+
+<h2 id="how-panics-spread">How panics spread</h2>
+<p>A crisis isn't just losses. Losses happen all the time. A crisis is when losses in one corner spread through the system faster than anyone can contain them. The main channels:</p>
+<ul>
+  <li><strong>Runs.</strong> Short-term lenders, whether depositors, money market funds or repo lenders, can all leave at once. See <a href="banks.html">How banks create money</a>.</li>
+  <li><strong><span class="g" data-g="fire-sale">Fire sales</span>.</strong> Leveraged investors facing margin calls must sell, pushing prices down, which triggers more margin calls for everyone holding the same assets. Try it below.</li>
+  <li><strong>Counterparty fear.</strong> When no one knows who's holding the bad assets, lenders stop lending to everyone. In 2008, banks hoarded cash rather than lend to each other.</li>
+  <li><strong>Feedback to the real economy.</strong> Credit dries up, companies cut jobs, borrowers default, and losses rise further.</li>
+</ul>
+
+<div class="widget" id="fs">
+<p class="wh">Simulator</p>
+<p class="wt">The fire-sale spiral</p>
+<p class="wd">Leveraged funds own an asset. A shock knocks its price down; funds must sell to keep their leverage in check; their selling pushes the price down further. Set the conditions.</p>
+<div class="row">
+  <div><label for="fsL">Funds' leverage: <span id="fsLO"></span></label><input type="range" id="fsL" min="1" max="20" step="1" value="8"></div>
+  <div><label for="fsS">Initial price shock: <span id="fsSO"></span></label><input type="range" id="fsS" min="1" max="15" step="1" value="5"></div>
+  <div><label for="fsD">Market depth: <span id="fsDO"></span></label><input type="range" id="fsD" min="1" max="10" step="1" value="5"><span class="hint">How much buying power waits on the other side</span></div>
+</div>
+<div class="readouts"><div>Final price drop<span class="o" id="fsP">–</span></div><div>Rounds of forced selling<span class="o" id="fsR">–</span></div><div class="right">Funds' equity left<span class="o" id="fsE">–</span></div></div>
+<p class="result-line" id="fsTxt"></p>
+</div>
+
+<h2 id="depression">The Great Depression, 1929–1933</h2>
+<p>The stock market crash of October 1929 was only the start. Between 1929 and 1933, US output fell by about a quarter, unemployment reached about 25%, prices fell by roughly a quarter, and about 9,000 banks failed. In <i>A Monetary History of the United States</i> (1963), Milton Friedman and Anna Schwartz argued that the Fed turned a recession into a catastrophe by letting banks fail and the money supply shrink by about a third. Ben Bernanke later showed how bank failures destroyed the information and relationships that let businesses borrow. The gold standard spread the deflation worldwide, and the Smoot–Hawley tariff of 1930 added a trade war.</p>
+<p>Recovery began in 1933, when President Roosevelt declared a bank holiday, took the US off gold, and Congress created deposit insurance. Countries that left gold earliest recovered first. The lessons, that central banks must stop runs and prevent the money supply from collapsing, shaped every crisis response since.</p>
+
+<h2 id="2008">The global financial crisis, 2007–2009</h2>
+<p>The biggest crisis since the Depression grew from the US housing market, through the securitization machine described in the <a href="wall-street.html">previous chapter</a>, into the global banking system.</p>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th>Date</th><th>Event</th></tr></thead>
+<tbody>
+<tr><th>2006</th><td>US house prices peak after doubling in a decade. Subprime lending and private-label mortgage securities hit record volumes.</td></tr>
+<tr><th>Aug 9, 2007</th><td>French bank BNP Paribas freezes three funds, unable to value their US mortgage securities. Interbank lending seizes up; the Fed and ECB inject cash.</td></tr>
+<tr><th>Mar 2008</th><td>Investment bank Bear Stearns runs out of cash and is sold to JPMorgan with Fed support.</td></tr>
+<tr><th>Sep 7, 2008</th><td>Fannie Mae and Freddie Mac are placed in government conservatorship.</td></tr>
+<tr><th>Sep 15, 2008</th><td>Lehman Brothers files for bankruptcy with about $600 billion of assets, the largest in US history. Merrill Lynch is sold to Bank of America the same weekend.</td></tr>
+<tr><th>Sep 16, 2008</th><td>The Fed rescues AIG. The Reserve Primary Fund, a money market fund holding Lehman debt, "breaks the buck," setting off a run on money funds.</td></tr>
+<tr><th>Oct 2008</th><td>Congress passes the $700 billion <span class="g" data-g="tarp">TARP</span>; the Treasury injects capital into banks; the FDIC guarantees bank debt; governments worldwide follow.</td></tr>
+<tr><th>Nov–Dec 2008</th><td>The Fed launches its first round of QE and cuts rates to near zero.</td></tr>
+<tr><th>Mar 2009</th><td>Stocks bottom 57% below their peak. Stress tests of the 19 largest banks restore confidence that spring.</td></tr>
+<tr><th>Jun 2009</th><td>The recession ends after 18 months, the longest since World War II. Unemployment peaks at 10.0% in October.</td></tr>
+</tbody>
+</table>
+</div>
+<p>About 8.7 million US jobs were lost, millions of families lost homes to foreclosure, and recovery was slow because households spent years paying down debt. Afterward, the <span class="g" data-g="dodd-frank">Dodd–Frank Act</span> raised capital requirements, created annual <span class="g" data-g="stress-test">stress tests</span>, pushed derivatives into clearinghouses, and set up a process to wind down failing giants without taxpayer bailouts.</p>
+
+<h2 id="euro">The euro crisis, 2010–2012</h2>
+<p>In late 2009 Greece revealed that its deficit was far bigger than reported. Because Greece used the euro, it couldn't devalue or have its own central bank buy its bonds, and markets began to doubt whether it, and then Ireland, Portugal, Spain and Italy, could repay. Their borrowing costs soared, which threatened the banks holding their bonds, which threatened the governments that would have to rescue the banks: a "doom loop." Greece received three bailouts and in 2012 imposed the largest sovereign debt restructuring in history on private bondholders.</p>
+<p>The turning point came on July 26, 2012, when ECB President Mario Draghi said the ECB would do "whatever it takes to preserve the euro. And believe me, it will be enough." He backed it with a program to buy bonds of countries that accepted reform conditions. It was never used, yet borrowing costs fell sharply: a credible promise from a lender of last resort can stop a panic on its own.</p>
+
+<h2 id="2020">March 2020: the dash for cash</h2>
+<p>When COVID-19 shut down economies, the S&amp;P 500 fell 34% in 23 trading days, the fastest bear market ever. Even the Treasury market seized as investors and foreign central banks sold their safest assets to raise cash. The Fed cut rates to zero on March 15, launched unlimited QE on March 23, and reopened its 2008 toolkit plus new programs to buy corporate bonds and lend to states and mid-sized businesses. Congress passed trillions in relief. The recession lasted only two months, the shortest on record, though unemployment briefly hit 14.8%.</p>
+
+<h2 id="gilts">The UK gilt crisis, 2022</h2>
+<p>A newer kind of crisis struck in September 2022. Britain's government announced large unfunded tax cuts, and long-term government bond (gilt) yields jumped more than a point in days. Many UK pension funds used "liability-driven investment" (<span class="g" data-g="leverage">leveraged</span> gilt strategies) and faced margin calls they could only meet by selling gilts, which pushed yields higher still: a textbook fire-sale spiral in the safest asset in the country. The Bank of England stepped in on September 28 with emergency gilt purchases, and the prime minister resigned weeks later.</p>
+
+<h2 id="2023">The 2023 regional bank panic</h2>
+<p>In March 2023, Silicon Valley Bank, Signature Bank and later First Republic failed after depositors ran, triggered by losses on bonds bought when rates were low. Regulators guaranteed all deposits at the failed banks and the Fed opened an emergency lending program; Credit Suisse, weakened by years of scandal, was forced into a merger with UBS. See the <a href="banks.html#svb">full SVB case study</a>.</p>
+
+<h2 id="playbook">The crisis-fighting playbook</h2>
+<p>A century of crises has produced a fairly standard toolkit:</p>
+<ol>
+  <li><strong>Lend freely.</strong> <span class="g" data-g="bagehot">Bagehot's rule</span>: central banks lend to solvent institutions against good collateral, so that fear of running out of cash doesn't become self-fulfilling.</li>
+  <li><strong>Guarantee.</strong> Deposit insurance, debt guarantees and blanket guarantees stop runs.</li>
+  <li><strong>Recapitalize.</strong> Insolvent banks need new capital, from investors or the government, or must be wound down. Japan's slowness to do this in the 1990s contributed to its "lost decade."</li>
+  <li><strong>Ease policy.</strong> Cut rates, buy assets, and use fiscal stimulus to support spending.</li>
+  <li><strong>Reform afterward.</strong> More capital, more liquidity, more transparency.</li>
+</ol>
+<p>Every rescue has a cost: <span class="g" data-g="moral-hazard">moral hazard</span>. If investors expect to be bailed out, they take more risk. The tension between stopping today's panic and preventing tomorrow's is at the heart of every crisis decision, and it's why the phrase "<span class="g" data-g="too-big-to-fail">too big to fail</span>" became a political flashpoint.</p>
+
+<div class="box myth">
+<p class="bh">Myth vs fact</p>
+<p class="claim">"The bank bailouts cost taxpayers $700 billion."</p>
+<p>TARP authorized $700 billion, but much less was used, and most of the money invested in banks was repaid with interest and dividends; the Treasury reported a profit on its bank investments. Losses came mainly from auto company support and housing programs. The Fed's emergency loans were repaid too. The bigger costs of the crisis were lost jobs, output and homes, and the sense of unfairness when rescued firms paid bonuses.</p>
+</div>
+
+<div class="box key">
+<p class="bh">Key takeaways</p>
+<ul>
+  <li>Crises follow a familiar arc: displacement, credit boom, euphoria, distress, panic.</li>
+  <li>Minsky: long calm periods encourage riskier borrowing, setting up the next bust.</li>
+  <li>Panics spread through runs, fire sales, counterparty fear and feedback to the real economy.</li>
+  <li>The Depression showed the cost of letting banks fail and money shrink; 2008 showed the danger of hidden leverage in securitized credit.</li>
+  <li>The playbook: lend freely, guarantee, recapitalize, ease, then reform, while managing moral hazard.</li>
+</ul>
+</div>
+
+<div class="quiz" data-title="Financial crises">
+<script type="application/json">
+[
+{"q":"In Minsky's framework, which borrower can only keep going if asset prices keep rising?","o":["Hedge","Speculative","Ponzi","Prime"],"a":2,"w":"Ponzi borrowers can't cover even interest from income; they rely on new borrowing or rising asset prices."},
+{"q":"Why does higher leverage make fire sales worse?","o":["It doesn't","Each price drop wipes out more equity, forcing bigger sales","Leveraged funds never sell","Regulators ban selling"],"a":1,"w":"With 10-to-1 leverage, a 5% drop erases half of equity, forcing large sales to restore leverage, which pushes prices down further."},
+{"q":"What did Friedman and Schwartz blame for the depth of the Great Depression?","o":["Too much government spending","The Fed letting banks fail and the money supply collapse","Excessive immigration","The stock market alone"],"a":1,"w":"They argued the Fed failed as lender of last resort, letting the money supply shrink by about a third."},
+{"q":"What ended the acute phase of the euro crisis in 2012?","o":["Greece leaving the euro","Mario Draghi's pledge to do 'whatever it takes,' backed by a bond-buying program","Germany paying all debts","A new currency"],"a":1,"w":"A credible lender-of-last-resort promise calmed markets even though the program was never used."}
+]
+</script>
+</div>
+
+<div class="box deeper">
+<p class="bh">Go deeper: sources and reading</p>
+<ul>
+  <li>Charles Kindleberger and Robert Aliber, <i>Manias, Panics, and Crashes: A History of Financial Crises</i>.</li>
+  <li>Hyman Minsky, <i>Stabilizing an Unstable Economy</i> (1986).</li>
+  <li>Milton Friedman and Anna Schwartz, <i>A Monetary History of the United States, 1867–1960</i> (1963).</li>
+  <li>Ben Bernanke, "Nonmonetary Effects of the Financial Crisis in the Propagation of the Great Depression," <i>American Economic Review</i> (1983); Bernanke, Geithner and Paulson, <i>Firefighting</i> (2019).</li>
+  <li>Financial Crisis Inquiry Commission, <a href="https://www.govinfo.gov/app/details/GPO-FCIC">Final Report</a> (2011).</li>
+  <li>Adam Tooze, <i>Crashed: How a Decade of Financial Crises Changed the World</i> (2018).</li>
+  <li>Carmen Reinhart and Kenneth Rogoff, <i>This Time Is Different: Eight Centuries of Financial Folly</i> (2009).</li>
+  <li>Bank of England, Financial Stability Report (November 2022), on the LDI episode.</li>
+</ul>
+</div>
+
+</article>
+</div>
+</main>
+<footer class="site-foot"></footer>
+<script src="../assets/icons.js"></script>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/sections.js"></script>
+<script src="../assets/site.js"></script>
+<script>
+(function () {
+  function $(id) { return document.getElementById(id); }
+  function run() {
+    var L = +$("fsL").value, s = +$("fsS").value / 100, depth = +$("fsD").value;
+    $("fsLO").textContent = L + " to 1"; $("fsSO").textContent = "−" + (s * 100).toFixed(0) + "%"; $("fsDO").textContent = depth + " of 10";
+    // Funds hold assets A=100 at price 1, equity E=100/L. Target leverage L.
+    var price = 1, units = 100, debt = 100 - 100 / L, impact = 0.0002 * (11 - depth); // price impact per unit sold
+    price *= (1 - s);
+    var rounds = 0, dead = false;
+    for (var i = 0; i < 40; i++) {
+      var assets = units * price, eq = assets - debt;
+      if (eq <= 0) { dead = true; break; }
+      var target = eq * L, sell = (assets - target) / price;
+      if (sell < 0.05) break;
+      rounds++;
+      units -= sell; debt -= sell * price;
+      price = Math.max(0.01, price * (1 - impact * sell));
+    }
+    var eqEnd = Math.max(0, units * price - debt), eq0 = 100 / L;
+    $("fsP").textContent = "−" + ((1 - price) * 100).toFixed(1) + "%";
+    $("fsR").textContent = dead ? rounds + " (wiped out)" : rounds;
+    $("fsE").textContent = (eqEnd / eq0 * 100).toFixed(0) + "%";
+    $("fsE").style.color = eqEnd / eq0 < 0.3 ? "var(--seal)" : "";
+    var amp = (1 - price) / s;
+    $("fsTxt").innerHTML = dead ? "The shock and forced selling <b>wipe out the funds entirely</b>: with leverage of " + L + " to 1, a drop of just " + (100 / L).toFixed(1) + "% erases all their equity. Their lenders now take losses, and the crisis spreads." :
+      "A " + (s * 100).toFixed(0) + "% shock became a <b>" + ((1 - price) * 100).toFixed(1) + "% fall</b> after " + rounds + " rounds of forced selling: amplified " + amp.toFixed(1) + " times. " + (amp > 1.5 ? "That's a fire sale. Try lowering leverage or deepening the market to see what stabilizes it; a central bank buying the asset is like adding depth." : "Low leverage and deep markets contain the damage.");
+  }
+  ["fsL", "fsS", "fsD"].forEach(function (id) { $(id).addEventListener("input", run); }); run();
+})();
+</script>
+</body>
+</html>

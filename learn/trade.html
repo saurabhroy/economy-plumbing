@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trade and the balance of payments · How the US Economy Works</title>
+<meta name="description" content="Why countries trade, comparative advantage with an interactive Ricardo model, the balance of payments, what trade deficits really mean, who pays tariffs, and the 2025–26 US tariff fight.">
+<meta property="og:title" content="Trade and the balance of payments">
+<meta property="og:description" content="Comparative advantage, trade deficits, tariffs and the accounting identity that ties them together.">
+<meta property="og:site_name" content="How the US Economy Works">
+<meta property="og:image" content="https://saurabhroy.github.io/economy-plumbing/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="How the US economy works: a free, plain-English, interactive guide to money, banks, governments and global markets.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<script>try{var t=localStorage.getItem("hew-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body data-root="../" data-chapter="trade">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><div class="topbar-in"><a class="brand" href="../index.html">How the US Economy Works</a><a class="tb-btn" href="../index.html#chapters">Chapters</a></div></header>
+<main id="main">
+<header class="chap-head">
+  <p class="kicker">Part 4 · The global economy · Chapter 10</p>
+  <h1>Trade and the balance of payments</h1>
+  <p class="dek">Why a country that's better at everything still gains from trade, what a trade deficit really measures, who actually pays a tariff, and the accounting rule that ties imports to foreign purchases of Treasuries.</p>
+  <p class="meta"></p>
+</header>
+<div class="chap-grid">
+<nav class="toc" aria-label="In this chapter"></nav>
+<article class="prose">
+
+<h2 id="why-trade">Why trade at all?</h2>
+<p class="lead-in">Nobody makes their own shoes, grows their own coffee and builds their own phone. You specialize in your job and trade your wages for everything else. Countries do the same thing, for the same reason: <span class="g" data-g="specialization">specialization</span> lets everyone end up with more.</p>
+<p>The obvious case is easy. Brazil grows coffee better than Canada, Canada grows wheat better than Brazil, so each grows what it's best at and they swap. The surprising case, worked out by David Ricardo in 1817, is the one that makes trade so powerful: it pays even when one country is better at <em>everything</em>.</p>
+
+<h2 id="comparative-advantage">Comparative advantage</h2>
+<p>Ricardo's example: Portugal can make a unit of wine with 80 workers and a unit of cloth with 90. England needs 120 workers for wine and 100 for cloth. Portugal is better at both (it has an <span class="g" data-g="absolute-advantage">absolute advantage</span> in each). Should it trade?</p>
+<p>Yes, because what matters is the <span class="g" data-g="opportunity-cost">opportunity cost</span>. For Portugal, one unit of wine costs 80/90 ≈ 0.89 units of cloth it could have made instead. For England, one unit of wine costs 120/100 = 1.2 units of cloth. Wine is relatively cheap to make in Portugal, cloth relatively cheap in England. Each has a <span class="g" data-g="comparative-advantage">comparative advantage</span>, and if each specializes, the world gets more of both. Change the numbers and see.</p>
+
+<div class="widget" id="ric">
+<p class="wh">Interactive model</p>
+<p class="wt">Ricardo's wine and cloth</p>
+<p class="wd">Workers needed to make one unit. Each country has enough workers to make one unit of each good on its own.</p>
+<div class="tbl-wrap" style="margin:0 0 12px"><table class="tbl">
+<thead><tr><th></th><th class="r">Wine</th><th class="r">Cloth</th></tr></thead>
+<tbody>
+<tr><th>Portugal</th><td class="r"><input type="number" id="rPW" value="80" min="1" style="max-width:90px"></td><td class="r"><input type="number" id="rPC" value="90" min="1" style="max-width:90px"></td></tr>
+<tr><th>England</th><td class="r"><input type="number" id="rEW" value="120" min="1" style="max-width:90px"></td><td class="r"><input type="number" id="rEC" value="100" min="1" style="max-width:90px"></td></tr>
+</tbody></table></div>
+<div class="tbl-wrap" style="margin:0"><table class="tbl" id="rOut"></table></div>
+<p class="result-line" id="rTxt"></p>
+</div>
+
+<p>The same logic explains why a top surgeon who types faster than her assistant should still hire the assistant: each hour she spends typing costs an hour of surgery. Comparative advantage is about trade-offs, not talent.</p>
+
+<h2 id="winners-losers">Winners, losers and the China shock</h2>
+<p>Trade raises total income, but not everyone's. Consumers gain from cheaper goods and exporters gain new markets, but workers in industries that face new competition can lose jobs that took decades to build, often concentrated in particular towns.</p>
+<p>After China joined the <span class="g" data-g="wto">World Trade Organization</span> in 2001, US imports from China surged. Economists David Autor, David Dorn and Gordon Hanson found lasting damage to wages and employment in the hardest-hit US counties, and a follow-up study with Daron Acemoglu and Brendan Price estimated that the "China shock" cost about a million US manufacturing jobs, and two million or more jobs overall, between 1999 and 2011. Meanwhile cheaper goods saved every household money. Both things are true; the gains were spread thin and the losses were concentrated. That imbalance explains much of the trade politics of the 2020s.</p>
+
+<h2 id="balance-of-payments">The balance of payments</h2>
+<p>Every transaction between a country and the rest of the world lands in its <span class="g" data-g="bop">balance of payments</span>, a double-entry ledger with two main sides:</p>
+<ul>
+  <li>The <span class="g" data-g="current-account">current account</span>: trade in goods and services, plus income (interest, dividends, wages) and transfers (aid, remittances).</li>
+  <li>The <span class="g" data-g="financial-account">financial account</span>: purchases and sales of assets across borders, such as Treasuries, stocks, companies and real estate.</li>
+</ul>
+<p>Because every payment has to come from somewhere, the two sides must balance (apart from measurement errors and a tiny capital account). If the US buys $100 more in goods than it sells, foreigners end up with $100 they have to do something with, and what they do is buy US assets. A current account deficit is always matched by a financial account surplus.</p>
+
+<div class="stats-grid">
+  <div class="stat"><span class="v">$901.5B</span><span class="l">US trade deficit in goods and services, 2025</span><span class="s">Barely changed from 2024</span></div>
+  <div class="stat"><span class="v">$1.24T</span><span class="l">Goods deficit, 2025: a record</span><span class="s">BEA</span></div>
+  <div class="stat"><span class="v">+$339B</span><span class="l">Services surplus: software, finance, travel, royalties</span><span class="s">BEA</span></div>
+  <div class="stat"><span class="v">−$22.4T</span><span class="l">US net international investment position, mid-2026</span><span class="s">Foreign claims on US minus US claims abroad</span></div>
+</div>
+
+<h2 id="saving-investment">The identity that explains deficits</h2>
+<p>A little algebra from the national accounts gives one of the most useful equations in economics. A country's current account equals what it saves minus what it invests at home:</p>
+<p class="eq">Current account = National saving − Domestic investment<small>Split saving into private and government: CA = (Private saving − Investment) + (Taxes − Government spending)</small></p>
+<p>If a country invests more than it saves, it must borrow the difference from abroad, which shows up as a current account deficit. This means trade deficits are about <em>macroeconomics</em>, not just trade policy. A tariff that doesn't change saving or investment can't shrink the overall deficit much; it mostly shifts which countries the deficit is with.</p>
+
+<div class="widget" id="si">
+<p class="wh">Calculator</p>
+<p class="wt">Saving, investment and the current account</p>
+<p class="wd">Shares of GDP. Defaults are round numbers close to the recent US picture.</p>
+<div class="row">
+  <div><label for="siP">Private saving (%)</label><input type="number" id="siP" value="23" step="0.5"></div>
+  <div><label for="siI">Domestic investment (%)</label><input type="number" id="siI" value="21" step="0.5"></div>
+  <div><label for="siG">Government deficit (%)</label><input type="number" id="siG" value="6" step="0.5"></div>
+</div>
+<div class="readouts"><div>Current account<span class="o" id="siCA">–</span></div></div>
+<p class="result-line" id="siTxt"></p>
+</div>
+<p>Notice the link to the government budget: all else equal, a bigger government deficit means a bigger current account deficit. Economists call this the <b>twin deficits</b> idea. It held loosely in the 1980s and 2000s, though private saving and investment often move to offset it.</p>
+
+<h2 id="is-it-bad">Is a trade deficit bad?</h2>
+<p>Not necessarily, and not necessarily good either. It depends on <em>why</em>.</p>
+<ul>
+  <li><strong>Borrowing to invest</strong> in productive factories and infrastructure, like the US in the 1800s, can pay for itself.</li>
+  <li><strong>Borrowing to consume</strong>, or because the government runs big deficits in good times, means piling up claims foreigners will eventually collect.</li>
+  <li><strong>Foreign demand for safe assets</strong> can push money into the US whether it "needs" it or not, raising the dollar and widening the deficit. The <a href="foreign-central-banks.html">foreign central banks chapter</a> follows that money step by step.</li>
+</ul>
+<p>The US has run deficits for nearly 50 years without a crisis, largely because it borrows in its own currency and the world wants dollar assets. Its net international debt was $22.4 trillion in mid-2026, roughly 70% of a year's GDP. Countries that borrow in foreign currencies, like Argentina or Turkey, hit trouble at much lower levels.</p>
+
+<div class="box myth">
+<p class="bh">Myth vs fact</p>
+<p class="claim">"A trade deficit with a country means it's beating us."</p>
+<p>Bilateral balances say little. Researchers Yuqing Xing and Neal Detert traced an iPhone 3G in 2009: it cost about $179 to build, and the whole $179 counted as an import from China. But Chinese assembly added only about $6.50. Most of the value came from Japan, Germany, Korea and the US. You can run a deficit with your grocery store and a surplus with your employer; what matters is the overall balance.</p>
+</div>
+
+<h2 id="tariffs">Tariffs: who really pays?</h2>
+<p>A <span class="g" data-g="tariff">tariff</span> is a tax on imports. Legally it's paid by the importer, the US company bringing goods across the border, when they clear customs. Economically, the cost is split between three groups, depending on who can adjust:</p>
+<ul>
+  <li><strong>Foreign exporters</strong> may cut their prices to keep customers.</li>
+  <li><strong>US importers and retailers</strong> may absorb some cost in lower margins.</li>
+  <li><strong>US consumers and businesses</strong> pay higher prices for what's passed on.</li>
+</ul>
+<p>Studies of the 2018–19 US tariffs on China, steel and washing machines, by Mary Amiti, Stephen Redding and David Weinstein and by Pablo Fajgelbaum and coauthors, found nearly all of the cost landed on US buyers: import prices before the tariff barely fell. A separate study of the washing machine tariffs, by Aaron Flaaen, Ali Hortaçsu and Felix Tintelnot, found washer prices rose about 12%, and dryers, which weren't even tariffed, rose too as makers took the chance.</p>
+
+<div class="widget" id="tar">
+<p class="wh">Calculator</p>
+<p class="wt">Follow a tariff</p>
+<p class="wd">An imported item, a tariff, and a guess at how the cost is shared.</p>
+<div class="row">
+  <div><label for="tP">Import price before tariff ($)</label><input type="number" id="tP" value="100" step="5"></div>
+  <div><label for="tT">Tariff rate (%)</label><input type="number" id="tT" value="25" step="5"></div>
+  <div><label for="tE">Demand elasticity</label><input type="number" id="tE" value="1.2" step="0.1"><span class="hint">1.2 means a 10% price rise cuts purchases 12%</span></div>
+</div>
+<label for="tS">Share of the tariff borne by US buyers: <span id="tSOut"></span></label>
+<input type="range" id="tS" min="0" max="100" step="5" value="90">
+<div class="readouts"><div>New US price<span class="o" id="tUS">–</span></div><div>Foreign seller gets<span class="o" id="tF">–</span></div><div class="right">Tariff collected<span class="o" id="tR">–</span></div></div>
+<p class="result-line" id="tTxt"></p>
+</div>
+
+<div class="box now">
+<p class="bh">The 2025–26 tariff fight</p>
+<p>In 2025 the US raised tariffs on most trading partners, using emergency powers under the 1977 International Emergency Economic Powers Act (IEEPA), and the average effective tariff rate climbed to its highest level since the 1930s. On February 20, 2026, the Supreme Court ruled 6–3 that IEEPA does not authorize tariffs. The decision left other tariffs, such as those on steel, aluminum and autos under Section 232, untouched, and the administration replaced part of the struck-down tariffs using other laws. The Congressional Budget Office expects most of the roughly $166 billion collected under IEEPA to be refunded to importers.</p>
+<p>Despite the tariffs, the 2025 trade deficit barely moved: imports were front-loaded ahead of tariff deadlines, and the deeper saving–investment gap didn't change.</p>
+</div>
+
+<h3>A short history of tariffs</h3>
+<ul>
+  <li><strong>1930:</strong> The Smoot–Hawley Act raised US tariffs to an average of nearly 60% on dutiable goods. Other countries retaliated, and world trade collapsed during the Depression.</li>
+  <li><strong>1947:</strong> The General Agreement on Tariffs and Trade (GATT) begins decades of tariff cuts.</li>
+  <li><strong>1994:</strong> NAFTA links the US, Canada and Mexico; replaced by the USMCA in 2020.</li>
+  <li><strong>1995:</strong> The WTO is created, with a court for trade disputes.</li>
+  <li><strong>2001:</strong> China joins the WTO.</li>
+  <li><strong>2018–19 and 2025–26:</strong> The US turns back toward tariffs as a policy tool.</li>
+</ul>
+
+<h2 id="currency-and-trade">Exchange rates and trade</h2>
+<p>A weaker currency makes exports cheaper abroad and imports dearer at home, so in theory it shrinks a trade deficit. In practice the effect is slow and sometimes backwards at first: in the short run the country pays more for imports it has already ordered, so the deficit can widen before it narrows. Plotted over time, the balance traces a "J," hence the <b>J-curve</b>. Because so much trade is priced in dollars, a weaker dollar also has smaller effects on US import prices than on other countries'.</p>
+
+<div class="box key">
+<p class="bh">Key takeaways</p>
+<ul>
+  <li>Countries gain from trade by specializing in their comparative advantage, even if one is better at everything.</li>
+  <li>Trade raises total income but creates concentrated losers, as the China shock showed.</li>
+  <li>A current account deficit is always matched by foreigners buying the country's assets.</li>
+  <li>The current account equals national saving minus investment, so trade deficits are mostly about macroeconomics.</li>
+  <li>Bilateral deficits mislead; the iPhone counts as a $179 import from China though China added about $6.50.</li>
+  <li>Studies of recent US tariffs find most of the cost was paid by US buyers.</li>
+</ul>
+</div>
+
+<div class="quiz" data-title="Trade and the balance of payments">
+<script type="application/json">
+[
+{"q":"Portugal is better than England at making both wine and cloth. Should they trade?","o":["No, Portugal should make everything itself","Yes, if their opportunity costs differ, both can gain","Only if England lowers wages","Only if they share a currency"],"a":1,"w":"Comparative advantage, not absolute advantage, determines the gains from trade."},
+{"q":"If the US runs a current account deficit, what must be true?","o":["The US is losing money","Foreigners are on net buying US assets","The dollar must fall","US exports are zero"],"a":1,"w":"The balance of payments balances: a current account deficit is matched by a financial account surplus, meaning net foreign purchases of US assets."},
+{"q":"According to the saving–investment identity, what tends to widen a current account deficit?","o":["Higher private saving","A bigger government budget deficit","Lower investment","A smaller government deficit"],"a":1,"w":"CA = (private saving − investment) + (taxes − spending). A bigger government deficit lowers national saving and, all else equal, widens the current account deficit."},
+{"q":"Who legally pays a US tariff at the border?","o":["The foreign government","The foreign exporter","The US importer","The WTO"],"a":2,"w":"The importer of record pays customs duties. Economic incidence varies; studies of 2018–19 tariffs found US buyers bore most of it."}
+]
+</script>
+</div>
+
+<div class="box deeper">
+<p class="bh">Go deeper: sources and reading</p>
+<ul>
+  <li>US Bureau of Economic Analysis, <a href="https://www.bea.gov/news/2026/us-international-trade-goods-and-services-december-and-annual-2025">U.S. International Trade in Goods and Services, December and Annual 2025</a>, and the <a href="https://www.bea.gov/data/intl-trade-investment/international-investment-position">international investment position</a>.</li>
+  <li>David Ricardo, <i>On the Principles of Political Economy and Taxation</i> (1817), chapter 7.</li>
+  <li>David Autor, David Dorn and Gordon Hanson, "The China Syndrome," <i>American Economic Review</i> (2013); Daron Acemoglu, David Autor, David Dorn, Gordon Hanson and Brendan Price, "Import Competition and the Great US Employment Sag of the 2000s," <i>Journal of Labor Economics</i> (2016).</li>
+  <li>Mary Amiti, Stephen Redding and David Weinstein, "The Impact of the 2018 Tariffs on Prices and Welfare," <i>Journal of Economic Perspectives</i> (2019); Aaron Flaaen, Ali Hortaçsu and Felix Tintelnot, "The Production Relocation and Price Effects of US Trade Policy: The Case of Washing Machines," <i>American Economic Review</i> (2020).</li>
+  <li>Yuqing Xing and Neal Detert, "How the iPhone Widens the United States Trade Deficit with the People's Republic of China," ADBI Working Paper (2010).</li>
+  <li>SCOTUSblog, <a href="https://www.scotusblog.com/2026/02/supreme-court-strikes-down-tariffs/">Supreme Court strikes down tariffs</a> (February 2026); Penn Wharton Budget Model and Yale Budget Lab tariff trackers.</li>
+  <li>Douglas Irwin, <i>Clashing over Commerce: A History of US Trade Policy</i> (Chicago, 2017).</li>
+  <li>Matthew Klein and Michael Pettis, <i>Trade Wars Are Class Wars</i> (Yale, 2020).</li>
+</ul>
+</div>
+
+</article>
+</div>
+</main>
+<footer class="site-foot"></footer>
+<script src="../assets/icons.js"></script>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/sections.js"></script>
+<script src="../assets/site.js"></script>
+<script>
+(function () {
+  function $(id) { return document.getElementById(id); }
+  function v(id) { var x = parseFloat($(id).value); return isFinite(x) && x > 0 ? x : 1; }
+  // Ricardo
+  function ric() {
+    var pw = v("rPW"), pc = v("rPC"), ew = v("rEW"), ec = v("rEC");
+    var pL = pw + pc, eL = ew + ec; // labor so autarky makes 1 of each
+    var pOC = pw / pc, eOC = ew / ec; // wine cost in cloth
+    var spec, pWine, pCloth, eWine, eCloth;
+    if (Math.abs(pOC - eOC) < 1e-9) {
+      $("rOut").innerHTML = "";
+      $("rTxt").innerHTML = "Both countries face the same trade-off (wine costs " + pOC.toFixed(2) + " cloth in each). With identical opportunity costs there's no comparative advantage, so specializing gains nothing. That's the one case where trade doesn't help.";
+      return;
+    }
+    if (pOC < eOC) { pWine = pL / pw; pCloth = 0; eWine = 0; eCloth = eL / ec; spec = ["Portugal", "wine", "England", "cloth"]; }
+    else { pWine = 0; pCloth = pL / pc; eWine = eL / ew; eCloth = 0; spec = ["Portugal", "cloth", "England", "wine"]; }
+    var tw = pWine + eWine, tc = pCloth + eCloth;
+    $("rOut").innerHTML = "<thead><tr><th></th><th class=\"r\">Wine</th><th class=\"r\">Cloth</th></tr></thead><tbody>" +
+      "<tr><th>No trade: each makes one of each</th><td class=\"r\">2.00</td><td class=\"r\">2.00</td></tr>" +
+      "<tr><th>Specialize: " + spec[0] + " → " + spec[1] + ", " + spec[2] + " → " + spec[3] + "</th><td class=\"r\">" + tw.toFixed(2) + "</td><td class=\"r\">" + tc.toFixed(2) + "</td></tr>" +
+      "<tr><th>Gain for the world</th><td class=\"r " + (tw >= 2 ? "pos" : "neg") + "\">" + (tw >= 2 ? "+" : "") + (tw - 2).toFixed(2) + "</td><td class=\"r " + (tc >= 2 ? "pos" : "neg") + "\">" + (tc >= 2 ? "+" : "") + (tc - 2).toFixed(2) + "</td></tr></tbody>";
+    var both = tw >= 2 && tc >= 2;
+    $("rTxt").innerHTML = "In Portugal a unit of wine costs <b>" + pOC.toFixed(2) + "</b> units of cloth; in England it costs <b>" + eOC.toFixed(2) + "</b>. So " + spec[0] + " has the comparative advantage in " + spec[1] + " and " + spec[2] + " in " + spec[3] + ". " +
+      (both ? "Specializing gives the world more of both goods, and any price for wine between " + Math.min(pOC, eOC).toFixed(2) + " and " + Math.max(pOC, eOC).toFixed(2) + " cloth leaves both countries better off." :
+      "Full specialization here makes more of one good and less of the other; in practice countries specialize partly, and trade still lets both consume more than they could alone.");
+  }
+  ["rPW", "rPC", "rEW", "rEC"].forEach(function (id) { $(id).addEventListener("input", ric); });
+  ric();
+  // Saving-investment
+  function si() {
+    var p = parseFloat($("siP").value) || 0, i = parseFloat($("siI").value) || 0, g = parseFloat($("siG").value) || 0;
+    var ca = p - i - g;
+    $("siCA").textContent = (ca > 0 ? "+" : "") + ca.toFixed(1) + "% of GDP";
+    $("siCA").style.color = ca < 0 ? "var(--seal)" : "var(--note)";
+    $("siTxt").innerHTML = "Households and firms save " + p + "% of GDP but invest " + i + "% at home, leaving " + (p - i).toFixed(1) + "% to lend. The government borrows " + g + "%. " +
+      (ca < 0 ? "The gap of " + Math.abs(ca).toFixed(1) + "% has to be borrowed from abroad: that's the <b>current account deficit</b>, financed by foreigners buying the country's assets." : ca > 0 ? "The country saves more than it invests, lending " + ca.toFixed(1) + "% of GDP abroad: a <b>current account surplus</b>, like Germany, Japan or China." : "Saving exactly matches investment, so the current account balances.");
+  }
+  ["siP", "siI", "siG"].forEach(function (id) { $(id).addEventListener("input", si); });
+  si();
+  // Tariff
+  function tar() {
+    var P = v("tP"), t = (parseFloat($("tT").value) || 0) / 100, e = parseFloat($("tE").value) || 0, phi = +$("tS").value / 100;
+    $("tSOut").textContent = Math.round(phi * 100) + "%";
+    // Split the tariff so US buyers bear exactly phi of it: the seller cuts its price to fob,
+    // the tariff is t × fob, and the US price is fob × (1 + t). Buyer share = (usP − P) ÷ (t × fob) = phi.
+    var fob = P / (1 + (1 - phi) * t); // foreign seller's price before tariff
+    var usP = fob * (1 + t);
+    var rev = fob * t;
+    var dq = -e * (usP / P - 1) * 100;
+    $("tUS").textContent = HEW.usd(usP, 2);
+    $("tF").textContent = HEW.usd(fob, 2);
+    $("tR").textContent = HEW.usd(rev, 2);
+    $("tTxt").innerHTML = "The US price rises " + HEW.pct((usP / P - 1) * 100) + ". The foreign seller cuts its price by " + HEW.usd(P - fob, 2) + " (" + HEW.pct((1 - fob / P) * 100) + "). The government collects " + HEW.usd(rev, 2) + " per item, but buyers purchase about " + HEW.pct(Math.abs(dq)) + " fewer, so some trades that would have benefited both sides simply don't happen: the <span class=\"g\" data-g=\"deadweight-loss\">deadweight loss</span>.";
+  }
+  ["tP", "tT", "tE", "tS"].forEach(function (id) { $(id).addEventListener("input", tar); });
+  tar();
+})();
+</script>
+</body>
+</html>

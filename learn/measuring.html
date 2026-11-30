@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Measuring the economy: GDP, inflation and jobs · How the US Economy Works</title>
+<meta name="description" content="What GDP, CPI and the unemployment rate actually count, how they're collected, real vs nominal, PPP, and what the numbers miss. Includes a GDP sorting game and a real-growth calculator.">
+<meta property="og:title" content="Measuring the economy">
+<meta property="og:description" content="GDP, inflation and unemployment: what the headline numbers count and what they miss.">
+<meta property="og:site_name" content="How the US Economy Works">
+<meta property="og:image" content="https://saurabhroy.github.io/economy-plumbing/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="How the US economy works: a free, plain-English, interactive guide to money, banks, governments and global markets.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<script>try{var t=localStorage.getItem("hew-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<style>
+.sort-item{display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:center;padding:12px 0;border-top:1px solid var(--rule);font-size:15.5px}
+.sort-item .bt{display:flex;gap:6px}
+.sort-item .why{grid-column:1 / -1;font-size:14.5px;color:var(--ink2);margin:0;padding:8px 12px;border-radius:10px;background:var(--paper)}
+.sort-item.ok .lab::before{content:"✓ ";color:var(--note);font-weight:700}
+.sort-item.no .lab::before{content:"✗ ";color:var(--seal);font-weight:700}
+@media (max-width:520px){.sort-item{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-root="../" data-chapter="measuring">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><div class="topbar-in"><a class="brand" href="../index.html">How the US Economy Works</a><a class="tb-btn" href="../index.html#chapters">Chapters</a></div></header>
+<main id="main">
+<header class="chap-head">
+  <p class="kicker">Part 1 · The basics · Chapter 3</p>
+  <h1>Measuring the economy</h1>
+  <p class="dek">"GDP grew 4.3%." "Inflation hit 3.7%." "Unemployment fell to 4.1%." Here's what those numbers actually count, how statisticians collect them, and what they leave out.</p>
+  <p class="meta"></p>
+</header>
+<div class="chap-grid">
+<nav class="toc" aria-label="In this chapter"></nav>
+<article class="prose">
+
+<h2 id="gdp">GDP: the size of the economy</h2>
+<p class="lead-in"><span class="g" data-g="gdp">Gross domestic product</span> is the market value of all the final goods and services produced inside a country in a given period. The US produces about $31 trillion of them a year, roughly a quarter of the world's total. GDP is calculated every quarter by the Bureau of Economic Analysis (BEA).</p>
+<p>Every word in the definition matters:</p>
+<ul>
+  <li><strong>Market value:</strong> things are added up at their prices, so a $40,000 car counts 10,000 times as much as a $4 coffee.</li>
+  <li><strong>Final:</strong> only goods sold to their end user count. The flour a baker buys is already inside the price of the bread, so counting both would double-count.</li>
+  <li><strong>Produced:</strong> used goods, stocks and land change hands but aren't newly produced.</li>
+  <li><strong>Inside a country:</strong> a Toyota built in Kentucky is US GDP; an iPhone assembled in China is not.</li>
+</ul>
+
+<h3>Three ways to measure the same thing</h3>
+<p>Because one person's spending is another's income, GDP can be measured three ways that should, in principle, give the same answer:</p>
+<ol>
+  <li><strong>Spending:</strong> add up all purchases of final goods and services.</li>
+  <li><strong>Income:</strong> add up all wages, profits, rents and interest earned producing them.</li>
+  <li><strong>Production:</strong> add up the <em>value added</em> at each stage of production.</li>
+</ol>
+<div class="box example">
+<p class="bh">Worked example: a loaf of bread</p>
+<table class="calc">
+<tr><th>Stage</th><th>Sells for</th><th>Value added</th></tr>
+<tr><td>Farmer grows wheat</td><td>$1</td><td>$1</td></tr>
+<tr><td>Miller makes flour</td><td>$3</td><td>$2</td></tr>
+<tr><td>Baker makes bread, sells to you</td><td>$6</td><td>$3</td></tr>
+<tr><td><b>GDP</b></td><td><b>$6</b> (final sale)</td><td><b>$6</b> (sum of value added)</td></tr>
+</table>
+<p>Adding up every sale ($1 + $3 + $6 = $10) would overstate output. GDP counts the final $6, which equals the value each stage added.</p>
+</div>
+
+<h3>The spending formula</h3>
+<p class="eq">GDP = C + I + G + (X − M)<small>Consumption + Investment + Government purchases + (Exports − Imports)</small></p>
+<div class="stats-grid">
+  <div class="stat"><span class="v">~68%</span><span class="l"><b>C</b>onsumption: households buying goods and services</span></div>
+  <div class="stat"><span class="v">~18%</span><span class="l"><b>I</b>nvestment: business equipment, software, buildings, new homes, inventories</span></div>
+  <div class="stat"><span class="v">~17%</span><span class="l"><b>G</b>overnment purchases: teachers, roads, defense (not transfers like Social Security)</span></div>
+  <div class="stat"><span class="v">~−3%</span><span class="l">Net exports: the US imports more than it exports</span></div>
+</div>
+<p>Two common confusions: "investment" in GDP means building real things like factories and houses, not buying stocks. And imports are subtracted not because they're bad, but because they were already counted in C, I or G and weren't produced here.</p>
+
+<div class="widget" id="sorter">
+<p class="wh">Game</p>
+<p class="wt">Does it count in US GDP?</p>
+<p class="wd">Decide for each one. Tap a button to see the answer.</p>
+<div id="sortList"></div>
+<p class="result-line" id="sortScore">0 answered.</p>
+</div>
+
+<h2 id="real-nominal">Real vs nominal: stripping out inflation</h2>
+<p>If GDP rises 6% in a year but prices rise 4%, the economy didn't produce 6% more; most of the rise is just higher prices. <span class="g" data-g="nominal">Nominal</span> GDP uses each year's actual prices. <span class="g" data-g="real">Real</span> GDP uses constant prices, so it measures changes in the actual quantity of stuff produced. When the news says "GDP grew 4.3%," it means real GDP, at an <em>annualized</em> rate: the quarter's growth compounded as if it continued for a whole year.</p>
+<div class="widget" id="rn">
+<p class="wp wh">Calculator</p>
+<p class="wt">Real growth from nominal numbers</p>
+<div class="row">
+  <div><label for="rnA">Nominal GDP last year ($T)</label><input type="number" id="rnA" value="30.0" step="0.1"></div>
+  <div><label for="rnB">Nominal GDP this year ($T)</label><input type="number" id="rnB" value="31.5" step="0.1"></div>
+  <div><label for="rnP">Price level change (%)</label><input type="number" id="rnP" value="2.7" step="0.1"></div>
+</div>
+<div class="readouts"><div>Nominal growth<span class="o" id="rnN">–</span></div><div class="right">Real growth<span class="o" id="rnR">–</span></div></div>
+<p class="note">Real growth ≈ (1 + nominal growth) ÷ (1 + inflation) − 1. The price index for all of GDP is called the <span class="g" data-g="gdp-deflator">GDP deflator</span>.</p>
+</div>
+<div class="box now">
+<p class="bh">Latest reading</p>
+<p>Real GDP grew at a 4.3% annual rate in July–September 2026, according to the BEA's second estimate on November 25, revised up from 3.4% in the first estimate a month earlier, mainly because investment and consumer spending were stronger than first thought. First estimates are revised twice in the following two months and again in annual updates. This one moved almost a full percentage point in a month, a reminder of how provisional the first headline is.</p>
+</div>
+
+<h2 id="per-person">Per person, and at local prices</h2>
+<p>Big countries have big GDPs. To compare living standards, divide by population to get GDP <span class="g" data-g="per-capita">per capita</span>. And because a dollar buys far more in some countries than others (a haircut costs $40 in Boston and a few dollars in Delhi), economists also adjust for <span class="g" data-g="ppp">purchasing power parity</span>, valuing everything at common prices.</p>
+<div class="tbl-wrap">
+<table class="tbl">
+<caption>GDP per person, 2024, approximate (IMF)</caption>
+<thead><tr><th>Country</th><th class="r">At market exchange rates</th><th class="r">At purchasing power parity</th></tr></thead>
+<tbody>
+<tr><th>United States</th><td class="r">~$86,000</td><td class="r">~$86,000</td></tr>
+<tr><th>Germany</th><td class="r">~$56,000</td><td class="r">~$70,000</td></tr>
+<tr><th>Japan</th><td class="r">~$33,000</td><td class="r">~$54,000</td></tr>
+<tr><th>China</th><td class="r">~$13,000</td><td class="r">~$27,000</td></tr>
+<tr><th>India</th><td class="r">~$2,700</td><td class="r">~$11,000</td></tr>
+</tbody>
+</table>
+</div>
+<p>On PPP terms, China's total economy has been larger than America's since the mid-2010s, while at market exchange rates the US economy is still more than 50% bigger. Both facts are true; they answer different questions.</p>
+
+<h2 id="inflation">Inflation: the CPI</h2>
+<p>The most quoted inflation number is the <span class="g" data-g="cpi">consumer price index</span>, published monthly by the Bureau of Labor Statistics (BLS). Each month, data collectors record tens of thousands of prices in stores and online across dozens of urban areas, and BLS estimates housing costs from a large survey of rents. For homeowners it uses <span class="g" data-g="imputed-rent">owners' equivalent rent</span>, what their home would rent for, rather than house prices or mortgage payments; it's the largest single item in the index, about a quarter of it. The prices are combined using weights from how households actually spend their money.</p>
+<figure class="fig figbox">
+  <p class="chart-title">What's in the CPI basket</p>
+  <p class="chart-sub">Approximate share of spending, 2025. Housing dominates.</p>
+  <div id="chCPI"></div>
+  <figcaption>Source: BLS relative importance of CPI components, rounded. "Shelter" includes rent and the estimated rental value of owner-occupied homes. "Everything else" includes personal care, tobacco, alcohol, water and trash services and household operations.</figcaption>
+</figure>
+<p>Inflation is the percentage change in the index, usually over 12 months. Economists also watch:</p>
+<ul>
+  <li><strong><span class="g" data-g="core-inflation">Core inflation</span></strong>, which excludes volatile food and energy prices to reveal the trend.</li>
+  <li><strong>The <span class="g" data-g="pce">PCE price index</span></strong> from the BEA, which covers a broader range of spending (including what employers and Medicare pay for health care) and adjusts weights faster as people switch products. It usually runs a few tenths below CPI. The Fed's 2% target is defined in PCE terms.</li>
+</ul>
+<div class="box now">
+<p class="bh">Latest reading, and a data gap</p>
+<p>CPI inflation was 3.7% in the 12 months to September 2026, with core inflation at 2.6%; gasoline was up 34% after the Iran war's oil shock. Prices rose another 0.4% in October. But BLS couldn't publish a 12-month rate for October 2026, because October 2025 prices were never collected: the federal government was shut down from October 1 to November 12, 2025, the longest shutdown in US history. One missed month of data echoes for a year.</p>
+</div>
+<h3>Why your inflation may feel different</h3>
+<p>The CPI is an average. A renter in a hot housing market, a long-distance commuter during an oil spike, or a retiree with high medical bills can face very different inflation. Prices of things you buy often, like groceries and gas, also loom larger in memory than rent or insurance. And the CPI tries to adjust for quality: if a laptop costs the same but is twice as fast, part of that counts as a price cut, which can feel unreal to a buyer.</p>
+<p>Two more reasons. The inflation rate measures how fast prices are rising, not how high they are: when inflation falls from 9% to 3%, prices keep rising, just more slowly, and they don't come back down. The CPI rose about 21% from January 2021 to January 2025, and every later year at 3–4% compounds on top of that. And everyone's basket is different. A visitor buys hotel nights, restaurant meals, taxis and flights, which can rise faster or slower than the average, and a foreign visitor's costs also move with the exchange rate.</p>
+
+<h2 id="jobs">Jobs and unemployment</h2>
+<p>On the first Friday of most months, BLS releases the jobs report. It combines two separate surveys:</p>
+<ul>
+  <li><strong>The establishment survey</strong> asks about 120,000 businesses and government agencies how many people are on their payrolls. Its headline is <span class="g" data-g="payrolls">nonfarm payrolls</span>: in October 2026, the economy added 165,000 jobs.</li>
+  <li><strong>The household survey</strong> asks about 60,000 households about each member's work. It produces the <span class="g" data-g="unemployment-rate">unemployment rate</span>: 4.1% in October 2026.</li>
+</ul>
+<figure class="fig figbox">
+<p class="dg-hint">Swipe sideways to see the whole diagram.</p>
+<div class="dg-scroll"><svg class="dg" viewBox="0 0 640 230" role="img" aria-label="How the population is divided into employed, unemployed and not in the labor force">
+  <rect x="10" y="10" width="620" height="56" rx="10" class="bx2"/>
+  <text x="320" y="36" text-anchor="middle" class="hd">Adults (16+), not in prisons, the military or institutions</text>
+  <text x="320" y="56" text-anchor="middle" class="ts">The base for all the rates</text>
+  <rect x="10" y="90" width="390" height="56" rx="10" class="bxn"/>
+  <text x="205" y="116" text-anchor="middle" class="hd on-plate">Labor force: working or looking</text>
+  <text x="205" y="135" text-anchor="middle" class="ts on-plate" style="fill:var(--plate-ink)">Participation rate = labor force ÷ adults</text>
+  <rect x="412" y="90" width="218" height="56" rx="10" class="bx2"/>
+  <text x="521" y="116" text-anchor="middle" class="hd">Not in labor force</text>
+  <text x="521" y="135" text-anchor="middle" class="ts">Retired, students, caregivers</text>
+  <rect x="10" y="164" width="300" height="56" rx="10" class="bx"/>
+  <text x="160" y="190" text-anchor="middle" class="hd">Employed</text>
+  <text x="160" y="209" text-anchor="middle" class="ts">Any paid work last week, even 1 hour</text>
+  <rect x="320" y="164" width="80" height="56" rx="10" class="bxs"/>
+  <text x="360" y="190" text-anchor="middle" class="hd">Jobless</text>
+  <text x="360" y="209" text-anchor="middle" class="ts">& looking</text>
+  <text x="520" y="190" text-anchor="middle" class="ts">Unemployment rate =</text>
+  <text x="520" y="208" text-anchor="middle" class="ts">jobless & looking ÷ labor force</text>
+</svg></div>
+<figcaption>Someone who has given up looking isn't counted as unemployed at all; they drop out of the labor force. That's why economists also watch the participation rate and broader measures.</figcaption>
+</figure>
+<p>The official rate (called U-3) misses people who want work but have stopped looking, and part-timers who want full-time hours. The broadest measure, <span class="g" data-g="u6">U-6</span>, includes them: it was 7.9% in October 2026, up from 7.6%, even as U-3 fell. When the two measures diverge, it's worth asking why.</p>
+
+<h3>Revisions and trust</h3>
+<p>Payroll numbers are revised twice in the following months and again each year against unemployment insurance tax records. Revisions can be large: in 2025 BLS's preliminary annual benchmark cut its estimate of jobs in the year to March 2025 by about 911,000. Revisions aren't evidence of manipulation; they're what happens when early estimates are based on incomplete survey responses. Still, the integrity of statistical agencies matters enormously, and in August 2025 the firing of the BLS commissioner after a weak jobs report set off a debate about keeping official statistics independent of politics.</p>
+<p>You don't have to take any single number on faith, because the economy is measured more than one way. BLS publishes its methods and a separate index for each of hundreds of kinds of spending. The <span class="g" data-g="pce">PCE price index</span> is built by a different agency, the BEA, from partly different data, yet it moves closely with the CPI. GDP has a cross-check built in: the BEA also adds up everyone's income, a total called gross domestic income, and publishes the gap between the two. Outside researchers check too. MIT's Billion Prices Project collected millions of online prices every day and found that US online inflation tracked the official CPI. In Argentina, by contrast, where the statistics agency was put under political control in 2007, the same kind of online data showed inflation running at more than double the official rate, and in 2013 the <span class="g" data-g="imf">IMF</span> formally censured the country for inaccurate data.</p>
+
+<h2 id="what-gdp-misses">What the numbers miss</h2>
+<p>Simon Kuznets, who helped invent national income accounts in the 1930s, warned that "the welfare of a nation can scarcely be inferred from a measurement of national income." GDP leaves out a lot:</p>
+<ul>
+  <li><strong>Unpaid work:</strong> cooking, cleaning, childcare and caring for relatives, worth trillions of dollars a year. (One quirk: GDP does include <span class="g" data-g="imputed-rent">imputed rent</span>, the rent homeowners are counted as paying themselves, about $2.5 trillion in 2025. Otherwise GDP would shrink every time a renter bought the home they live in.)</li>
+  <li><strong>Free digital goods:</strong> search, maps and video calls add enormous value but little to GDP.</li>
+  <li><strong>Leisure and health:</strong> a country that works fewer hours for the same pay is better off, but GDP doesn't notice.</li>
+  <li><strong>The environment:</strong> cutting down a forest adds to GDP; the lost forest isn't subtracted.</li>
+  <li><strong>Distribution:</strong> GDP per person can rise while median income stagnates if gains go to the top.</li>
+  <li><strong>The underground economy:</strong> cash jobs and illegal markets.</li>
+</ul>
+<p>Alternatives include median household income, the UN's Human Development Index (which adds life expectancy and education), and measures of well-being. None has replaced GDP, because none is as timely or as closely linked to jobs and tax revenue.</p>
+
+<div class="box myth">
+<p class="bh">Myth vs fact</p>
+<p class="claim">"Government spending is all counted in GDP."</p>
+<p>Only government <em>purchases</em> of goods and services, like teachers' salaries or new bridges, count directly. Transfers such as Social Security checks and unemployment benefits don't, because nothing is produced in exchange. They show up later, when recipients spend the money (as consumption).</p>
+</div>
+
+<div class="box key">
+<p class="bh">Key takeaways</p>
+<ul>
+  <li>GDP adds up the market value of final goods and services produced in a country: C + I + G + net exports.</li>
+  <li>Real GDP strips out price changes; quarterly growth is reported at an annualized rate.</li>
+  <li>The CPI tracks a weighted basket of prices; housing is about a third of it. The Fed targets PCE inflation of 2%.</li>
+  <li>The unemployment rate counts only people actively looking for work; U-6 and participation fill in the picture.</li>
+  <li>All these numbers are estimates, revised as better data arrive, and they miss unpaid work, free goods, the environment and inequality.</li>
+</ul>
+</div>
+
+<div class="quiz" data-title="Measuring the economy">
+<script type="application/json">
+[
+{"q":"Which of these adds to US GDP?","o":["Buying 100 shares of a company","A Social Security payment","A new house being built","Buying a used car from a neighbor"],"a":2,"w":"New housing is investment. Shares are financial assets, Social Security is a transfer, and a used car was produced in an earlier year."},
+{"q":"Nominal GDP rises 5% and prices rise 3%. Roughly how much did real GDP grow?","o":["8%","5%","2%","−2%"],"a":2,"w":"Real growth is roughly nominal growth minus inflation: about 2% (1.05 ÷ 1.03 − 1 ≈ 1.9%)."},
+{"q":"Someone who wants a job but has stopped looking is counted as...","o":["Unemployed in U-3","Employed","Not in the labor force (but included in U-6)","Retired"],"a":2,"w":"They're outside the labor force in the official rate, but the broader U-6 measure counts discouraged and marginally attached workers."},
+{"q":"Why couldn't BLS publish a 12-month CPI change for October 2026?","o":["A computer failure","October 2025 prices were never collected during the government shutdown","Inflation was negative","The Fed asked it not to"],"a":1,"w":"A 12-month change needs the same month a year earlier, and the shutdown stopped collection in October 2025."}
+]
+</script>
+</div>
+
+<div class="box deeper">
+<p class="bh">Go deeper: sources and reading</p>
+<ul>
+  <li>Bureau of Economic Analysis, <a href="https://www.bea.gov/news/2026/gdp-second-estimate-and-corporate-profits-3rd-quarter-2026">GDP (Second Estimate) and Corporate Profits, 3rd Quarter 2026</a> and the NIPA Handbook.</li>
+  <li>Bureau of Labor Statistics, <a href="https://www.bls.gov/cpi/">Consumer Price Index</a> and <a href="https://www.bls.gov/news.release/empsit.toc.htm">The Employment Situation</a>.</li>
+  <li>Diane Coyle, <i>GDP: A Brief but Affectionate History</i> (Princeton, 2014).</li>
+  <li>Simon Kuznets, <i>National Income, 1929–1932</i>, report to the US Senate (1934).</li>
+  <li>Joseph Stiglitz, Amartya Sen and Jean-Paul Fitoussi, <i>Mismeasuring Our Lives</i> (2010).</li>
+  <li>Alberto Cavallo and Roberto Rigobon, "The Billion Prices Project: Using Online Prices for Measurement and Research," <i>Journal of Economic Perspectives</i> 30(2) (2016); Alberto Cavallo, "Online and Official Price Indexes: Measuring Argentina's Inflation," <i>Journal of Monetary Economics</i> 60(2) (2013).</li>
+  <li>IMF, Executive Board declaration of censure on Argentina's CPI and GDP data (February 1, 2013).</li>
+  <li>IMF, <a href="https://www.imf.org/en/Publications/WEO">World Economic Outlook database</a>, for GDP per capita comparisons.</li>
+</ul>
+</div>
+
+</article>
+</div>
+</main>
+<footer class="site-foot"></footer>
+<script src="../assets/icons.js"></script>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/sections.js"></script>
+<script src="../assets/site.js"></script>
+<script src="../assets/charts.js"></script>
+<script>
+(function () {
+  "use strict";
+  function $(id) { return document.getElementById(id); }
+  // Sorting game
+  var ITEMS = [
+    ["A baker sells a loaf of bread to you for $6", true, "Yes: a final good sold to its end user (consumption)."],
+    ["A miller sells flour to the baker for $3", false, "No: flour is an intermediate good. Its value is already inside the bread's price."],
+    ["You buy a 2015 car from your neighbor", false, "No: the car was produced in 2015. (A used-car dealer's markup does count, as a service.)"],
+    ["A school district pays a teacher's salary", true, "Yes: a government purchase of a service (G)."],
+    ["You receive a Social Security check", false, "No: a transfer payment. Nothing is produced in exchange. It counts later, if you spend it."],
+    ["A company builds a new warehouse", true, "Yes: business investment (I)."],
+    ["You buy $2,500 of Apple shares", false, "No: a financial transaction, swapping cash for an existing claim. Nothing new is produced."],
+    ["You buy a TV made in Korea", false, "The TV itself doesn't: it's added to consumption but subtracted as an import, since it wasn't produced in the US. Only the US shipper's and retailer's share of the price counts."],
+    ["You cook dinner for your family", false, "No: unpaid household work isn't counted, though it has real value. Hire a chef and it counts."],
+    ["Toyota builds a car in Kentucky and sells it in Ohio", true, "Yes: produced inside the US, whoever owns the factory."]
+  ];
+  var right = 0, done = 0;
+  $("sortList").innerHTML = ITEMS.map(function (it, i) {
+    return '<div class="sort-item" data-i="' + i + '"><span class="lab">' + HEW.esc(it[0]) + '</span><span class="bt"><button type="button" class="pill" data-v="1">Counts</button><button type="button" class="pill" data-v="0">Doesn\'t</button></span><p class="why" hidden></p></div>';
+  }).join("");
+  Array.prototype.forEach.call(document.querySelectorAll(".sort-item"), function (row) {
+    var it = ITEMS[+row.getAttribute("data-i")];
+    Array.prototype.forEach.call(row.querySelectorAll("button"), function (b) {
+      b.addEventListener("click", function () {
+        if (row.classList.contains("ok") || row.classList.contains("no")) return;
+        var ok = (b.getAttribute("data-v") === "1") === it[1];
+        row.classList.add(ok ? "ok" : "no");
+        b.setAttribute("aria-pressed", "true");
+        row.querySelectorAll("button").forEach(function (x) { x.disabled = true; });
+        var w = row.querySelector(".why"); w.hidden = false; w.textContent = it[2];
+        done++; if (ok) right++;
+        $("sortScore").textContent = right + " of " + done + " right" + (done === ITEMS.length ? ". " + (right >= 8 ? "You think like a national accountant." : "The rule: count final goods and services newly produced inside the country.") : ".");
+      });
+    });
+  });
+  // Real vs nominal
+  function rn() {
+    var a = parseFloat($("rnA").value) || 0, b = parseFloat($("rnB").value) || 0, p = (parseFloat($("rnP").value) || 0) / 100;
+    if (a <= 0 || p <= -1) { $("rnN").textContent = "–"; $("rnR").textContent = "–"; return; }
+    var n = b / a - 1, r = (1 + n) / (1 + p) - 1;
+    $("rnN").textContent = HEW.pct(n * 100);
+    $("rnR").textContent = HEW.pct(r * 100);
+  }
+  ["rnA", "rnB", "rnP"].forEach(function (id) { $(id).addEventListener("input", rn); }); rn();
+  // CPI basket
+  HEWChart.bars($("chCPI"), {
+    aria: "Bar chart of CPI basket weights",
+    fmt: function (v) { return "~" + v + "%"; }, labelW: 230,
+    items: [
+      { label: "Shelter", v: 35 }, { label: "Food", v: 13.5 }, { label: "Medical care", v: 8 }, { label: "Everything else", v: 7.5 },
+      { label: "Vehicles (new and used)", v: 6.5 }, { label: "Energy", v: 6.5 }, { label: "Transportation services", v: 6.5 },
+      { label: "Recreation", v: 5.5 }, { label: "Education and communication", v: 5 }, { label: "Household furnishings", v: 3.5 }, { label: "Apparel", v: 2.5 }
+    ]
+  });
+})();
+</script>
+</body>
+</html>

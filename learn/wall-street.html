@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Securitization and derivatives · How the US Economy Works</title>
+<meta name="description" content="Mortgage-backed securities, CDOs and tranches, credit default swaps, options, futures, swaps, margin and leverage explained with interactive tranche and option payoff models, and the stories of AIG, LTCM and Archegos.">
+<meta property="og:title" content="Securitization and derivatives">
+<meta property="og:description" content="Mortgage bonds, CDOs, CDS, options and futures, and the leverage that makes them dangerous.">
+<meta property="og:site_name" content="How the US Economy Works">
+<meta property="og:image" content="https://saurabhroy.github.io/economy-plumbing/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="How the US economy works: a free, plain-English, interactive guide to money, banks, governments and global markets.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<script>try{var t=localStorage.getItem("hew-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body data-root="../" data-chapter="wall-street">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><div class="topbar-in"><a class="brand" href="../index.html">How the US Economy Works</a><a class="tb-btn" href="../index.html#chapters">Chapters</a></div></header>
+<main id="main">
+<header class="chap-head">
+  <p class="kicker">Part 5 · Markets and finance · Chapter 15</p>
+  <h1>Securitization and derivatives</h1>
+  <p class="dek">Wall Street's most powerful inventions repackage risk: pooling loans into bonds, slicing them into tranches, and writing contracts whose value depends on something else. Used well, they spread risk. Stacked with leverage, they nearly brought down the financial system in 2008.</p>
+  <p class="meta"></p>
+</header>
+<div class="chap-grid">
+<nav class="toc" aria-label="In this chapter"></nav>
+<article class="prose">
+
+<h2 id="securitization">Securitization: turning loans into bonds</h2>
+<p class="lead-in">A bank that makes a 30-year mortgage ties up its capital for decades. <span class="g" data-g="securitization">Securitization</span> lets it sell the loan instead: thousands of similar loans are pooled into a trust, and investors buy securities that pay out the borrowers' monthly payments. The bank gets its money back to lend again; investors get a steady income; borrowers get cheaper credit.</p>
+<p>The biggest example is the <span class="g" data-g="mbs">mortgage-backed security (MBS)</span>. The US mortgage market is about $13 trillion, and most new home loans are securitized. Most MBS are <span class="g" data-g="agency-mbs">agency MBS</span>, guaranteed by Fannie Mae or Freddie Mac (government-sponsored companies under federal conservatorship since 2008) or by Ginnie Mae, part of the government. Investors in agency MBS don't worry about defaults, only about rates and about homeowners refinancing early. Car loans, student loans and credit card debt are securitized the same way.</p>
+
+<div class="film" data-film="mortgage-bond"></div>
+
+<div class="anat" data-title="Who's involved in a US mortgage" data-dek="Your loan passes through several separate institutions, each with one job.">
+<script type="application/json">
+{
+"tiers": [
+{
+"k": "cust",
+"n": "Layer 1",
+"t": "Borrowers",
+"cards": [
+{
+"i": "house",
+"b": "Homebuyers and refinancers",
+"s": "Borrow for 15 or 30 years, usually at a fixed rate."
+}
+]
+},
+{
+"down": "apply",
+"up": "lend"
+},
+{
+"k": "cust",
+"n": "Layer 2",
+"t": "Lenders",
+"cards": [
+{
+"i": "bank",
+"b": "Banks and credit unions",
+"s": "Make loans and sometimes keep them."
+},
+{
+"i": "briefcase",
+"b": "Nonbank mortgage companies",
+"s": "Now make most US mortgages, then sell them on.",
+"x": "Rocket Mortgage, United Wholesale Mortgage and others"
+},
+{
+"i": "person",
+"b": "Mortgage brokers",
+"s": "Shop your application to several lenders."
+}
+]
+},
+{
+"down": "sell loans",
+"up": "cash to lend again"
+},
+{
+"k": "market",
+"n": "Layer 3",
+"t": "Guarantors and investors",
+"cards": [
+{
+"i": "shield",
+"b": "Fannie Mae and Freddie Mac",
+"s": "Buy standard (\"conforming\") loans, pool them and guarantee the bonds; in government conservatorship since 2008."
+},
+{
+"i": "central",
+"b": "Ginnie Mae",
+"s": "A government agency guaranteeing bonds backed by FHA and VA loans."
+},
+{
+"i": "swap",
+"b": "The TBA market",
+"s": "Where mortgage bonds trade before the exact loans are known, letting lenders lock your rate.",
+"x": "\"To be announced\""
+},
+{
+"i": "people",
+"b": "Investors",
+"s": "Buy the bonds.",
+"x": "Banks, the Fed, foreign central banks, pension funds, insurers"
+},
+{
+"i": "doc",
+"b": "Private-label issuers",
+"s": "Securitize loans too big or unusual for Fannie and Freddie, without a government guarantee."
+}
+]
+},
+{
+"down": "payments flow",
+"up": ""
+},
+{
+"k": "plumb",
+"n": "Layer 4",
+"t": "Plumbing",
+"cards": [
+{
+"i": "doc",
+"b": "Servicers",
+"s": "Collect monthly payments, manage escrow for taxes and insurance, handle late payments and foreclosures."
+},
+{
+"i": "server",
+"b": "Fedwire Securities",
+"s": "Records agency mortgage bonds as electronic entries."
+},
+{
+"i": "shield",
+"b": "FICC's mortgage division",
+"s": "Clears trades in agency mortgage bonds.",
+"x": "Part of DTCC"
+}
+]
+},
+{
+"k": "rules",
+"n": "Layer 5",
+"t": "Regulators",
+"cards": [
+{
+"i": "scales",
+"b": "FHFA",
+"s": "Regulates and runs the conservatorships of Fannie and Freddie."
+},
+{
+"i": "shield",
+"b": "CFPB",
+"s": "Sets lending and servicing rules for consumers."
+},
+{
+"i": "gov",
+"b": "HUD and FHA",
+"s": "Insure loans to first-time and lower-income buyers."
+}
+]
+}
+]
+}
+</script>
+</div>
+
+<h2 id="tranches">Tranches: slicing risk</h2>
+<p>Mortgages without a government guarantee needed a different trick. Their pools were cut into <span class="g" data-g="tranche">tranches</span> (French for "slices") that are paid in strict order. Payments go to the senior tranche first; losses hit the bottom tranche first. The senior slice can be very safe even if the loans aren't, as long as losses stay small. Investors who want safety buy senior; those who want yield buy the riskier slices below.</p>
+<div class="widget">
+  <p class="wh">Interactive</p>
+  <p class="wt">Who loses first in a mortgage bond</p>
+  <p class="wd">A $100 million pool of mortgages is sliced into three tranches.</p>
+  <label for="loss">Share of the pool lost to defaults: <span id="lossOut">0%</span></label>
+  <input type="range" id="loss" min="0" max="40" step="1" value="0">
+  <div class="tranches">
+    <div class="trow"><span class="nm">Senior<small>$80M, rated AAA</small></span><div class="bar"><div class="fill" id="f-s" style="width:100%"></div></div><span class="st" id="s-s">Untouched</span></div>
+    <div class="trow"><span class="nm">Mezzanine<small>$15M, rated BBB–A</small></span><div class="bar"><div class="fill" id="f-m" style="width:100%"></div></div><span class="st" id="s-m">Untouched</span></div>
+    <div class="trow"><span class="nm">Equity<small>$5M, unrated</small></span><div class="bar"><div class="fill" id="f-e" style="width:100%"></div></div><span class="st" id="s-e">Untouched</span></div>
+  </div>
+  <p class="note" id="trNote"></p>
+</div>
+
+<h3>CDOs: slicing the slices</h3>
+<p>Before 2008, bankers went a step further. They took the mezzanine (BBB) slices of many mortgage bonds, pooled them, and sliced them again into a <span class="g" data-g="cdo">collateralized debt obligation (CDO)</span>. Rating agencies, using models that assumed different pools wouldn't all go bad at once, rated most of a CDO's new slices AAA, even though they were built entirely from BBB material. Some banks built "CDO-squared" deals from slices of CDOs.</p>
+<p>The flaw: all these mortgages were exposed to the same thing, a nationwide fall in house prices, which the models treated as nearly impossible. When prices fell about 27% from their 2006 peak and losses on many 2006–07 subprime pools ran past 20%, the mezzanine slices were wiped out, and with them the "AAA" CDO slices built on top.</p>
+
+<h2 id="derivatives">Derivatives: contracts on something else</h2>
+<p>A <span class="g" data-g="derivative">derivative</span> is a contract whose value depends on (derives from) something else: a stock, a bond, an interest rate, a currency, a commodity, or whether a company defaults. Derivatives serve two purposes that look identical on paper: <span class="g" data-g="hedging">hedging</span> (reducing a risk you already have) and speculation (taking on a risk to profit). The global market for privately negotiated derivatives runs to hundreds of trillions of dollars of <span class="g" data-g="notional">notional value</span>, though the amounts that actually change hands are a small fraction of that.</p>
+
+<h3>Futures</h3>
+<p>A <span class="g" data-g="future">futures contract</span> is a standardized agreement to buy or sell something at a set price on a future date, traded on an exchange like the Chicago Mercantile Exchange. A farmer can lock in a price for corn before planting; an airline can lock in jet fuel costs. Speculators take the other side. In April 2020, with oil storage full during the pandemic, the expiring May contract for West Texas crude fell to minus $37 a barrel: holders had to pay someone to take the oil.</p>
+
+<h3>Options</h3>
+<p>An <span class="g" data-g="option">option</span> gives the right, but not the obligation, to buy (a <b>call</b>) or sell (a <b>put</b>) something at a fixed "strike" price before a date. You pay a premium for that right. Calls profit when prices rise; puts protect against falls, like insurance.</p>
+<div class="widget" id="opt">
+<p class="wh">Interactive</p>
+<p class="wt">Option payoffs at expiry</p>
+<div class="wbtns" role="group" aria-label="Option type">
+  <button type="button" class="pill" data-o="call" aria-pressed="true">Buy a call</button>
+  <button type="button" class="pill" data-o="put" aria-pressed="false">Buy a put</button>
+  <button type="button" class="pill" data-o="stock" aria-pressed="false">Just buy the stock</button>
+</div>
+<div class="row">
+  <div><label for="opK">Strike price ($)</label><input type="number" id="opK" value="100" step="5"></div>
+  <div><label for="opP">Premium paid ($)</label><input type="number" id="opP" value="6" step="0.5"></div>
+</div>
+<svg id="opSvg" viewBox="0 0 460 260" style="display:block;width:100%;max-width:560px;margin:0 auto" role="img" aria-label="Profit or loss at expiry versus the stock price"></svg>
+<label for="opS">Stock price at expiry: <span id="opSO"></span></label>
+<input type="range" id="opS" min="60" max="140" step="1" value="115">
+<p class="result-line" id="opTxt"></p>
+</div>
+
+<h3>Swaps</h3>
+<p>In an <span class="g" data-g="interest-rate-swap">interest rate swap</span>, two parties exchange interest payments: one pays a fixed rate, the other a floating rate like SOFR, on the same notional amount. A company with a floating-rate loan can swap into fixed payments to avoid surprises. Interest rate swaps are the largest derivatives market by far. Currency swaps do the same across currencies.</p>
+
+<h3>Credit default swaps</h3>
+<p>A <span class="g" data-g="cds">credit default swap (CDS)</span> is a contract that works like insurance on a borrower's debt. The buyer of protection pays the seller a yearly premium, called the spread. If the borrower defaults, the seller pays the buyer the loss: the face value of the debt minus whatever the defaulted debt is still worth. Legally it isn't insurance, and that matters in two ways. You don't need to own the debt to buy protection, and sellers didn't have to hold insurance-style reserves. Buying protection on bonds you don't own, a "naked" CDS, is a pure bet on default, which is how some hedge funds profited from the 2008 collapse, as told in Michael Lewis's <i>The Big Short</i>. The spread also works as a real-time market estimate of default risk.</p>
+
+<div class="box example">
+<p class="bh">Worked example: protection on $10 million</p>
+<p>A pension fund owns $10 million of Company X's bonds. It buys five years of CDS protection at a spread of 2% a year, so it pays the seller, a dealer bank, $200,000 a year.</p>
+<ul>
+  <li><b>If X never defaults,</b> the fund pays $1 million over five years and gets nothing back. The bank keeps the premiums as profit.</li>
+  <li><b>If X defaults in year two</b> and its bonds then trade at 40 cents on the dollar, the bank pays the fund $6 million (the other 60 cents). Together with the bonds, now worth $4 million, the fund is back to $10 million, minus the premiums it paid.</li>
+  <li><b>A hedge fund with no X bonds</b> can buy the same contract. If X defaults it collects $6 million for $400,000 of premiums. That's the naked CDS: a bet, not a hedge.</li>
+</ul>
+<p>Who decides whether a default happened? A committee of dealers and investors set up by ISDA, the derivatives industry association, rules on each case, and an auction then sets the recovery price. Since the 2010 Dodd-Frank Act, most standard CDS are cleared through a clearinghouse (ICE Clear Credit), which collects collateral from both sides every day. To see where CDS sit among everything else, see <a href="../map.html">the complete map of the financial system</a>.</p>
+</div>
+
+<div class="box world">
+<p class="bh">Case study: AIG, 2008</p>
+<p>AIG, the world's largest insurer, had a London unit called AIG Financial Products that sold CDS protection on hundreds of billions of dollars of mortgage-backed securities and CDOs. Swaps weren't regulated as insurance, so AIG set aside no reserves. And because AIG was rated AAA until 2005 (AA afterward), buyers didn't make it post much <span class="g" data-g="collateral">collateral</span>.</p>
+<p>As mortgage securities lost value, AIG's contracts required it to post more collateral. When it was downgraded on September 15, 2008, the same day Lehman Brothers failed, those calls became impossible to meet. The next day the Fed lent it $85 billion; the total government commitment eventually reached about $182 billion. Much of the money passed straight through to AIG's counterparties, including big banks. The government ultimately recovered its money with a profit, but the rescue became a symbol of the crisis.</p>
+</div>
+
+<h2 id="leverage">Leverage, margin and margin calls</h2>
+<p>Derivatives let you control a large position with a small amount of money, which is <span class="g" data-g="leverage">leverage</span>. A futures contract might require margin of 5–10% of its value; a 10% move against you can wipe out your stake. When a position loses money, the broker or clearinghouse issues a <span class="g" data-g="margin-call">margin call</span>: post more cash now, or be sold out. Margin calls arrive exactly when markets are falling and cash is scarce, forcing sales that push prices down further. That spiral turns losses into crises.</p>
+<ul>
+  <li><strong>Long-Term Capital Management (1998):</strong> a hedge fund run by star traders and two Nobel laureates, leveraged about 25 to 1 with over $1 trillion in derivative positions. When Russia defaulted, its bets went wrong all at once. The New York Fed brokered a $3.6 billion rescue by 14 banks to avoid a disorderly unwinding.</li>
+  <li><strong>Archegos (2021):</strong> a family office used total return swaps from several banks to build hidden, highly leveraged positions in a few stocks. When the stocks fell and it couldn't meet margin calls, banks dumped the shares; their losses topped $10 billion, including about $5.5 billion at Credit Suisse, which collapsed into UBS two years later.</li>
+</ul>
+
+<h2 id="reforms">After 2008: clearing and reform</h2>
+<p>In 2009 the G20 agreed to make the derivatives market safer. In the US, the Dodd–Frank Act required most standardized swaps to be traded on regulated platforms and settled through <span class="g" data-g="clearinghouse">clearinghouses</span>, which stand between buyers and sellers and collect margin daily, so one firm's failure doesn't spread through a web of bilateral contracts. Swap trades must be reported, and dealers must hold more capital. Critics note the reforms concentrated risk in a few giant clearinghouses, which are now "too big to fail" in their own right.</p>
+
+<div class="box myth">
+<p class="bh">Myth vs fact</p>
+<p class="claim">"Derivatives are just gambling."</p>
+<p>Some use is speculation, but much of it is hedging that makes the real economy more stable: farmers locking in crop prices, airlines fixing fuel costs, pension funds protecting against falling interest rates, companies hedging currency swings. The danger isn't the contracts themselves; it's hidden leverage and concentrated exposures, like AIG's, that no one can see until it's too late.</p>
+</div>
+
+<div class="box key">
+<p class="bh">Key takeaways</p>
+<ul>
+  <li>Securitization pools loans and sells securities backed by their payments; most US mortgage bonds are government-guaranteed agency MBS.</li>
+  <li>Tranches pay in order: senior slices are protected until junior slices are wiped out. CDOs re-sliced risky slices into "AAA" paper that failed when losses correlated.</li>
+  <li>Futures, options and swaps let people hedge or speculate on prices, rates and defaults; CDS act as default insurance.</li>
+  <li>Leverage and margin calls turn price falls into forced selling and crises: AIG, LTCM and Archegos.</li>
+  <li>Since 2008, central clearing, reporting and capital rules have made derivatives markets more transparent.</li>
+</ul>
+</div>
+
+<div class="quiz" data-title="Securitization and derivatives">
+<script type="application/json">
+[
+{"q":"In a pool split into 80% senior, 15% mezzanine and 5% equity, what happens if losses are 12%?","o":["Senior loses 12%","Equity is wiped out and mezzanine loses about half","Everyone loses 12% equally","Nothing until 20%"],"a":1,"w":"The first 5% of losses wipe out equity; the next 7% eat 7/15ths of mezzanine. Senior is untouched."},
+{"q":"You buy a call with a $100 strike for a $6 premium. The stock ends at $103. Your profit?","o":["$3","−$3","$9","−$6"],"a":1,"w":"The call is worth $3 at expiry, but you paid $6, so you lose $3. You need the stock above $106 to profit."},
+{"q":"What made AIG's CDS business so dangerous?","o":["It was illegal","It had sold huge amounts of protection with no reserves and little collateral, relying on its top rating","It only sold to retail investors","It invested in gold"],"a":1,"w":"When AIG was downgraded, collateral calls it couldn't meet forced a government rescue."},
+{"q":"What does a clearinghouse do?","o":["Rates bonds","Stands between derivative buyers and sellers and collects margin so one default doesn't spread","Sets interest rates","Insures bank deposits"],"a":1,"w":"Central clearing replaces a web of bilateral exposures with one well-capitalized counterparty."}
+]
+</script>
+</div>
+
+<div class="box deeper">
+<p class="bh">Go deeper: sources and reading</p>
+<ul>
+  <li>Financial Crisis Inquiry Commission, <a href="https://www.govinfo.gov/app/details/GPO-FCIC">The Financial Crisis Inquiry Report</a> (2011), especially chapters on CDOs and AIG.</li>
+  <li>Bank for International Settlements, <a href="https://www.bis.org/statistics/derstats.htm">OTC derivatives statistics</a>.</li>
+  <li>Michael Lewis, <i>The Big Short</i> (2010); Gillian Tett, <i>Fool's Gold</i> (2009).</li>
+  <li>Roger Lowenstein, <i>When Genius Failed</i> (2000), on LTCM.</li>
+  <li>John Hull, <i>Options, Futures, and Other Derivatives</i>, the standard textbook.</li>
+  <li>Credit Suisse Group special committee report on Archegos (Paul, Weiss, July 2021).</li>
+</ul>
+</div>
+
+</article>
+</div>
+</main>
+<footer class="site-foot"></footer>
+<script src="../assets/icons.js"></script>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/sections.js"></script>
+<script src="../assets/site.js"></script>
+<script src="../assets/films.js"></script>
+<script src="../assets/film.js"></script>
+<script>
+(function () {
+  "use strict";
+  function $(id) { return document.getElementById(id); }
+  // Tranches
+  var TR = [["e", 0, 5], ["m", 5, 20], ["s", 20, 100]];
+  function upd() {
+    var L0 = +$("loss").value;
+    $("lossOut").textContent = L0 + "%";
+    TR.forEach(function (t) {
+      var lost = Math.max(0, Math.min(1, (L0 - t[1]) / (t[2] - t[1])));
+      $("f-" + t[0]).style.width = ((1 - lost) * 100).toFixed(1) + "%";
+      var st = $("s-" + t[0]);
+      st.textContent = lost === 0 ? "Untouched" : lost >= 1 ? "Wiped out" : "Lost " + Math.round(lost * 100) + "%";
+      st.classList.toggle("lost", lost > 0);
+    });
+    $("trNote").textContent = L0 === 0 ? "No defaults yet: every tranche is paid in full." :
+      L0 <= 5 ? "Losses are absorbed entirely by the equity slice. The senior holders don't notice." :
+      L0 <= 20 ? "Equity is gone and mezzanine has lost " + Math.round((L0 - 5) / 15 * 100) + "%. " + ((L0 - 5) / 15 >= 0.25 ?
+        "A CDO built from mezzanine slices like this one would now be losing money even on its 'AAA' layers, which were typically protected by only the first quarter or so of losses." :
+        "A CDO built from mezzanine slices like this one would already be losing money on its lower layers; once mezzanine losses pass roughly a quarter, its 'AAA' layers start to fail too.") :
+      "Losses have reached the senior slice. On many 2006–07 subprime pools, losses ran this deep.";
+  }
+  $("loss").addEventListener("input", upd); upd();
+  // Options
+  var NS = "http://www.w3.org/2000/svg", svg = $("opSvg"), mode = "call";
+  function el(t, a) { var e = document.createElementNS(NS, t); for (var k in a) e.setAttribute(k, a[k]); svg.appendChild(e); return e; }
+  var X0 = 50, Y0 = 130, W = 390, SMIN = 60, SMAX = 140, PMAX = 40;
+  function x(s) { return X0 + (s - SMIN) / (SMAX - SMIN) * W; }
+  function y(p) { return Y0 - p / PMAX * 110; }
+  function pl(s) { var K = parseFloat($("opK").value) || 100, P = parseFloat($("opP").value) || 0; return mode === "call" ? Math.max(0, s - K) - P : mode === "put" ? Math.max(0, K - s) - P : s - K; }
+  function draw() {
+    svg.innerHTML = "";
+    el("line", { x1: X0, x2: X0 + W, y1: Y0, y2: Y0, style: "stroke:var(--slate)" });
+    el("line", { x1: X0, x2: X0, y1: 10, y2: 250, style: "stroke:var(--rule)" });
+    [-20, 0, 20, 40].forEach(function (p) { var t = el("text", { x: X0 - 6, y: y(p) + 4, "text-anchor": "end", style: "fill:var(--slate);font:12px var(--sans)" }); t.textContent = (p > 0 ? "+" : "") + p; });
+    [60, 80, 100, 120, 140].forEach(function (s) { var t = el("text", { x: x(s), y: 254, "text-anchor": "middle", style: "fill:var(--slate);font:12px var(--sans)" }); t.textContent = "$" + s; });
+    var d = "";
+    for (var s = SMIN; s <= SMAX; s += 1) { var p = Math.max(-PMAX, Math.min(PMAX * 1.1, pl(s))); d += (s === SMIN ? "M" : "L") + x(s) + "," + y(p); }
+    el("path", { d: d, style: "fill:none;stroke:var(--s1);stroke-width:2.5" });
+    var S = +$("opS").value, v = pl(S);
+    el("line", { x1: x(S), x2: x(S), y1: 10, y2: 250, style: "stroke:var(--ink2);stroke-dasharray:3 3" });
+    el("circle", { cx: x(S), cy: y(Math.max(-PMAX, Math.min(PMAX * 1.1, v))), r: 7, style: "fill:" + (v >= 0 ? "var(--note)" : "var(--seal)") + ";stroke:var(--card);stroke-width:2" });
+    var lbl = el("text", { x: X0 + 6, y: 22, style: "fill:var(--ink2);font:12px var(--sans)" }); lbl.textContent = "Profit or loss per share ($)";
+    $("opSO").textContent = "$" + S;
+    var K = parseFloat($("opK").value) || 100, P = parseFloat($("opP").value) || 0;
+    var be = mode === "call" ? K + P : mode === "put" ? K - P : K;
+    $("opTxt").innerHTML = (mode === "stock" ? "Owning the stock bought at $" + K + ": " : "Your " + mode + " with a $" + K + " strike, bought for $" + P + ": ") + "<b>" + (v >= 0 ? "+" : "−") + "$" + Math.abs(v).toFixed(2) + "</b> per share at $" + S + ". " +
+      (mode === "call" ? "Breakeven at $" + be.toFixed(2) + ". Your worst case is losing the $" + P + " premium; your upside is unlimited." :
+       mode === "put" ? "Breakeven at $" + be.toFixed(2) + ". Puts pay off when prices fall, so investors buy them as insurance; the most you can lose is the premium." :
+       "No premium to pay, but losses grow dollar for dollar as the price falls. Compare with the option shapes: options cap your loss at the premium.");
+    HEW.fitText(svg, 12);
+  }
+  window.addEventListener("resize", function () { HEW.fitText(svg, 12); });
+  Array.prototype.forEach.call(document.querySelectorAll("#opt [data-o]"), function (b) {
+    b.addEventListener("click", function () { mode = b.getAttribute("data-o"); Array.prototype.forEach.call(document.querySelectorAll("#opt [data-o]"), function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); }); draw(); });
+  });
+  ["opK", "opP", "opS"].forEach(function (id) { $(id).addEventListener("input", draw); }); draw();
+})();
+</script>
+</body>
+</html>

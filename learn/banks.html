@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How banks create money · How the US Economy Works</title>
+<meta name="description" content="Step through a bank's balance sheet to see how a loan creates a deposit, why the money multiplier is a myth, what really limits lending, how bank runs happen, and what sank Silicon Valley Bank in 2023.">
+<meta property="og:title" content="How banks create money">
+<meta property="og:description" content="A loan creates a deposit. Step through the balance sheets and see why banks sometimes fail.">
+<meta property="og:site_name" content="How the US Economy Works">
+<meta property="og:image" content="https://saurabhroy.github.io/economy-plumbing/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="How the US economy works: a free, plain-English, interactive guide to money, banks, governments and global markets.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<script>try{var t=localStorage.getItem("hew-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body data-root="../" data-chapter="banks">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><div class="topbar-in"><a class="brand" href="../index.html">How the US Economy Works</a><a class="tb-btn" href="../index.html#chapters">Chapters</a></div></header>
+<main id="main">
+<header class="chap-head">
+  <p class="kicker">Part 2 · Money and banking · Chapter 5</p>
+  <h1>How banks create money</h1>
+  <p class="dek">Banks don't lend out your savings. They create new money every time they make a loan. Step through the balance sheets to see how, what stops them from creating unlimited amounts, and why that same business model makes them vulnerable to runs.</p>
+  <p class="meta"></p>
+</header>
+<div class="chap-grid">
+<nav class="toc" aria-label="In this chapter"></nav>
+<article class="prose">
+
+<h2 id="what-banks-do">What banks do</h2>
+<p class="lead-in">A commercial bank does four jobs at once. It keeps your money safe and lets you pay others. It lends to households and businesses. It turns short-term deposits you can withdraw any day into long-term loans like 30-year mortgages, which is called <span class="g" data-g="maturity-transformation">maturity transformation</span>. And, as a side effect of lending, it creates most of the money in the economy.</p>
+<p>The US has about 4,400 federally insured banks and savings institutions, down from roughly 18,000 in the mid-1980s, holding around $24 trillion of assets. A handful of giants, led by JPMorgan Chase, Bank of America, Citigroup and Wells Fargo, hold a large share.</p>
+
+<h2 id="balance-sheet">Reading a bank's balance sheet</h2>
+<p>Everything a bank does shows up on its <span class="g" data-g="balance-sheet">balance sheet</span>: what it owns (<span class="g" data-g="asset">assets</span>) and what it owes (<span class="g" data-g="liability">liabilities</span>). The difference is its <span class="g" data-g="capital">capital</span>, or equity: the owners' stake.</p>
+<div class="tbl-wrap">
+<table class="tbl">
+<caption>A simplified bank with $100 of assets</caption>
+<thead><tr><th>Assets (what it owns)</th><th class="r">$</th><th>Liabilities and capital (what it owes)</th><th class="r">$</th></tr></thead>
+<tbody>
+<tr><td>Reserves and cash</td><td class="r">10</td><td>Customer deposits</td><td class="r">80</td></tr>
+<tr><td>Treasuries and other securities</td><td class="r">25</td><td>Other borrowing</td><td class="r">10</td></tr>
+<tr><td>Loans: mortgages, business, cards</td><td class="r">65</td><td><b>Capital (equity)</b></td><td class="r"><b>10</b></td></tr>
+<tr><th>Total</th><th class="r">100</th><th>Total</th><th class="r">100</th></tr>
+</tbody>
+</table>
+</div>
+<p>Two things to notice. Your deposit is the bank's <em>liability</em>: it owes you that money. And the bank's own money, its capital, is small: about a tenth of its assets. If its loans lose more than 10% of their value, the bank is wiped out.</p>
+
+<h2 id="loans-create-deposits">A loan creates a deposit</h2>
+<p>The old textbook story goes: you deposit $1,000, the bank keeps $100 in reserve and lends out $900, which gets deposited elsewhere, and so on. That's not how it works. In a 2014 paper, economists at the Bank of England put it plainly:</p>
+<blockquote>"Whenever a bank makes a loan, it simultaneously creates a matching deposit in the borrower's bank account, thereby creating new money."<cite>Michael McLeay, Amar Radia and Ryland Thomas, "Money creation in the modern economy," Bank of England Quarterly Bulletin, 2014</cite></blockquote>
+<p>Follow a $300,000 mortgage through the system:</p>
+
+<div class="widget tsteps">
+<p class="wh">Interactive</p>
+<p class="wt">Where a mortgage's money comes from</p>
+<p class="wd">Three balance sheets, one home purchase. New entries are highlighted.</p>
+<script type="application/json">
+{"accounts":["You","Bank A (your bank)","Bank B (seller's bank)"],
+"steps":[
+{"t":"<b>Before.</b> Each bank already holds reserves at the Fed and has its own customers. We'll only show what changes.","acc":{"You":{"a":[],"l":[]},"Bank A (your bank)":{"a":[["Reserves at the Fed","$50,000,000"]],"l":[["Other deposits","…"]]},"Bank B (seller's bank)":{"a":[["Reserves at the Fed","$40,000,000"]],"l":[["Other deposits","…"]]}}},
+{"t":"<b>Bank A approves your loan.</b> It doesn't move anyone's savings. It records a $300,000 loan as an asset and credits your account with a new $300,000 deposit, a liability. Money has just been created: M1 is $300,000 bigger.","acc":{"You":{"a":[["Deposit at Bank A","$300,000","new"]],"l":[["Mortgage owed","$300,000","new"]]},"Bank A (your bank)":{"a":[["Reserves at the Fed","$50,000,000"],["Your mortgage","$300,000","new"]],"l":[["Your deposit","$300,000","new"]]},"Bank B (seller's bank)":{"a":[["Reserves at the Fed","$40,000,000"]],"l":[["Other deposits","…"]]}}},
+{"t":"<b>You buy the house.</b> The money moves to the seller's account at Bank B. To settle, Bank A transfers $300,000 of reserves to Bank B over the Fed's Fedwire system. The deposit still exists; it just moved banks.","acc":{"You":{"a":[["Deposit at Bank A","$300,000","gone"],["House","$300,000","new"]],"l":[["Mortgage owed","$300,000"]]},"Bank A (your bank)":{"a":[["Reserves at the Fed","$49,700,000","new"],["Your mortgage","$300,000"]],"l":[["Your deposit","$300,000","gone"]]},"Bank B (seller's bank)":{"a":[["Reserves at the Fed","$40,300,000","new"]],"l":[["Seller's deposit","$300,000","new"]]}}},
+{"t":"<b>Reserves just shuffle around.</b> Across the whole system, total reserves didn't change: payments between banks only move them. The total changes when the Fed buys or lends (adding reserves), or when money moves into the Treasury's account at the Fed or out as cash (draining them). If Bank A ran short, it could borrow reserves overnight from Bank B at the fed funds rate, or from the Fed. What Bank A really needs is enough <i>capital</i> to support the loan and enough deposits flowing back in.","acc":{"You":{"a":[["House","$300,000"]],"l":[["Mortgage owed","$300,000"]]},"Bank A (your bank)":{"a":[["Reserves at the Fed","$49,700,000"],["Your mortgage","$300,000"]],"l":[]},"Bank B (seller's bank)":{"a":[["Reserves at the Fed","$40,300,000"]],"l":[["Seller's deposit","$300,000"]]}}},
+{"t":"<b>Repaying destroys money.</b> Over the years your paychecks land in your account at Bank A, and you use $50,000 of those deposits to pay down the mortgage. Bank A's loan and its deposit liability shrink together, and $50,000 of money disappears. If people repay loans faster than banks make new ones, the money supply falls, which is what happened in the early 1930s.","acc":{"You":{"a":[["House","$300,000"],["Deposits from your pay","$50,000","gone"]],"l":[["Mortgage owed","$250,000","new"]]},"Bank A (your bank)":{"a":[["Your mortgage","$250,000","new"]],"l":[["Your deposits","$50,000","gone"]]},"Bank B (seller's bank)":{"a":[],"l":[["Seller's deposit (still exists)","$300,000"]]}}}
+]}
+</script>
+</div>
+
+<div class="film" data-film="loan-money"></div>
+
+<div class="box myth">
+<p class="bh">Myth vs fact</p>
+<p class="claim">"Banks can lend out ten times their reserves, because of the money multiplier."</p>
+<p>The <span class="g" data-g="money-multiplier">money multiplier</span> treats reserves as the trigger for lending. In reality, banks lend first and find reserves afterward; the Fed supplies whatever reserves the system needs to keep its interest rate on target. US reserve requirements have been zero since March 2020. In 2026 banks held about $3 trillion of reserves, far more than any old requirement, and they aren't lending it out because reserves can't be lent to the public anyway; they only move between banks.</p>
+</div>
+
+<div class="anat" data-title="Who moves your money when you pay" data-dek="Every payment, from a card tap to a wire, runs through a chain of companies and, at the end, the Fed.">
+<script type="application/json">
+{
+"tiers": [
+{
+"k": "cust",
+"n": "Layer 1",
+"t": "You and the businesses you pay",
+"cards": [
+{
+"i": "card",
+"b": "Cards",
+"s": "Debit and credit cards: tap, swipe or online."
+},
+{
+"i": "phone",
+"b": "Apps and transfers",
+"s": "Zelle, Venmo, Cash App, bank transfers."
+},
+{
+"i": "doc",
+"b": "Paychecks and bills",
+"s": "Direct deposits and automatic payments."
+},
+{
+"i": "cash",
+"b": "Wires and checks",
+"s": "Big or one-off payments."
+}
+]
+},
+{
+"down": "payment instructions",
+"up": "confirmations"
+},
+{
+"k": "market",
+"n": "Layer 2",
+"t": "Banks and payment companies",
+"cards": [
+{
+"i": "bank",
+"b": "Your bank and theirs",
+"s": "Debit your deposit, credit the other side's.",
+"x": "Every payment between two banks changes both banks' balances"
+},
+{
+"i": "network",
+"b": "Card networks",
+"s": "Route card payments, set the rules, and net out what banks owe each other daily. They don't hold your money.",
+"x": "Visa, Mastercard, American Express"
+},
+{
+"i": "phone",
+"b": "Payment apps",
+"s": "Front ends that run on bank accounts and the systems below.",
+"x": "Zelle (owned by large banks), PayPal and Venmo, Cash App"
+},
+{
+"i": "server",
+"b": "Processors",
+"s": "Connect merchants to card networks and banks.",
+"x": "Fiserv, FIS, Stripe and others"
+}
+]
+},
+{
+"down": "send through payment systems",
+"up": "settled"
+},
+{
+"k": "plumb",
+"n": "Layer 3",
+"t": "Payment systems",
+"cards": [
+{
+"i": "clock",
+"b": "ACH",
+"s": "Batches of paychecks, bills and transfers, settled a few times a day.",
+"x": "FedACH (run by the Fed) and EPN (The Clearing House); rules by Nacha"
+},
+{
+"i": "central",
+"b": "Fedwire Funds",
+"s": "Large, urgent payments between banks, final the moment they're sent.",
+"x": "Run by the Federal Reserve"
+},
+{
+"i": "swap",
+"b": "Instant payments",
+"s": "Money arrives in seconds, 24/7.",
+"x": "FedNow (the Fed, 2023) and RTP (The Clearing House, 2017)"
+},
+{
+"i": "network",
+"b": "CHIPS",
+"s": "Large dollar payments, many of them international.",
+"x": "Owned by big banks through The Clearing House"
+}
+]
+},
+{
+"down": "final settlement",
+"up": ""
+},
+{
+"k": "plumb",
+"n": "Layer 4",
+"t": "Final settlement: banks' accounts at the Fed",
+"cards": [
+{
+"i": "central",
+"b": "Reserve accounts at the Federal Reserve",
+"s": "Almost every payment between different banks ends here: reserves move from one bank's Fed account to another's.",
+"x": "About $3 trillion of reserves"
+}
+]
+},
+{
+"k": "rules",
+"n": "Layer 5",
+"t": "Rules and protection",
+"cards": [
+{
+"i": "scales",
+"b": "Bank and payment regulators",
+"s": "Fed, OCC, FDIC and state regulators."
+},
+{
+"i": "shield",
+"b": "Consumer protection",
+"s": "Limits your liability for unauthorized transfers and card charges.",
+"x": "CFPB; Regulation E and the Fair Credit Billing Act"
+}
+]
+}
+]
+}
+</script>
+</div>
+
+<h2 id="limits">So what stops banks from lending without limit?</h2>
+<p>If a bank can create money at the stroke of a key, why doesn't it lend trillions? Several things hold it back:</p>
+<ol>
+  <li><strong>Profitability.</strong> Loans have to pay more than they cost. When the Fed raises rates, banks must pay more on deposits and borrowing, so they charge more on loans, and fewer people borrow.</li>
+  <li><strong>Creditworthy borrowers.</strong> A loan to someone who can't repay destroys capital. Banks screen borrowers, and demand for loans falls in a slowdown.</li>
+  <li><strong><span class="g" data-g="capital-requirement">Capital requirements</span>.</strong> Under the international Basel III rules, banks must fund a minimum share of their risk-weighted assets with equity: at least 7% in common equity once buffers are included, and more for the largest banks. More loans need more capital.</li>
+  <li><strong>Liquidity rules.</strong> Big banks must hold enough cash and Treasuries to survive 30 days of heavy withdrawals (the liquidity coverage ratio).</li>
+  <li><strong>Losing deposits.</strong> Money created by one bank's loan usually ends up at another bank. A bank that lends much faster than its rivals will keep losing reserves to them, and must pay up to attract deposits back.</li>
+</ol>
+<p>Monetary policy works through these limits: by changing interest rates, the Fed changes how profitable lending is and how many people want to borrow.</p>
+
+<div class="widget" id="lev">
+<p class="wh">Calculator</p>
+<p class="wt">Leverage: why thin capital is dangerous</p>
+<p class="wd">A bank owns $100 billion of assets. Choose how much is funded by its own capital, then see what a loss does.</p>
+<label for="levC">Capital (equity): <span id="levCO"></span></label>
+<input type="range" id="levC" min="2" max="25" step="1" value="10">
+<label for="levL">Losses on its loans and securities: <span id="levLO"></span></label>
+<input type="range" id="levL" min="0" max="20" step="0.5" value="3">
+<div class="readouts"><div>Leverage<span class="o" id="levX">–</span></div><div>Capital left<span class="o" id="levK">–</span></div><div class="right">Return on equity if assets earn 1%<span class="o" id="levR">–</span></div></div>
+<p class="result-line" id="levTxt"></p>
+</div>
+
+<h2 id="bank-runs">Bank runs</h2>
+<p>Maturity transformation is useful, but it hides a fragility. A bank can be perfectly <span class="g" data-g="solvency">solvent</span> (its assets are worth more than its debts) and still fail if too many depositors want their money at once, because its loans can't be turned into cash quickly without selling them at a loss. That's a lack of <span class="g" data-g="liquidity">liquidity</span>.</p>
+<p>Worse, runs are self-fulfilling. If you think others will withdraw, the smart move is to withdraw first. In 1983 economists Douglas Diamond and Philip Dybvig showed that a perfectly healthy bank can be destroyed by this kind of panic. They shared the 2022 Nobel Prize with Ben Bernanke for this work and for research on how bank failures deepened the Great Depression, when about 9,000 US banks failed between 1930 and 1933.</p>
+<p>The cure for a run is a credible promise that money is safe:</p>
+<ul>
+  <li><strong>Deposit insurance.</strong> Since 1934 the <span class="g" data-g="fdic">FDIC</span> has insured deposits, now up to $250,000 per depositor, per bank, per ownership category. No one has lost a penny of insured deposits since.</li>
+  <li><strong>A <span class="g" data-g="lender-of-last-resort">lender of last resort</span>.</strong> The Fed lends to solvent banks against good collateral through its discount window.</li>
+  <li><strong>Capital and liquidity rules</strong> so that banks are less likely to be in trouble in the first place.</li>
+</ul>
+
+<h2 id="svb">Case study: Silicon Valley Bank, 2023</h2>
+<p>Silicon Valley Bank was the 16th-largest bank in America, banker to thousands of tech startups and venture capital funds. Its collapse in March 2023 was one of the largest bank failures in US history, and a near-perfect textbook case.</p>
+<ol>
+  <li><strong>A flood of deposits.</strong> During the 2020–21 tech boom, SVB's deposits roughly tripled, to about $190 billion. Startups parked their venture funding there.</li>
+  <li><strong>A bet on low rates.</strong> Loan demand couldn't keep up, so SVB invested much of the money in long-term Treasuries and mortgage bonds, locking in yields under 2%.</li>
+  <li><strong>Rates rose.</strong> The Fed raised rates from near zero to over 4% in 2022. Long-term bonds bought at low yields lost value: by the end of 2022, unrealized losses on bonds SVB intended to hold to maturity were about $15 billion, roughly equal to all of its capital.</li>
+  <li><strong>Uninsured, connected depositors.</strong> About nine in ten of SVB's deposit dollars were above the $250,000 insurance limit, and its customers were a close-knit network of founders and investors who talked on group chats.</li>
+  <li><strong>The run.</strong> On March 8, SVB announced it had sold bonds at a $1.8 billion loss and needed to raise capital. On March 9, depositors tried to pull $42 billion, a quarter of its deposits, in a single day, mostly by phone and app. Another $100 billion was queued for the next morning. Regulators closed it on March 10.</li>
+</ol>
+<p>Fearing contagion, the government invoked a "systemic risk exception" to protect all of SVB's and Signature Bank's deposits, insured or not, and the Fed opened a new lending program that valued banks' bonds at face value. First Republic Bank failed anyway on May 1 and was sold to JPMorgan Chase.</p>
+
+<div class="widget" id="svbw">
+<p class="wh">Simulator</p>
+<p class="wt">Could your bank survive?</p>
+<p class="wd">A bank has $200 billion of deposits and $16 billion of capital. It holds $20 billion of cash, $120 billion of long-term bonds and $76 billion of loans. Raise interest rates and trigger withdrawals.</p>
+<label for="svR">Rise in interest rates: <span id="svRO"></span></label>
+<input type="range" id="svR" min="0" max="5" step="0.25" value="0">
+<label for="svW">Depositors who withdraw: <span id="svWO"></span></label>
+<input type="range" id="svW" min="0" max="50" step="1" value="0">
+<div class="readouts"><div>Bond losses<span class="o" id="svL">–</span></div><div>Cash shortfall<span class="o" id="svS">–</span></div><div class="right">Capital left<span class="o" id="svK">–</span></div></div>
+<p class="result-line" id="svTxt"></p>
+<p class="note">Bond prices fall by roughly their duration times the rise in rates. Here the bonds have a duration of 6, about like a 7-year Treasury.</p>
+</div>
+
+<h2 id="shadow-banks">Shadow banks</h2>
+<p>A lot of bank-like activity happens outside banks, in what's called <span class="g" data-g="shadow-banking">shadow banking</span>. These firms also borrow short and lend long, but without deposit insurance or direct access to the Fed:</p>
+<ul>
+  <li><strong><span class="g" data-g="money-market-fund">Money market funds</span></strong> held more than $7.5 trillion at the end of 2025 and promise near-instant withdrawals, investing in Treasury bills, repo and commercial paper. When the Reserve Primary Fund "broke the buck" in September 2008 (its shares fell below $1), a run on money funds froze short-term lending until the Treasury guaranteed them.</li>
+  <li><strong><span class="g" data-g="private-credit">Private credit</span> funds</strong> lend directly to mid-sized companies, a market of about $2 trillion worldwide by most 2026 estimates.</li>
+  <li><strong>Broker-dealers and hedge funds</strong> borrow in the repo market against securities.</li>
+</ul>
+<p>Shadow banks were central to the 2008 crisis and to the March 2020 market turmoil. Regulators are still debating how far to extend bank-style rules to them. To see where each of them sits, and who lends to whom, open <a href="../map.html">the complete map of the financial system</a>.</p>
+
+<div class="box key">
+<p class="bh">Key takeaways</p>
+<ul>
+  <li>When a bank makes a loan, it creates a new deposit: new money. Repaying loans destroys it.</li>
+  <li>Reserves move between banks when payments settle; payments between banks never change the total, and only the Fed creates them.</li>
+  <li>Lending is limited by profitability, borrower demand, capital and liquidity rules, not by a money multiplier.</li>
+  <li>Banks run on thin capital, so modest losses can wipe them out; leverage magnifies both gains and losses.</li>
+  <li>Runs can sink even solvent banks. Deposit insurance and a lender of last resort exist to stop them.</li>
+  <li>SVB failed from a classic combination: rising rates, long-dated bonds, uninsured deposits and a fast-moving run.</li>
+</ul>
+</div>
+
+<div class="quiz" data-title="How banks create money">
+<script type="application/json">
+[
+{"q":"When a bank makes you a $20,000 car loan, where does the money come from?","o":["Other customers' savings","The bank's reserves, which it lends out","It's newly created as a deposit in your account","The Federal Reserve sends it"],"a":2,"w":"The loan and a matching deposit are created together. That's new money."},
+{"q":"What happens to the money supply when you pay off a loan?","o":["It grows","It shrinks","Nothing","It moves to the Fed"],"a":1,"w":"Repayment cancels the deposit and the loan together, destroying money."},
+{"q":"A bank with $100 of assets and $5 of capital loses 6% on its assets. What happens?","o":["Nothing, it has reserves","Its capital falls to $4","It's insolvent: losses exceed its capital","Its deposits grow"],"a":2,"w":"$6 of losses wipes out $5 of capital. With 20-to-1 leverage, a 5% loss is fatal."},
+{"q":"Why did SVB's bonds lose so much value in 2022?","o":["The bonds defaulted","Interest rates rose sharply, cutting the price of long-term bonds bought at low yields","The Fed seized them","Startups stopped paying rent"],"a":1,"w":"Bond prices move opposite to yields. Long-dated bonds bought when rates were near zero fell steeply when rates rose."},
+{"q":"What's the FDIC insurance limit?","o":["$100,000 per account","$250,000 per depositor, per bank, per ownership category","Unlimited","$1 million"],"a":1,"w":"It's been $250,000 since 2008, made permanent in 2010."}
+]
+</script>
+</div>
+
+<div class="box deeper">
+<p class="bh">Go deeper: sources and reading</p>
+<ul>
+  <li>Michael McLeay, Amar Radia and Ryland Thomas, <a href="https://www.bankofengland.co.uk/quarterly-bulletin/2014/q1/money-creation-in-the-modern-economy">"Money creation in the modern economy,"</a> Bank of England Quarterly Bulletin (2014).</li>
+  <li>Federal Reserve Board, <a href="https://www.federalreserve.gov/publications/review-of-the-federal-reserves-supervision-and-regulation-of-silicon-valley-bank.htm">Review of the Federal Reserve's Supervision and Regulation of Silicon Valley Bank</a> (April 2023).</li>
+  <li>FDIC, <a href="https://www.fdic.gov/quarterly-banking-profile">Quarterly Banking Profile</a>.</li>
+  <li>Douglas Diamond and Philip Dybvig, "Bank Runs, Deposit Insurance, and Liquidity," <i>Journal of Political Economy</i> (1983).</li>
+  <li>Royal Swedish Academy of Sciences, <a href="https://www.nobelprize.org/prizes/economic-sciences/2022/popular-information/">Popular information on the 2022 economics prize</a>.</li>
+  <li>Mervyn King, <i>The End of Alchemy</i> (2016); Anat Admati and Martin Hellwig, <i>The Bankers' New Clothes</i> (2013).</li>
+</ul>
+</div>
+
+</article>
+</div>
+</main>
+<footer class="site-foot"></footer>
+<script src="../assets/icons.js"></script>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/sections.js"></script>
+<script src="../assets/site.js"></script>
+<script src="../assets/films.js"></script>
+<script src="../assets/film.js"></script>
+<script>
+(function () {
+  function $(id) { return document.getElementById(id); }
+  function lev() {
+    var c = +$("levC").value, l = +$("levL").value;
+    $("levCO").textContent = "$" + c + "B (" + c + "% of assets)";
+    $("levLO").textContent = l + "% ($" + l + "B)";
+    $("levX").textContent = (100 / c).toFixed(1) + " to 1";
+    var k = c - l;
+    $("levK").textContent = k > 0 ? "$" + k.toFixed(1) + "B" : "None";
+    $("levK").style.color = k > 0 ? "" : "var(--seal)";
+    $("levR").textContent = (1 / c * 100).toFixed(0) + "%";
+    $("levTxt").innerHTML = k > 0 ?
+      "A " + l + "% loss on assets cuts the owners' stake by <b>" + (l / c * 100).toFixed(0) + "%</b>. Leverage magnifies: the same 1% return on assets gives a " + (100 / c).toFixed(0) + "% return on equity, which is why banks like thin capital and regulators don't." :
+      "The bank is <b>insolvent</b>: losses have used up all its capital, so its assets no longer cover what it owes depositors and lenders. Lehman Brothers was leveraged about 30 to 1 in 2007, so a loss of just over 3% was enough.";
+  }
+  ["levC", "levL"].forEach(function (id) { $(id).addEventListener("input", lev); }); lev();
+  function svb() {
+    var r = +$("svR").value, w = +$("svW").value;
+    $("svRO").textContent = r === 0 ? "none" : "+" + r.toFixed(2) + " points";
+    $("svWO").textContent = w + "% ($" + (200 * w / 100).toFixed(0) + "B)";
+    var bondLossPct = Math.min(0.6, 6 * r / 100), bondMV = 120 * (1 - bondLossPct);
+    var need = 200 * w / 100, cash = 20, shortfall = Math.max(0, need - cash);
+    var sold = Math.min(bondMV, shortfall), soldShare = bondMV > 0 ? sold / bondMV : 0;
+    var realized = 120 * bondLossPct * soldShare;
+    var unmet = Math.max(0, shortfall - bondMV);
+    var economic = 16 - 120 * bondLossPct;
+    $("svL").textContent = "$" + (120 * bondLossPct).toFixed(1) + "B";
+    $("svS").textContent = shortfall > 0 ? "$" + shortfall.toFixed(0) + "B" : "none";
+    $("svK").textContent = economic > 0 ? "$" + economic.toFixed(1) + "B" : "Negative";
+    $("svK").style.color = economic > 0 ? "" : "var(--seal)";
+    var t;
+    if (economic <= 0) t = "At market prices, bond losses of $" + (120 * bondLossPct).toFixed(1) + "B exceed all $16B of capital: the bank is <b>insolvent</b> on a market-value basis, even if accounting rules let it carry the bonds at cost for now. ";
+    else if (r > 0) t = "Bond losses of $" + (120 * bondLossPct).toFixed(1) + "B eat into capital, but the bank survives on paper. ";
+    else t = "With no rate rise, bonds are worth what the bank paid. ";
+    if (shortfall > 0) t += "Withdrawals of $" + need.toFixed(0) + "B exceed its $20B of cash, so it must sell $" + sold.toFixed(0) + "B of bonds" + (r > 0 ? ", <b>realizing $" + realized.toFixed(1) + "B of losses</b>. " : " at the price it paid, with no loss. ") +
+      (unmet > 0 ? "Even selling every bond can't meet withdrawals: without a lender of last resort, it fails." :
+       realized >= 16 ? "Realized losses alone wipe out its capital. This is SVB's story." :
+       economic <= 0 ? "The sale turns hidden losses into booked ones and shows everyone the hole in its balance sheet, so the run is likely to speed up. This is SVB's story." :
+       "It survives this run, weakened.");
+    else if (w > 0) t += "Its cash covers the withdrawals, so no fire sale is needed.";
+    $("svTxt").innerHTML = t;
+  }
+  ["svR", "svW"].forEach(function (id) { $(id).addEventListener("input", svb); }); svb();
+})();
+</script>
+</body>
+</html>

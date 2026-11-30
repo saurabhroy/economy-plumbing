@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Federal Reserve · How the US Economy Works</title>
+<meta name="description" content="How the Fed is organized, its dual mandate, how it actually sets interest rates in an ample-reserves system, what QE and QT do, the Taylor rule, lender of last resort, independence, and how other central banks compare. Current rates as of the October 28, 2026 meeting.">
+<meta property="og:title" content="The Federal Reserve">
+<meta property="og:description" content="How the Fed steers interest rates, what QE really does, and who the Fed answers to.">
+<meta property="og:site_name" content="How the US Economy Works">
+<meta property="og:image" content="https://saurabhroy.github.io/economy-plumbing/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="How the US economy works: a free, plain-English, interactive guide to money, banks, governments and global markets.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<script>try{var t=localStorage.getItem("hew-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body data-root="../" data-chapter="fed">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><div class="topbar-in"><a class="brand" href="../index.html">How the US Economy Works</a><a class="tb-btn" href="../index.html#chapters">Chapters</a></div></header>
+<main id="main">
+<header class="chap-head">
+  <p class="kicker">Part 2 · Money and banking · Chapter 7</p>
+  <h1>The Federal Reserve</h1>
+  <p class="dek">Twelve people meet eight times a year in a wood-paneled room in Washington and set the price of money for the world's largest economy. Here's how the Fed is built, how it actually moves interest rates, and why its independence matters.</p>
+  <p class="meta"></p>
+</header>
+<div class="chap-grid">
+<nav class="toc" aria-label="In this chapter"></nav>
+<article class="prose">
+
+<h2 id="what-it-is">What the Fed is</h2>
+<p class="lead-in">The <span class="g" data-g="federal-reserve">Federal Reserve</span> is the central bank of the United States, created by Congress in 1913 after a series of banking panics, the worst in 1907. Before it, there was no lender of last resort; in 1907 the financier J.P. Morgan personally organized bankers to stop the run.</p>
+<p>The Fed has an unusual, deliberately decentralized structure:</p>
+<ul>
+  <li><strong>The Board of Governors</strong> in Washington: seven governors appointed by the President and confirmed by the Senate for staggered 14-year terms, so no single President can quickly appoint them all. The Chair serves a renewable four-year term. Kevin Warsh succeeded Jerome Powell as Chair in 2026.</li>
+  <li><strong>Twelve regional Reserve Banks</strong>, in Boston, New York, Philadelphia, Cleveland, Richmond, Atlanta, Chicago, St. Louis, Minneapolis, Kansas City, Dallas and San Francisco. They supervise banks, provide payment services and gather information about their regions. The New York Fed carries out market operations. Each is legally a private corporation: commercial banks in its district that belong to the Fed system must buy its stock. That stock can't be sold, pays a capped dividend and doesn't give them control of policy, and the Fed's profits, when it has them, go to the Treasury.</li>
+  <li><strong>The <span class="g" data-g="fomc">Federal Open Market Committee</span></strong>, which sets interest rates: the seven governors, the president of the New York Fed, and four of the other eleven Reserve Bank presidents, who vote in rotation. It meets eight times a year, and more often in emergencies.</li>
+</ul>
+
+<h2 id="mandate">The dual mandate</h2>
+<p>Congress tells the Fed to pursue "maximum employment, stable prices, and moderate long-term interest rates." In practice this is called the <span class="g" data-g="dual-mandate">dual mandate</span>: jobs and prices. Since 2012 the Fed has defined price stability as 2% inflation, measured by the PCE price index. Why not zero? A little inflation gives the Fed room to cut real interest rates in a downturn, makes it easier for wages to adjust, and offsets the tendency of price indexes to overstate inflation.</p>
+<p>The two goals usually point the same way: a weak economy means both high unemployment and low inflation, so the Fed cuts rates. The hard cases are supply shocks, like the 2026 oil shock, which raise inflation while slowing growth. Then the Fed must choose which goal to lean toward.</p>
+
+<h2 id="dials">The Fed's dials (November 2026)</h2>
+<p>The Fed doesn't set your mortgage rate. It sets a handful of overnight rates for banks, and everything else is priced on top of them.</p>
+<div class="dials">
+  <div class="dial"><h3>Fed funds target range</h3><p>The overnight rate banks charge each other. The Fed's headline number.</p><span class="v">3.75–4.00%</span></div>
+  <div class="dial"><h3>Interest on reserve balances (IORB)</h3><p>What the Fed pays banks on money parked with it. Banks won't lend for much less, so this is the main steering wheel.</p><span class="v">3.90%</span></div>
+  <div class="dial"><h3>Overnight reverse repo (ON RRP)</h3><p>What money market funds earn lending cash to the Fed overnight. Sets the floor of the range.</p><span class="v">3.75%</span></div>
+  <div class="dial"><h3>Standing repo facility</h3><p>Where dealers can borrow cash overnight against Treasuries. Caps the top of the range.</p><span class="v">4.00%</span></div>
+  <div class="dial"><h3>Discount rate (primary credit)</h3><p>The Fed lending straight to banks: the lender of last resort. Set at the top of the range so it's a backstop.</p><span class="v">4.00%</span></div>
+  <div class="dial"><h3>Balance sheet</h3><p>Bond holdings, about $6.7 trillion in 2026. After three and a half years of shrinking, the Fed began small bill purchases in December 2025 to keep reserves ample.</p><span class="v small">Holding roughly steady</span></div>
+  <div class="dial"><h3>Reserve requirements</h3><p>The share of deposits banks must hold back. Cut to zero in March 2020 and no longer used.</p><span class="v">0%</span></div>
+</div>
+<p style="font-family:var(--sans);font-size:14.5px;color:var(--ink2);margin-top:12px">Set at the October 28, 2026 meeting, where the committee held rates by a 10–2 vote after a quarter-point hike on September 16. Governor Lisa Cook and Cleveland Fed President Beth Hammack voted for another hike.</p>
+
+<h2 id="how-rates-work">How the Fed actually sets rates</h2>
+<p>Before 2008 the Fed steered rates by keeping bank reserves scarce and adding or draining small amounts each day through <span class="g" data-g="open-market-operations">open market operations</span>. Since 2008, quantitative easing has flooded banks with reserves, about $3 trillion in 2026, so that system no longer works: with so many reserves, no bank needs to borrow them, and the market rate would fall to zero.</p>
+<p>So the Fed now uses what it calls an <span class="g" data-g="ample-reserves">ample-reserves</span> or "floor" system. It doesn't control the quantity of reserves day to day; it sets the <em>prices</em> around them:</p>
+<ul>
+  <li><strong><span class="g" data-g="iorb">IORB</span></strong> pays banks 3.90% on reserves. No bank will lend reserves overnight for much less than it can earn risk-free at the Fed.</li>
+  <li><strong>The <span class="g" data-g="on-rrp">ON RRP</span></strong> lets money market funds, which can't hold reserves, lend to the Fed at 3.75%. That puts a floor under rates for everyone, not just banks.</li>
+  <li><strong>The <span class="g" data-g="standing-repo">standing repo facility</span></strong> and discount window lend at 4.00%, so no one should pay much more.</li>
+</ul>
+<figure class="fig figbox">
+<p class="dg-hint">Swipe sideways to see the whole diagram.</p>
+<div class="dg-scroll"><svg class="dg" viewBox="0 0 640 290" role="img" aria-label="Diagram of the ample reserves system: the demand for reserves flattens just below the interest on reserves rate, and the Fed supplies enough reserves to land on the flat part">
+  <line x1="70" y1="250" x2="610" y2="250" style="stroke:var(--slate)"/>
+  <line x1="70" y1="250" x2="70" y2="20" style="stroke:var(--slate)"/>
+  <text x="610" y="274" text-anchor="end" class="ts">Quantity of bank reserves →</text>
+  <text x="76" y="16" class="ts">↑ Overnight interest rate</text>
+  <rect x="70" y="60" width="540" height="60" style="fill:var(--note-soft)"/>
+  <line x1="70" y1="60" x2="610" y2="60" class="ln4" style="stroke-dasharray:4 4;stroke-width:1.5"/>
+  <line x1="70" y1="84" x2="610" y2="84" style="stroke:var(--note);stroke-width:1.5;stroke-dasharray:4 4"/>
+  <line x1="70" y1="120" x2="610" y2="120" style="stroke:var(--slate);stroke-width:1.5;stroke-dasharray:4 4"/>
+  <text x="64" y="64" text-anchor="end" class="ts">4.00%</text>
+  <text x="64" y="88" text-anchor="end" class="ts">3.90%</text>
+  <text x="64" y="124" text-anchor="end" class="ts">3.75%</text>
+  <text x="604" y="53" text-anchor="end" class="ts" style="fill:var(--seal)">Ceiling: standing repo and discount window</text>
+  <text x="604" y="79" text-anchor="end" class="ts" style="fill:var(--note)">IORB</text>
+  <text x="80" y="138" class="ts">Floor: overnight reverse repo (ON RRP)</text>
+  <path d="M90 24 C 150 34, 200 64, 260 82 C 300 88, 360 89, 604 89" class="ln" style="stroke-width:3"/>
+  <text x="110" y="168" class="ts">Demand for reserves:</text>
+  <text x="110" y="184" class="ts">steep when scarce,</text>
+  <text x="110" y="200" class="ts">flat when ample</text>
+  <line x1="440" y1="250" x2="440" y2="89" class="ln2" style="stroke-width:3"/>
+  <text x="448" y="200" class="ts" style="fill:var(--sky)">Supply, set by the Fed:</text>
+  <text x="448" y="216" class="ts" style="fill:var(--sky)">about $3 trillion</text>
+</svg></div>
+<figcaption>With reserves on the flat part of the demand curve, the market rate sits just below IORB, whatever the exact quantity. To move rates, the Fed simply changes its administered rates. Through 2026, the effective fed funds rate ran about 0.02 points below IORB.</figcaption>
+</figure>
+
+<div class="film" data-film="fed-hike"></div>
+
+<h2 id="qe-qt">QE and QT</h2>
+<p>When short-term rates hit zero in 2008 and 2020, the Fed needed another tool. <span class="g" data-g="qe">Quantitative easing</span> means buying long-term Treasuries and mortgage-backed securities in bulk, paying with newly created reserves. It works mainly by:</p>
+<ul>
+  <li><strong>Pushing down long-term rates</strong>, by removing long bonds from the market so investors demand less extra yield to hold them.</li>
+  <li><strong>Signaling</strong> that the Fed intends to keep rates low for a long time.</li>
+  <li><strong>Pushing investors toward riskier assets</strong> like stocks and corporate bonds, raising their prices and easing borrowing for companies.</li>
+</ul>
+<p>The Fed's balance sheet grew from under $1 trillion before 2008 to about $4.5 trillion after three rounds of QE, then to nearly $9 trillion after the pandemic. <span class="g" data-g="qt">Quantitative tightening</span> reversed it: from June 2022 the Fed let bonds mature without replacing them, shrinking its holdings by more than $2 trillion until it stopped on December 1, 2025. Since then it has bought Treasury bills in modest amounts, <span class="g" data-g="rmp">reserve management purchases</span>, to keep reserves ample as the economy and the demand for cash grow.</p>
+<div class="box myth">
+<p class="bh">Myth vs fact</p>
+<p class="claim">"QE is printing money to hand out."</p>
+<p>QE creates bank reserves, but it swaps them for bonds the private sector already owned; nobody's net wealth rises directly. The new reserves stay in the banking system. QE's effects run through lower long-term interest rates and higher asset prices, which is why it fueled stock and house prices more than consumer prices in the 2010s. Combined with huge government deficits in 2020–21, though, it was part of the mix that preceded the inflation surge.</p>
+</div>
+
+<h2 id="transmission">How a rate change reaches you</h2>
+<p>A quarter-point move in an overnight rate seems tiny. It matters because it ripples through the whole economy, a process called <span class="g" data-g="transmission">monetary transmission</span>:</p>
+<ol>
+  <li><strong>Borrowing costs.</strong> Credit card rates, adjustable mortgages and business loans reset quickly. The <span class="g" data-g="prime-rate">prime rate</span> is the top of the Fed's range plus 3 points: 7.00% in November 2026.</li>
+  <li><strong>Long-term rates and expectations.</strong> Markets price in where they expect the Fed to go, so 10-year yields and mortgage rates move on Fed signals, often before the Fed acts. This is why <span class="g" data-g="forward-guidance">forward guidance</span> and the Fed's <span class="g" data-g="dot-plot">dot plot</span> are watched so closely.</li>
+  <li><strong>Asset prices.</strong> Higher rates make future profits worth less today, so stock and house prices tend to fall, making people feel poorer.</li>
+  <li><strong>The dollar.</strong> Higher US rates attract foreign money, strengthening the dollar and making imports cheaper.</li>
+  <li><strong>Spending and jobs.</strong> All of this slows spending, hiring and eventually wage and price growth.</li>
+</ol>
+<p>Milton Friedman warned that monetary policy works with "long and variable lags." The peak effect on inflation typically comes a year or two after a rate change, so the Fed has to act on forecasts, a bit like steering a supertanker.</p>
+
+<h2 id="taylor-rule">How the Fed decides: the Taylor rule</h2>
+<p>In 1993 Stanford economist John Taylor noticed that a simple formula described Fed decisions surprisingly well. The <span class="g" data-g="taylor-rule">Taylor rule</span> says the policy rate should rise above its neutral level when inflation is above target or the economy is running hot:</p>
+<p class="eq">Rate = neutral real rate + inflation + ½ × (inflation − 2%) + ½ × output gap<small>The Fed doesn't follow any rule mechanically, but it publishes several rules' prescriptions in its semiannual Monetary Policy Report.</small></p>
+<div class="widget" id="tay">
+<p class="wh">Calculator</p>
+<p class="wt">Be the Fed</p>
+<p class="wd">Set the economy's conditions and see what the Taylor rule suggests. Defaults are rough late-2026 conditions; economists disagree about each input, especially the neutral rate.</p>
+<div class="row">
+  <div><label for="tyP">Inflation (%)</label><input type="number" id="tyP" value="3.0" step="0.1"></div>
+  <div><label for="tyG">Output gap (% of potential GDP)</label><input type="number" id="tyG" value="0.5" step="0.25"><span class="hint">Positive = running hot</span></div>
+  <div><label for="tyR">Neutral real rate (%)</label><input type="number" id="tyR" value="1.0" step="0.25"><span class="hint">"r-star"</span></div>
+</div>
+<div class="readouts"><div>Taylor rule rate<span class="o" id="tyOut">–</span></div><div class="right">Actual target range<span class="o">3.75–4.00%</span></div></div>
+<p class="result-line" id="tyTxt"></p>
+</div>
+<p>The <span class="g" data-g="neutral-rate">neutral rate</span>, the rate that neither speeds up nor slows the economy, is the big unknown. Fed officials' long-run estimates of the nominal neutral rate have mostly been around 3%, implying a real neutral rate near 1%, but estimates range widely.</p>
+
+<h2 id="last-resort">Lender of last resort</h2>
+<p>The Fed's oldest job is stopping panics. In 1873 the British journalist Walter Bagehot wrote the playbook: in a crisis, a central bank should <span class="g" data-g="bagehot">lend freely, to solvent firms, against good collateral, at a high rate</span>. The Fed's discount window offers this to banks every day, though it mostly goes unused.</p>
+<p>In 2008 and 2020 the Fed went much further, using emergency powers under Section 13(3) of the Federal Reserve Act to lend to non-banks: securities dealers, money market funds, the commercial paper market, and in 2020 even corporate bond markets and mid-sized businesses. Since the Dodd–Frank Act of 2010, such lending must be broadly available, not aimed at rescuing a single firm, and needs the Treasury Secretary's approval. The Fed also lends dollars to foreign central banks through <a href="dollar.html">swap lines</a>, acting as the world's lender of last resort.</p>
+
+<h2 id="independence">Independence and accountability</h2>
+<p>Why let unelected officials set interest rates? Because politicians face a constant temptation to juice the economy before elections, even at the cost of inflation later. Evidence from many countries shows that more independent central banks deliver lower, more stable inflation without slower growth. In the 1970s, President Nixon pressured Fed Chair Arthur Burns to keep rates low before the 1972 election, contributing to the decade's inflation.</p>
+<p><span class="g" data-g="fed-independence">Independence</span> isn't absolute. Congress sets the Fed's goals and can change them; the Chair testifies twice a year; the Fed publishes minutes, transcripts (after five years) and detailed financial statements, and is audited. Governors can be removed only "for cause." In 2025 the President tried to remove Governor Lisa Cook over allegations about mortgage applications made before she joined the Fed, which she denies. On June 29, 2026, the Supreme Court ruled 5–4 that she could stay on the Board while her lawsuit continues. The same day, in a separate case, the Court let presidents fire the heads of other independent agencies, overturning a 1935 precedent, but treated the Federal Reserve as an exception. Public pressure on the Fed to cut rates has been intense in recent years, and markets watch closely for signs it is bending.</p>
+
+<div class="box example">
+<p class="bh">Did you know? The Fed makes, and loses, money</p>
+<p>The Fed earns interest on its bonds and pays interest on reserves. For years it earned far more than it paid and sent the profits to the Treasury: about $100 billion in 2021. When rates rose in 2022, the interest it pays on reserves exceeded what it earns on its older, low-yielding bonds, so it began running losses. It records them as a "deferred asset," which passed $200 billion, and won't send money to the Treasury again until the losses are earned back. A central bank can operate with losses, because it can't run out of its own currency, but they draw political attention.</p>
+</div>
+
+<h2 id="history">Chairs who shaped the Fed</h2>
+<ul>
+  <li><strong>Marriner Eccles (1934–48)</strong> reorganized the modern Fed after the Depression, in which the Fed's failure to stop bank failures and a collapsing money supply turned a recession into a catastrophe.</li>
+  <li><strong>William McChesney Martin (1951–70)</strong> famously compared the Fed to a chaperone who orders the punch bowl removed just as the party is warming up.</li>
+  <li><strong>Paul Volcker (1979–87)</strong> broke double-digit inflation by pushing the fed funds rate to about 20% in 1981, at the cost of a severe recession.</li>
+  <li><strong>Alan Greenspan (1987–2006)</strong> presided over the long, low-inflation "Great Moderation," and was later criticized for letting the housing bubble grow.</li>
+  <li><strong>Ben Bernanke (2006–14)</strong>, a scholar of the Depression, fought the 2008 crisis with emergency lending and QE.</li>
+  <li><strong>Janet Yellen (2014–18)</strong> began raising rates from zero and later became Treasury Secretary.</li>
+  <li><strong>Jerome Powell (2018–26)</strong> led the response to the pandemic and then the fastest rate hikes since the 1980s to fight inflation.</li>
+</ul>
+
+<h2 id="other-central-banks">Other central banks</h2>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th>Central bank</th><th>Goal</th><th>Notable</th></tr></thead>
+<tbody>
+<tr><th><span class="g" data-g="ecb">European Central Bank</span></th><td>Price stability first: 2% inflation, symmetric</td><td>Sets one rate for 21 countries; "whatever it takes" (2012) saved the euro</td></tr>
+<tr><th>Bank of England</th><td>2% CPI target set by the government</td><td>Nine-member committee; founded 1694</td></tr>
+<tr><th><span class="g" data-g="boj">Bank of Japan</span></th><td>2% inflation</td><td>Negative rates 2016–2024 and caps on bond yields; policy rate 1.25% in late 2026; owns about half of Japan's government bonds</td></tr>
+<tr><th><span class="g" data-g="pboc">People's Bank of China</span></th><td>Several goals, including growth and the exchange rate</td><td>Not independent; answers to the State Council</td></tr>
+<tr><th>Swiss National Bank</th><td>Price stability</td><td>Has used negative rates and huge currency intervention to hold the franc down</td></tr>
+<tr><th>Reserve Bank of New Zealand</th><td>Inflation target (an employment goal added in 2019 was dropped in 2023)</td><td>Pioneered inflation targeting in 1990</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="box key">
+<p class="bh">Key takeaways</p>
+<ul>
+  <li>The Fed is a Board of Governors plus 12 Reserve Banks; the FOMC sets rates with a dual mandate of maximum employment and 2% inflation.</li>
+  <li>With ample reserves, the Fed sets rates by administering IORB, ON RRP and lending rates, not by adjusting the quantity of reserves.</li>
+  <li>QE buys long bonds with new reserves to lower long-term rates; QT shrinks holdings. QT ended in December 2025.</li>
+  <li>Rate changes reach the economy through borrowing costs, expectations, asset prices and the dollar, with long and variable lags.</li>
+  <li>The Fed is the lender of last resort at home and, through swap lines, abroad.</li>
+  <li>Independence from short-term politics is the Fed's best defense against inflation; accountability comes through Congress, transparency and audits.</li>
+</ul>
+</div>
+
+<div class="quiz" data-title="The Federal Reserve">
+<script type="application/json">
+[
+{"q":"Why can't the Fed simply leave reserves scarce and steer rates as it did before 2008?","o":["It's illegal","QE left banks with trillions of reserves, so the market rate would fall toward zero without IORB","Banks refused","Congress set reserves at zero"],"a":1,"w":"With abundant reserves, the Fed controls rates by setting what it pays on reserves (IORB) and on reverse repos, creating a floor."},
+{"q":"Which rate sets the floor under overnight rates for money market funds?","o":["Discount rate","Prime rate","Overnight reverse repo rate","Mortgage rate"],"a":2,"w":"Money funds can't earn IORB, but they can lend to the Fed through ON RRP at 3.75%."},
+{"q":"Inflation is 4%, the output gap is 0, and the neutral real rate is 1%. What does the Taylor rule suggest?","o":["3%","5%","6%","4%"],"a":2,"w":"1 + 4 + 0.5 × (4 − 2) + 0.5 × 0 = 6%."},
+{"q":"What did QT do from 2022 to 2025?","o":["Sold all the Fed's bonds","Let bonds mature without replacing them, shrinking the balance sheet","Raised reserve requirements","Printed cash"],"a":1,"w":"The Fed mostly let securities run off as they matured, shrinking its holdings by more than $2 trillion before stopping on December 1, 2025. Most of the cash it drained came out of money funds' reverse repo balances rather than bank reserves, which stayed near $3 trillion."}
+]
+</script>
+</div>
+
+<div class="box deeper">
+<p class="bh">Go deeper: sources and reading</p>
+<ul>
+  <li>Federal Reserve, <a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm">FOMC statement, October 28, 2026</a> and <a href="https://www.federalreserve.gov/monetarypolicy/files/monetary20261028a1.pdf">implementation note</a>.</li>
+  <li>Federal Reserve, <a href="https://www.federalreserve.gov/aboutthefed/the-fed-explained.htm">The Fed Explained</a> and <a href="https://www.federalreserve.gov/monetarypolicy/publications/mpr_default.htm">Monetary Policy Report</a>.</li>
+  <li>Federal Reserve Bank of St. Louis, <a href="https://www.stlouisfed.org/publications/page-one-economics/2026/feb/fed-balance-sheet-and-ample-reserves">The Fed's Balance Sheet and Ample Reserves</a> (2026).</li>
+  <li>John Taylor, "Discretion versus Policy Rules in Practice," Carnegie-Rochester Conference Series (1993).</li>
+  <li>Walter Bagehot, <i>Lombard Street: A Description of the Money Market</i> (1873).</li>
+  <li>Ben Bernanke, <i>21st Century Monetary Policy</i> (2022); Joseph Wang, <i>Central Banking 101</i> (2021).</li>
+  <li>Liaquat Ahamed, <i>Lords of Finance</i> (2009), on central bankers and the Depression.</li>
+</ul>
+</div>
+
+</article>
+</div>
+</main>
+<footer class="site-foot"></footer>
+<script src="../assets/icons.js"></script>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/sections.js"></script>
+<script src="../assets/site.js"></script>
+<script src="../assets/films.js"></script>
+<script src="../assets/film.js"></script>
+<script>
+(function () {
+  function $(id) { return document.getElementById(id); }
+  function upd() {
+    var p = parseFloat($("tyP").value) || 0, g = parseFloat($("tyG").value) || 0, r = parseFloat($("tyR").value) || 0;
+    var i = r + p + 0.5 * (p - 2) + 0.5 * g;
+    $("tyOut").textContent = i.toFixed(2) + "%";
+    var mid = 3.875, d = i - mid;
+    $("tyTxt").innerHTML = "With inflation at " + p + "% and the economy " + (g > 0 ? "running " + g + "% above" : g < 0 ? Math.abs(g) + "% below" : "at") + " potential, the rule suggests about <b>" + i.toFixed(2) + "%</b>, " +
+      (Math.abs(d) < 0.25 ? "close to the Fed's current range." : d > 0 ? Math.abs(d).toFixed(2) + " points above the middle of the current range: by this rule, policy is too loose." : Math.abs(d).toFixed(2) + " points below the middle of the current range: by this rule, policy is too tight.") +
+      " Notice how much the answer depends on the neutral rate, which no one can observe.";
+  }
+  ["tyP", "tyG", "tyR"].forEach(function (id) { $(id).addEventListener("input", upd); }); upd();
+})();
+</script>
+</body>
+</html>

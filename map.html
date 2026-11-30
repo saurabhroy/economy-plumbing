@@ -66,10 +66,11 @@
 <article class="prose" style="max-width:none">
 <h2 id="plumbing">Zoom in: the plumbing under the money markets</h2>
 <p class="lead-in">The repo box in the middle of the map above hides a whole machine. Every night, trillions of dollars move from money funds, banks and Home Loan Banks, through a handful of venues, to dealers, foreign banks and hedge funds, and back again the next morning. This second map opens it up: where the overnight cash comes from, where it's lent, who stands in the middle, who uses it, and the four rates the Fed sets around all of it.</p>
+<p><a href="plumbing-maps.html"><strong>Instrument plumbing maps</strong></a> show the two sides of repo, FX and basis swaps, Treasury settlement, and the Fed's domestic and offshore facilities.</p>
 <div class="cm-read">
   <div><span class="n">Columns 1 to 4</span><b>Cash to lend, to cash used</b><p>Lenders (1) put cash into one of a few overnight markets (2). Dealers and foreign banks (3) borrow it and lend it on to whoever uses it (4): mostly hedge funds holding Treasuries, and dollar borrowers abroad.</p></div>
-  <div><span class="n">Top row</span><b>The corridor</b><p>The Fed's floor (3.75%), interest on reserves (3.90%) and ceiling (4.00%) bound every private rate. The Treasury's cash account and the balance-sheet rules decide how much cash is in the pipes.</p></div>
-  <div><span class="n">Bottom row</span><b>Clearing and settlement</b><p>BNY, FICC, Fedwire and CLS don't lend. They hold the collateral, guarantee the trades and move the money, so their arrows are dashed.</p></div>
+  <div><span class="n">Top row</span><b>The corridor</b><p>The Fed's administered rates anchor overnight markets. Access, collateral and intermediation costs determine how closely private rates follow them.</p></div>
+  <div><span class="n">Bottom row</span><b>Clearing and settlement</b><p>BNY allocates collateral in triparty repo, FICC becomes counterparty to accepted trades, Fedwire settles cash and eligible securities, and CLS settles eligible FX legs.</p></div>
   <div><span class="n">Stories</span><b>Five ways the cash moves</b><p>Play a story to follow one chain step by step: a saver's money fund financing a hedge fund, the Fed's floor and ceiling, tax day, the fed funds market today, and dollars for the rest of the world.</p></div>
 </div>
 </article>
@@ -81,6 +82,7 @@
 <article class="prose" style="max-width:none">
 <p>Each part of this map has its own chapter in <a href="index.html#chapters">Part 6, The plumbing</a>: <a href="learn/money-markets.html">money markets and the rate hierarchy</a>, <a href="learn/repo.html">how the repo market works</a>, <a href="learn/clearing.html">central clearing</a>, <a href="learn/basis-trade.html">hedge funds and the basis trade</a>, <a href="learn/backstops.html">the Fed's backstops and the Treasury's cash</a>, <a href="learn/offshore-dollar.html">the offshore dollar</a> and <a href="learn/bank-rules.html">the bank rules that shape it all</a>. Figures are as of late November 2026.</p>
 <details class="pm-words"><summary>Every box on the plumbing map, in words</summary><div id="pmapIndex"></div></details>
+<p>Read the <a href="learn/cross-currency-basis.html">cross-currency basis primer</a> for the funding-rate calculations behind the FX swap flows.</p>
 </article>
 </div>
 
@@ -378,7 +380,7 @@
       more: "banks", html: "<p>Every green arrow on this map ends up as a payment between banks, settled by moving reserves between their accounts at the Fed. CHIPS, run by the big banks, handles most large international dollar payments.</p>" },
     fxm: { kind: "Plumbing (global)", what: "Not one place: a network of dealer banks, electronic platforms and a settlement bank.",
       who: [["bank", "Dealer banks", "quote prices to clients and each other"], ["screen", "Platforms", "EBS, Refinitiv (LSEG), 360T"], ["vault", "CLS Bank", "settles both sides of a trade at once"]],
-      more: "currency-markets#who-runs-it", moreText: "Who runs the currency market", html: "<p>About $9.6 trillion of currencies are swapped every day (BIS, April 2025). Foreign savers buying Treasuries, US companies paying foreign suppliers, and central banks intervening all pass through it.</p>" },
+      more: "currency-markets#who-runs-it", moreText: "Who runs the currency market", html: "<p>About $9.5 trillion of currencies are swapped every day (BIS, April 2025). Foreign savers buying Treasuries, US companies paying foreign suppliers, and central banks intervening all pass through it.</p>" },
     cust: { kind: "Plumbing", what: "Banks that hold securities in safekeeping and keep the records of who owns what.",
       who: [["vault", "Custody banks", "BNY, State Street, JPMorgan, Citi"], ["central", "Fedwire Securities", "records ownership of Treasuries and agency bonds"], ["gear", "DTC", "part of DTCC; holds almost all US stocks and corporate bonds"]],
       more: "stocks", html: "<p>Your shares are almost certainly held electronically by DTC in the name of your broker, which keeps a record that they're yours (\"street name\"). If a fund manager goes bust, the fund's securities are still at the custodian.</p>" }
@@ -566,7 +568,7 @@
     h("ffm", "fbo", "borrow at\nabout 3.88%", "Foreign banks' US branches borrow the Home Loan Banks' cash a hair below IORB, then leave it at the Fed earning 3.90%: a tiny, nearly riskless spread. That trade is now most of the fed funds market, and it sets the effective fed funds rate, the Fed's headline number."),
     h("cdcp", "offbanks", "dollars for\nbanks abroad", "Money raised through CDs and commercial paper, often through New York branches, funds foreign banks' dollar lending abroad. This is the modern face of the eurodollar market.", { to: -0.2 }),
     { id: "dealers-fxs", a: "dealers", b: "fxs", k: "fx", fs: "left", ts: "right", fo: 0.42, to: -0.1, curve: 60, l: "lend dollars\nfor yen or euros", lt: 0.3, ldx: 0,
-      say: "US banks and dealers, funded in repo, lend dollars in FX swaps: they take yen, euros or another currency today and swap back later at a set price. The extra a borrower pays over US rates shows up as the cross-currency basis." },
+      say: "Banks and dealers supply dollars in FX swaps, exchanging them against another currency and reversing the trade at an agreed far rate. The cross-currency basis measures the price gap against specified benchmark rates." },
     { id: "fxs-offbanks", a: "fxs", b: "offbanks", k: "fx", fs: "right", ts: "left", fo: 0, to: 0.24, l: "swap their currency\nfor dollars", lt: 0.5,
       say: "Banks abroad that lend dollars, but don't take dollar deposits, raise them in FX swaps, often for one to three months. Foreign exchange swaps carry about $4 trillion of trading a day worldwide." },
     // Middlemen to users
@@ -624,7 +626,7 @@
       who: [["bank", "Issuers", "banks, many of them Japanese, French, Canadian and Australian"], ["coins", "Buyers", "prime money funds and other cash investors"]] },
     fxs: { kind: "Market", what: "Two currency trades in one: swap yen or euros for dollars today and swap back later at a price fixed now.", whatIcon: "swap", more: "offshore-dollar#fx-swaps",
       who: [["bank", "Dollar lenders", "US banks and dealers, and foreign banks with spare dollars"], ["globe", "Dollar borrowers", "banks and insurers abroad, exporters, hedgers"]],
-      html: "<p>An FX swap works like a repo in which the collateral is another currency. Because the dollar side is a loan, it competes with every other dollar funding market, and in a panic its price spikes: the cross-currency basis.</p>" },
+      html: "<p>An FX swap raises cash in one currency while providing another until the far date. Compare the implied cost with direct funding, taking care to identify the leg on which the spread is quoted.</p>" },
     dealers: { kind: "Dealers", what: "Banks and broker-dealers that stand between cash lenders and borrowers, earning a small spread on each.", whatIcon: "exchange", more: "repo#matched-book",
       who: [["bank", "Primary dealers", "about two dozen firms that trade directly with the New York Fed"], ["phone", "Prime brokers", "the dealer desks that finance hedge funds"]],
       html: "<p>A dealer's repo desk runs a <b>matched book</b>: it borrows cash from money funds in triparty, lends it to hedge funds and other dealers in bilateral or cleared repo, and earns the difference, often just a few basis points. Its capacity depends on its balance sheet, which the leverage rules cap.</p>" },

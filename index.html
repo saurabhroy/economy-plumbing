@@ -32,7 +32,8 @@
     <div class="hero-cta">
       <a class="btn solid" href="learn/economy.html">Start at chapter 1</a>
       <a class="btn" href="#map">Explore the map</a>
-      <a class="btn" href="map.html">The complete map: every institution, CDS, repo</a>
+      <a class="btn" href="map.html">The complete map</a>
+      <a class="btn" href="plumbing-maps.html">Instrument plumbing maps</a>
       <a class="btn" href="learn/foreign-central-banks.html">How foreign central banks buy US Treasuries</a>
       <a class="btn" href="learn/currency-markets.html">How currency markets work</a>
     </div>
@@ -51,7 +52,7 @@
       <div class="stat"><a href="learn/government.html"><span class="v">$40.6T</span><span class="l">Total federal debt (Nov 10); $32.8T of it held by the public</span><span class="s">US Treasury</span></a></div>
       <div class="stat"><a href="learn/government.html"><span class="v">$1.99T</span><span class="l">Federal deficit for fiscal year 2026 (to September 30)</span><span class="s">US Treasury</span></a></div>
       <div class="stat"><a href="learn/foreign-central-banks.html"><span class="v">$9.24T</span><span class="l">US Treasuries owned by foreigners (September); Japan holds the most</span><span class="s">Treasury TIC data</span></a></div>
-      <div class="stat"><a href="learn/currency-markets.html"><span class="v">$9.6T</span><span class="l">Currency traded every day worldwide; the dollar is on one side of 89% of trades</span><span class="s">BIS survey, April 2025</span></a></div>
+      <div class="stat"><a href="learn/currency-markets.html"><span class="v">$9.5T</span><span class="l">Currency traded every day worldwide; the dollar is on one side of 89% of trades</span><span class="s">BIS survey, April 2025</span></a></div>
       <div class="stat"><a href="learn/dollar.html"><span class="v">56.7%</span><span class="l">Dollar's share of the world's $13.2T in central bank reserves</span><span class="s">IMF COFER, Q2 2026</span></a></div>
       <div class="stat"><a href="learn/money.html"><span class="v">$23.53T</span><span class="l">M2 money supply: cash, deposits, CDs and retail money funds (October)</span><span class="s">Federal Reserve H.6</span></a></div>
     </div>
@@ -69,22 +70,11 @@
   <div id="usmap" role="tabpanel" aria-labelledby="tabMoney" hidden></div>
   <p class="home-sec map-more" id="mapMore" hidden>This map shows the main players. <a href="map.html">The complete map</a> adds every major part of the financial system, from money market funds and repo to credit default swaps, clearinghouses and regulators.</p>
 
-  <section class="home-sec" aria-labelledby="pathH">
-    <h2 id="pathH">Pick a path</h2>
-    <p class="sub">Each chapter stands on its own, but these routes build on each other.</p>
-    <div class="paths">
-      <div class="path"><h3>New to economics</h3><p>The foundations, in order. About an hour and a half.</p><ol><li><a href="learn/economy.html">What an economy is</a></li><li><a href="learn/supply-demand.html">Prices, supply and demand</a></li><li><a href="learn/money.html">What money is</a></li><li><a href="learn/banks.html">How banks create money</a></li><li><a href="learn/interest-rates.html">Interest rates and bonds</a></li><li><a href="learn/fed.html">The Federal Reserve</a></li></ol></div>
-      <div class="path"><h3>Make sense of the news</h3><p>Rates, inflation, jobs and the deficit.</p><ol><li><a href="learn/measuring.html">Measuring the economy</a></li><li><a href="learn/inflation.html">Inflation</a></li><li><a href="learn/fed.html">The Federal Reserve</a></li><li><a href="learn/cycles.html">Booms and recessions</a></li><li><a href="learn/government.html">Taxes, spending and debt</a></li></ol></div>
-      <div class="path"><h3>Global money</h3><p>Dollars, currencies and the countries that lend to America.</p><ol><li><a href="learn/treasury-market.html">How the Treasury borrows</a></li><li><a href="learn/trade.html">Trade and the balance of payments</a></li><li><a href="learn/currency-markets.html">How currency markets work</a></li><li><a href="learn/dollar.html">Why the dollar rules the world</a></li><li><a href="learn/foreign-central-banks.html">How foreign central banks buy US Treasuries</a></li></ol></div>
-      <div class="path"><h3>Markets and finance</h3><p>Bonds, stocks, derivatives and crashes.</p><ol><li><a href="learn/interest-rates.html">Interest rates and bonds</a></li><li><a href="learn/stocks.html">Stocks and the stock market</a></li><li><a href="learn/wall-street.html">Securitization and derivatives</a></li><li><a href="learn/crises.html">Financial crises</a></li></ol></div>
-    </div>
-  </section>
-
   <section class="home-sec" id="chapters" aria-labelledby="chH">
-    <h2 id="chH">All 27 chapters</h2>
+    <h2 id="chH">All 28 chapters</h2>
     <p class="sub">Every chapter has worked examples, common myths, key takeaways and its sources.</p>
     <div class="parts" id="parts">
-      <noscript><p>The chapter list needs JavaScript. You can also start at <a href="learn/economy.html">chapter 1</a>.</p></noscript>
+      <noscript><p>Start at <a href="learn/economy.html">chapter 1</a>, read the <a href="learn/cross-currency-basis.html">cross-currency basis primer</a>, or explore the <a href="plumbing-maps.html">instrument maps</a>.</p></noscript>
     </div>
   </section>
 
@@ -278,7 +268,7 @@
       "<p><b>How:</b> they bid in Treasury auctions through the New York Fed or dealers, or buy in the market, and keep the bonds in custody accounts at the New York Fed.</p>" +
       "<div class='stats'><span>All foreign holdings (Sep 2026)</span><b>$9.24T</b><span>Japan</span><b>$1.06T</b><span>United Kingdom</span><b>$985B</b><span>China</span><b>$564B</b><span>NY Fed custody for officials</span><b>$2.8T</b></div>" },
     fx: { kind: "Rest of the world", what: "Not an institution and not a place. It's the worldwide network where currencies are swapped: no owner, no headquarters, no single regulator.", who: [["bank", "Dealer banks", "JPMorgan, UBS, Deutsche Bank, Citi, HSBC and others quote prices and trade"], ["server", "Trading firms", "XTX Markets, Citadel Securities: algorithmic price-makers"], ["network", "Platforms", "EBS (CME Group), LSEG Matching, FXall, 360T, Bloomberg"], ["lock", "CLS Bank", "settles both sides of big trades at the same instant"], ["central", "Central banks", "run the payment systems that finally move each currency; trade only as customers"]], title: "Currency (FX) market", more: "currency-markets#who-runs-it", moreText: "See the full picture: who runs the currency market", html:
-      "<p>The biggest market on Earth: $9.6 trillion a day changed hands in April 2025. There's no single exchange; big banks quote prices to each other and to clients around the clock, five days a week, mostly from London, New York, Singapore and Hong Kong.</p>" +
+      "<p>The biggest market on Earth: $9.5 trillion a day changed hands in April 2025. There's no single exchange; big banks quote prices to each other and to clients around the clock, five days a week, mostly from London, New York, Singapore and Hong Kong.</p>" +
       "<p>The dollar is on one side of 89% of all trades. To swap Thai baht for Mexican pesos, banks usually go through dollars.</p>" +
       "<p>Exchange rates move with interest rates, inflation, trade, risk appetite, and occasionally governments stepping in, like Japan's record intervention to prop up the yen in 2026.</p>" },
     fco: { kind: "Rest of the world", what: "Thousands of separate businesses and investors abroad.", who: [["factory", "Exporters", "sell to Americans and get paid in dollars"], ["pie", "Foreign investors", "pension funds, insurers and sovereign wealth funds buying US assets"], ["bank", "Their banks", "hold dollars in accounts at US correspondent banks"]], more: "trade", html:

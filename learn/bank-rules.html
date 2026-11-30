@@ -22,7 +22,7 @@
 <header class="topbar"><div class="topbar-in"><a class="brand" href="../index.html">How the US Economy Works</a><a class="tb-btn" href="../index.html#chapters">Chapters</a></div></header>
 <main id="main">
 <header class="chap-head">
-  <p class="kicker">Part 6 · The plumbing · Chapter 23</p>
+  <p class="kicker">Part 6 · The plumbing · Chapter 24</p>
   <h1>Bank rules that shape the plumbing</h1>
   <p class="dek">After 2008, regulators rebuilt bank rules so that taxpayers wouldn't pay for the next crisis. It worked, but it made a dealer's balance sheet scarce and costly. Here's how leverage, surcharge and liquidity rules decide where cash flows, and why rates jump every quarter-end.</p>
   <p class="meta"></p>
@@ -49,7 +49,7 @@
 <h2 id="leverage">The leverage ratio and the "riskless" trade</h2>
 <p>Risk-based capital rules weigh assets by how risky they are: Treasuries and reserves count for nothing. The <span class="g" data-g="slr">supplementary leverage ratio</span> is the backstop: it ignores risk and requires capital against the total, including repo loans, Treasuries and even reserves at the Fed. That's the point of it, since risk weights can be wrong. But it means that, when the leverage ratio binds, a dealer's cheapest, safest business becomes its least profitable per dollar of capital.</p>
 <p>Until 2026, the eight US global systemically important banks needed a leverage ratio of at least 5% at the holding company (3% plus a 2% buffer) and 6% at their bank subsidiaries. For several of them, that was the binding constraint, and it showed up in the plumbing: dealers charged more to intermediate repo, stepped back from Treasury market-making in stress, and left arbitrage gaps like the cross-currency basis unclosed.</p>
-<p>Regulators have twice loosened it. In April 2020 they temporarily excluded Treasuries and reserves from the measure, a relief that expired in March 2021. And in late 2025 they recalibrated it permanently: from April 1, 2026, the extra buffer for the largest banks is tied to each bank's G-SIB surcharge, at half the surcharge measured under the international method, rather than a flat 2%, and the separate 6% requirement for their bank subsidiaries was replaced by a similar buffer. The aim, regulators said, was to make the leverage ratio a backstop again rather than a frequently binding limit, freeing room for low-risk activities like Treasury intermediation.</p>
+<p>In April 2020 the Fed temporarily excluded Treasuries and reserve balances from the standardized leverage exposure measure for bank holding companies, relief that ended in March 2021. Under the final rule effective April 1, 2026, the extra holding-company buffer is half the G-SIB's Method 1 surcharge. For covered depository institution subsidiaries, the enhanced buffer is capped at 1 percentage point over the 3% minimum. The stated aim is to preserve a leverage backstop while reducing disincentives to low-risk intermediation. The effect depends on which constraint binds for each firm. <a href="https://www.federalreserve.gov/newsevents/pressreleases/bcreg20251125b.htm">Final eSLR rule</a>.</p>
 <div class="box example">
 <p class="bh">Worked example</p>
 <p>A dealer can lend $10 billion overnight in repo at a spread of 0.10% over its funding cost: about <b>$10 million a year</b> in revenue. Under a 5% leverage requirement it must hold $500 million of capital against that $10 billion. If shareholders expect a 10% return, that capital "costs" $50 million a year, five times the revenue. The trade only makes sense if it can be netted (through FICC, say) so it barely adds to the balance sheet, or if the spread widens. That's why repo spreads jump whenever balance sheets are tight.</p>
@@ -86,6 +86,21 @@
   <li><strong>Money funds and the reverse repo.</strong> When bank balance sheets are tight, cash that might have been bank deposits ends up in money funds and, at quarter-ends, at the Fed itself.</li>
   <li><strong>The "shadow cash" market.</strong> Dealers provide bond liquidity through ETFs, swaps and portfolio trades that use less balance sheet than holding bonds outright.</li>
 </ul>
+
+<h2 id="regulatory-constraints">Four constraints on the same balance sheet</h2>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th scope="col">Constraint</th><th scope="col">What it measures</th><th scope="col">How it can affect a funding trade</th></tr></thead>
+<tbody>
+<tr><th scope="row">Risk-based capital</th><td>Regulatory capital relative to risk-weighted assets, including credit, market and operational risk as applicable</td><td>Treasuries can attract low credit risk weights, while counterparty exposure, derivatives and market risk can still require capital. Requirements can include capital conservation or stress and systemic buffers.</td></tr>
+<tr><th scope="row">Supplementary leverage ratio</th><td>Tier 1 capital divided by total leverage exposure. The denominator includes specified derivatives, securities financing and off-balance-sheet amounts.</td><td>Low-risk inventory and repo intermediation still use exposure capacity. Permitted netting can reduce the charge.</td></tr>
+<tr><th scope="row">Liquidity coverage ratio</th><td>Eligible, available high-quality liquid assets divided by projected 30-day stressed net cash outflows</td><td>Reserves and unencumbered Treasuries can qualify as Level 1. Encumbered securities and funding with a near maturity can change the result.</td></tr>
+<tr><th scope="row">Net stable funding ratio</th><td>Available stable funding relative to required stable funding over a one-year horizon</td><td>A short liability can receive less stable-funding credit than a term liability. Asset maturity, counterparty and encumbrance affect required stable funding.</td></tr>
+</tbody>
+</table>
+</div>
+<p>The US G-SIB framework calculates two scores. Method 1 includes substitutability and cross-jurisdictional activity. Method 2 replaces substitutability with short-term wholesale funding and uses US calibrations. Both use multiple indicators. The holding-company risk-based surcharge generally reflects the higher resulting surcharge. The revised eSLR buffer uses Method 1 specifically. Measurement dates and averaging vary across indicators and jurisdictions. Even when published ratios look comfortable, a dealer can hit internal return, inventory, liquidity or counterparty limits. <a href="https://www.federalreserve.gov/frrs/regulations/appendix-to-subpart-h-calibrating-the-gsib-surcharge.htm">Federal Reserve G-SIB framework</a>. <a href="https://www.bis.org/basel_framework/">Basel Framework</a>.</p>
+<p>The ability to monetize Treasuries depends on the venue, funding access and time available. Reserves already settle payments at par. Any policy that tries to make Treasuries and contingent funding closer substitutes for reserves has to account for eligible collateral, prepositioning, haircuts and the ability to act during stress. <a href="backstops.html#dw">Discount window mechanics</a>. <a href="../plumbing-maps.html#fed-funds">Who can use which cash outlet</a>.</p>
 
 <div class="box key">
 <p class="bh">Key takeaways</p>

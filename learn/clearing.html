@@ -35,14 +35,14 @@
 <p class="lead-in">When two firms trade, each is exposed to the other until the deal is done. A <span class="g" data-g="clearinghouse">clearinghouse</span>, or central counterparty (CCP), removes that exposure by stepping into the middle. The trade is <b>novated</b>: one contract between buyer and seller becomes two, buyer-to-clearinghouse and clearinghouse-to-seller. From then on, each side only has to trust the clearinghouse.</p>
 <p>For the US Treasury and repo markets that clearinghouse is the <span class="g" data-g="ficc">Fixed Income Clearing Corporation</span> (FICC), part of DTCC, the post-trade utility owned by its users. FICC does three things that matter for the plumbing:</p>
 <ul>
-  <li><strong>It nets.</strong> A dealer that lends $10 billion in repo to one client and borrows $10 billion from another, for the same dates, owes FICC nothing net if both trades are cleared. Netting shrinks both the cash that has to move and, crucially, the size of the dealer's balance sheet.</li>
+  <li><strong>It nets.</strong> FICC can offset eligible obligations for a member. The result depends on the service, security, accounts and settlement dates. Net settlement reduces the gross deliveries that must move. Balance sheet recognition is a separate accounting and regulatory question.</li>
   <li><strong>It collects margin.</strong> Every member posts initial margin against what its positions could lose in a default, plus variation margin as prices move. In the first quarter of 2026, a volatile one, FICC's largest single-day initial margin call hit a record $4.8 billion.</li>
   <li><strong>It absorbs a default.</strong> If a member fails, FICC uses that member's margin first, then its own capital and the other members' contributions to a guaranty fund. To get cash quickly, members also commit to lend to FICC in a crisis.</li>
 </ul>
 <p>Its scale is enormous. FICC's government securities division processed a record $13.9 trillion of transactions in a single day in 2026.</p>
 <div class="box example">
 <p class="bh">Worked example</p>
-<p><b>Why dealers love netting.</b> A dealer borrows $5 billion from a money fund and lends $5 billion to a hedge fund, both overnight. Uncleared, both trades sit on its balance sheet in full: $10 billion of leverage exposure. Under the <span class="g" data-g="slr">supplementary leverage ratio</span>, at a 4% requirement, that ties up $400 million of capital to earn perhaps 10 basis points on $5 billion, about $14,000 a night. If both trades run through FICC (the fund sponsored on one side, the hedge fund on the other), they can be netted against each other, and the balance-sheet footprint falls close to zero. Same business, a fraction of the capital.</p>
+<p><b>How netting can change the economics.</b> A dealer borrows $5 billion from a money fund and lends $5 billion to a hedge fund overnight. The borrowing creates a liability and the onward loan creates a reverse-repo asset. At a 10-basis-point spread, gross carry is about $14,000 for one day. A common CCP counterparty may allow eligible cash receivables and payables to offset. The reduction in leverage exposure depends on the rules for netting and on any remaining counterparty exposure, guarantees and margin. <a href="bank-rules.html#regulatory-constraints">Bank capital and exposure measures</a>.</p>
 </div>
 
 <h2 id="why-mandate">Why regulators are forcing it</h2>
@@ -52,17 +52,17 @@
   <li><strong>The rise of "hybrid" clearing.</strong> Trades on interdealer platforms like BrokerTec cleared through FICC on the platform's side, but the high-speed firms on the other side often settled bilaterally with the platform, outside the clearinghouse, leaving risk concentrated at a few brokers.</li>
   <li><strong>March 2020</strong>, when Treasury liquidity collapsed and dealers' balance sheets filled up. More netting, regulators concluded, would have left dealers more room to make markets.</li>
 </ul>
-<p>In December 2023 the SEC adopted rules requiring FICC's members to clear most of their eligible secondary-market Treasury trades. After a one-year extension, the deadlines are:</p>
+<p>In December 2023 the SEC adopted rules requiring a covered clearing agency to have policies that require its direct participants to submit eligible secondary Treasury transactions. After a one-year extension, the deadlines are:</p>
 <div class="tbl-wrap">
 <table class="tbl">
 <thead><tr><th>Deadline</th><th>What must be cleared</th></tr></thead>
 <tbody>
-<tr><th>December 31, 2026</th><td>Eligible cash Treasury trades: those by interdealer brokers, and between a member and a dealer, broker, hedge fund or other leveraged account</td></tr>
-<tr><th>June 30, 2027</th><td>Eligible Treasury repo and reverse repo in which a FICC member is a party</td></tr>
+<tr><th>December 31, 2026</th><td>Eligible cash transactions include specified interdealer-broker trades and trades between a direct member and a registered broker-dealer, government securities broker or government securities dealer.</td></tr>
+<tr><th>June 30, 2027</th><td>Eligible repo and reverse repo collateralized by US Treasuries when a direct member is a counterparty, subject to exclusions and relief.</td></tr>
 </tbody>
 </table>
 </div>
-<p>Some trades are exempt, including those with central banks, sovereign entities and international organizations. In October 2026 the SEC gave final relief for certain repo between US and non-US affiliates of the same group and certain non-US trades. As of November 2026, industry surveys found firms broadly ready for the cash deadline, with more work left on repo.</p>
+<p>The final cash rule did not adopt the proposed hedge fund and leveraged-account category. Exclusions include certain official counterparties. The SEC granted exemptions for specified inter-affiliate and non-US repo in October 2026. Coverage depends on the transaction and the clearing agency's direct participant. <a href="https://www.sec.gov/featured-topics/treasury-clearing-implementation">SEC rule and implementation materials</a>.</p>
 
 <h2 id="sponsored">How clients get in: sponsored and agent clearing</h2>
 <p>Only large banks and dealers can be full FICC members. Everyone else, money funds, hedge funds, pension funds, gets in through a member, and the access model decides who carries what.</p>
@@ -99,10 +99,22 @@
 </div>
 <p>The <span class="g" data-g="sponsored-repo">sponsored service</span> has grown fastest. On January 2, 2026, FICC cleared a record $2.93 trillion of sponsored activity in a day. By August 2026, sponsored trades were about $2.3 trillion of the roughly $7.5 trillion of daily cleared repo. Money funds were the early adopters, because lending into FICC lets their dealer counterparties net, and dealers pay a little more for it.</p>
 
+<h2 id="trade-lifecycle">What happens between execution and settlement</h2>
+<ol>
+  <li><strong>Execute and submit.</strong> The parties agree amount, collateral, rate and dates. In a done-with trade the clearing member is also the client's executing counterparty. In done-away clearing, the client trades with a different firm and submits through its clearing member.</li>
+  <li><strong>Match and novate.</strong> The clearing service compares instructions and checks eligibility. In Sponsored DVP, the client is a sponsored member and the sponsor guarantees specified obligations. In Agent Clearing, the agent clearing member has the direct obligations to FICC and serves the indirect client under its own agreement.</li>
+  <li><strong>Settle and manage risk.</strong> Cleared obligations settle according to the product rules, with margin, valuation and default management. A bilateral trade can also settle delivery versus payment through the parties' settlement banks while retaining its original counterparty exposure.</li>
+</ol>
+<p>Novation can apply to one leg. For same-day done-with Sponsored DVP and eligible same-day done-with Agent Clearing DVP, the opening leg may settle away from FICC. Sponsored GC can settle at the triparty agent before the end leg is novated. Interdealer GCF also uses triparty settlement, with collateral allocated after the trade. Read the service rules for the timing of its guarantee, collateral and margin. <a href="https://www.dtcc.com/clearing-and-settlement-services/ficc-gov/sponsored-membership">DTCC Sponsored Service</a>. <a href="https://www.dtcc.com/products-and-services/clearing-settlement-services/fixed-income-clearing-corporation-ficc/government-securities-division-gsd/agent-clearing-service-acs-tri-party-repo-service">DTCC Agent Clearing Service</a>. <a href="../plumbing-maps.html#clearing">Clearing map</a>.</p>
+
+<h2 id="repo-data">What clearing changes in the data</h2>
+<p>The OFR collects data on non-centrally cleared bilateral repo. Public aggregates cover a reporting population and do not identify every fund's strategy or matched offsets. Dealer surveys, Form PF, FICC activity and the New York Fed's benchmarks each describe a different part of the market. SOFR covers eligible cleared DVP and selected GC trades. A trade migrating into a covered segment can raise measured volume without any increase in total borrowing. The change in the median rate depends on the prices, weights and eligibility of those trades. <a href="https://www.financialresearch.gov/short-term-funding-monitor/datasets/repo/">OFR repo datasets</a>.</p>
+<p>Fragmentation across CCPs can limit netting and create additional collateral demands. Cross-margining can recognize eligible offsets with Treasury futures for specified accounts. The benefit depends on the scope of the program, clearing membership and customer arrangements. A negotiated bilateral haircut and a CCP risk-based margin deposit cover different exposures and need not be the same size.</p>
+
 <h2 id="exodus">The repo exodus</h2>
 <p>The mandate's biggest effect will be on the uncleared bilateral corner, where dealers finance hedge funds. Much of that has to move into FICC by June 30, 2027, and the move changes the economics:</p>
 <ul>
-  <li><strong>Margin.</strong> In bilateral repo, hedge funds often borrowed at zero haircut. FICC requires initial margin from every party. Cross-margining with CME's Treasury futures, and the netting a dealer gains, can offset much of that, but not for everyone.</li>
+  <li><strong>Margin.</strong> Some bilateral repo has low haircuts. Clearing members must meet CCP margin requirements, with the terms for passing costs and calls to indirect clients depending on the access model and account.</li>
   <li><strong>Balance sheets.</strong> Dealers gain netting, which frees room under the leverage ratio. One study estimated that primary dealers' netting benefits could rise by as much as $1.3 trillion if all their Treasury repo were cleared.</li>
   <li><strong>Rates.</strong> Cleared repo and uncleared repo price differently. As trades move, SOFR, which includes cleared DVP but not bilateral repo, will capture more of the hedge fund financing market, and could print a little higher.</li>
   <li><strong>Competition.</strong> FICC is no longer alone. CME Group's new clearinghouse, CME Securities Clearing, approved by the SEC in December 2025, planned to start on December 7, 2026, offering cross-margining with CME futures.</li>
@@ -123,7 +135,7 @@
 <ul>
   <li>A clearinghouse becomes buyer to every seller and lender to every borrower, netting trades, collecting margin and absorbing defaults.</li>
   <li>FICC, part of DTCC, clears Treasury trades and repo; netting through it saves dealers large amounts of balance sheet.</li>
-  <li>The SEC's mandate requires most cash Treasury trades to be cleared by December 31, 2026, and most repo by June 30, 2027.</li>
+  <li>The SEC's submission requirements take effect for eligible cash trades on December 31, 2026, and eligible repo on June 30, 2027.</li>
   <li>Clients get in through sponsored and agent clearing; sponsored repo has grown to trillions of dollars a day.</li>
   <li>Clearing makes the market more transparent and resilient, but concentrates risk in the clearinghouse and adds margin costs.</li>
 </ul>

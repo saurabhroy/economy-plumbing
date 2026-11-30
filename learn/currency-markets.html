@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How currency markets work · How the US Economy Works</title>
-<meta name="description" content="The $9.6-trillion-a-day foreign exchange market explained: how quotes work, who trades, spot, forwards and swaps, what moves exchange rates, carry trades, pegs, the impossible trinity and famous currency crises.">
+<meta name="description" content="The $9.5-trillion-a-day foreign exchange market explained: how quotes work, who trades, spot, forwards and swaps, what moves exchange rates, carry trades, pegs, the impossible trinity and famous currency crises.">
 <meta property="og:title" content="How currency markets work">
-<meta property="og:description" content="The $9.6-trillion-a-day market, explained with real crises.">
+<meta property="og:description" content="The $9.5-trillion-a-day market, explained with real crises.">
 <meta property="og:site_name" content="How the US Economy Works">
 <meta property="og:image" content="https://saurabhroy.github.io/economy-plumbing/assets/og.png">
 <meta property="og:image:width" content="1200">
@@ -24,7 +24,7 @@
 <header class="chap-head">
   <p class="kicker">Part 4 · The global economy · Chapter 11</p>
   <h1>How currency markets work</h1>
-  <p class="dek">Every day, $9.6 trillion of one currency is swapped for another, more than every stock market on Earth combined. Here's how a quote works, who's trading, what makes exchange rates move, and why currencies sometimes collapse overnight.</p>
+  <p class="dek">Every day, $9.5 trillion of one currency is swapped for another, more than every stock market on Earth combined. Here's how a quote works, who's trading, what makes exchange rates move, and why currencies sometimes collapse overnight.</p>
   <p class="meta"></p>
 </header>
 <div class="chap-grid">
@@ -35,7 +35,7 @@
 <p class="lead-in">Buy a sweater from a British website, pay for a hotel in Mexico with your card, or own a fund with Japanese stocks, and you've taken part in the foreign exchange market, usually called <b>FX</b> or forex. Somewhere a bank swapped dollars for pounds, pesos or yen on your behalf, and charged you for it.</p>
 <p>Most of the market's volume has nothing to do with tourists. It's banks, investment funds, companies and central banks managing trillions of dollars of cross-border money. The 2025 survey of the Bank for International Settlements (BIS), taken every three years, found:</p>
 <div class="stats-grid">
-  <div class="stat"><span class="v">$9.6T</span><span class="l">Traded per day in April 2025, up 28% from 2022</span><span class="s">BIS Triennial Survey</span></div>
+  <div class="stat"><span class="v">$9.5T</span><span class="l">Traded per day in April 2025, up 27% from 2022</span><span class="s">BIS Triennial Survey</span></div>
   <div class="stat"><span class="v">89%</span><span class="l">Of trades have the US dollar on one side</span><span class="s">Euro 29%, yen 17%</span></div>
   <div class="stat"><span class="v">38%</span><span class="l">Of all trading is booked in London, the biggest center</span><span class="s">New York is second</span></div>
   <div class="stat"><span class="v">~12 days</span><span class="l">For FX trading to match a whole year of world GDP</span><span class="s">World GDP ≈ $115T</span></div>
@@ -65,7 +65,7 @@
 <p>Nobody decides it; it emerges. Each dealer continuously quotes prices based on the latest trades on the interdealer platforms, its own inventory and the orders its customers are sending. If one dealer's price drifts away from everyone else's, traders and algorithms instantly buy from it or sell to it until it moves back. The "exchange rate" you see in a news app is simply the latest price at which banks are trading with each other.</p>
 </div></details>
 <details><summary>Do the dollars ever leave the US?</summary><div>
-<p><span class="no">Mostly, no.</span> Paper cash does travel. But the dollars in bank accounts, which make up almost all of the $9.6 trillion traded each day, stay inside the US banking system. A currency trade changes who owns them, not where they're kept.</p>
+<p><span class="no">Usually by book entry.</span> A dollar deposit is a claim on the bank or branch where it is booked. Banks can update claims on their own books or through correspondent accounts. Some payments between banks ultimately settle in reserve balances in the US. Trading volume also counts derivatives, including contracts whose currency payments come later. <a href="offshore-dollar.html#offshore-ledgers">Offshore dollar ledgers and payments</a>.</p>
 <p><b>Bank-account dollars stay home.</b> A dollar payment between banks finally settles in their <span class="g" data-g="reserves">reserves</span> at the Fed, and those exist only on the Fed's books. So when a German bank "holds dollars," it really has an account at a big US bank such as JPMorgan or Citi (its <span class="g" data-g="nostro">nostro account</span>), or at the Fed itself if it has a US branch. When an American company pays an Italian supplier €10 million, the company's dollars move from its own US bank to the dealer bank's dollar account, also in the US, while the dealer's euros move inside the euro system to the supplier's bank. Only messages cross the Atlantic. CLS works the same way: it has an account at each currency's central bank and moves both sides at once.</p>
 <p><b>Offshore dollars are a partial exception.</b> A bank in London or Singapore can take a dollar deposit and owe you those dollars there. That's a <span class="g" data-g="eurodollar">eurodollar</span>. The promise to pay sits abroad, but to pay anyone at another bank, the London bank uses its own dollar account in the US. The <a href="dollar.html#eurodollars">dollar chapter</a> explains why that leaves offshore banks stranded in a panic.</p>
 <p><b>Paper cash really does leave.</b> Roughly half of all US paper currency, mostly $100 bills, is held abroad, often by people who trust the dollar more than their own currency. It's the one form of the dollar that physically crosses borders.</p>
@@ -175,6 +175,7 @@
 </div>
 
 <h2 id="settlement">Settlement: the scariest few hours in finance</h2>
+<p>Follow one transaction from price agreement to the two payments in the <a href="../plumbing-maps.html#fx-spot">spot FX settlement map</a>. The <a href="cross-currency-basis.html">cross-currency basis primer</a> shows how dealers price the forward and swap legs.</p>
 <p>A currency trade has two legs: you pay dollars, they pay euros. If one side pays and the other goes bust before paying its side, you lose the whole amount, not just the price change. This is called <span class="g" data-g="herstatt-risk">Herstatt risk</span>, after a small German bank, Bankhaus Herstatt, that regulators shut down on June 26, 1974, in the middle of the trading day. Banks had already paid it Deutsche marks in Frankfurt; the dollars it owed them in New York never arrived.</p>
 <p>The fix, launched in 2002, is <span class="g" data-g="cls">CLS</span> (Continuous Linked Settlement), a specialized bank that settles both legs of a trade at the same instant, so neither can be paid without the other. It handles trillions of dollars of trades a day in 18 major currencies. Trades outside CLS, especially in emerging-market currencies, still carry settlement risk.</p>
 
@@ -334,7 +335,7 @@
 <div class="box key">
 <p class="bh">Key takeaways</p>
 <ul>
-  <li>FX is a 24-hour, over-the-counter market trading $9.6 trillion a day, dominated by dealer banks, with the dollar on one side of 89% of trades.</li>
+  <li>FX is a 24-hour, over-the-counter market trading $9.5 trillion a day, dominated by dealer banks, with the dollar on one side of 89% of trades.</li>
   <li>A quote like EUR/USD 1.12 is the price of one euro in dollars. You always pay the spread, and retail spreads are far wider than professional ones.</li>
   <li>Most volume is FX swaps and forwards used for funding and hedging, not spot speculation.</li>
   <li>Rates move with interest-rate expectations, risk appetite, inflation, commodity prices, credibility and intervention.</li>
@@ -350,7 +351,7 @@
   <li>Bank of England, <a href="https://www.bankofengland.co.uk/statistics/bis-survey/2025">UK results of the 2025 survey</a>.</li>
   <li>Federal Reserve, <a href="https://www.federalreserve.gov/releases/h10/">H.10 Foreign Exchange Rates</a>.</li>
   <li>Federal Reserve Bank of New York, quarterly reports on Treasury and Federal Reserve foreign exchange operations.</li>
-  <li><i>The Economist</i>, <a href="https://www.economist.com/big-mac-index">The Big Mac index</a>.</li>
+  <li><i>The Economist</i>, <a href="https://github.com/TheEconomist/big-mac-data">The Big Mac Index data and methodology</a>.</li>
   <li>Maurice Obstfeld and Alan Taylor, "The Great Depression as a Watershed: International Capital Mobility over the Long Run" (1998), and Obstfeld, Shambaugh and Taylor on the trilemma (2005).</li>
   <li>Paul Krugman, Maurice Obstfeld and Marc Melitz, <i>International Economics: Theory and Policy</i> (Pearson), the standard textbook.</li>
   <li>Barry Eichengreen, <i>Globalizing Capital: A History of the International Monetary System</i> (Princeton, 3rd ed. 2019).</li>

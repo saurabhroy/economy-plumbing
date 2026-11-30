@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Inflation · How the US Economy Works</title>
-<meta name="description" content="What causes inflation, who wins and loses, how expectations and wage-price spirals work, the quantity theory of money, hyperinflations from Weimar to Zimbabwe, deflation, the 1970s, Volcker, the 2021–23 surge and the 2026 oil shock. With US inflation since 1960 and calculators.">
+<meta name="description" content="What causes inflation, who wins and loses, how expectations and wage-price spirals work, the quantity theory of money, hyperinflations from Weimar to Zimbabwe, deflation, the 1970s, Volcker, the 2021–23 surge and the 2026 oil shock. With US inflation since 1960.">
 <meta property="og:title" content="Inflation">
 <meta property="og:description" content="What causes prices to rise, who wins and loses, and how central banks fight back.">
 <meta property="og:site_name" content="How the US Economy Works">
@@ -52,17 +52,6 @@
 <p>Milton Friedman's famous line was that "inflation is always and everywhere a monetary phenomenon." The <span class="g" data-g="quantity-theory">quantity theory of money</span> puts it in an equation:</p>
 <p class="eq">M × V = P × Y<small>Money supply × velocity (how often each dollar is spent) = price level × real output</small></p>
 <p>If velocity and output are steady, more money means proportionally higher prices. Over long periods and in hyperinflations, money growth and inflation do move together. Over shorter periods in modern economies, velocity swings a lot, so the money supply is a poor guide. M2 rose about 40% in 2020–21 and inflation followed, but in the 2010s QE quadrupled the monetary base with little inflation, because banks held the new reserves and velocity fell.</p>
-<div class="widget" id="qtm">
-<p class="wh">Calculator</p>
-<p class="wt">The quantity equation</p>
-<div class="row">
-  <div><label for="qM">Money growth (%)</label><input type="number" id="qM" value="10" step="1"></div>
-  <div><label for="qV">Change in velocity (%)</label><input type="number" id="qV" value="0" step="1"></div>
-  <div><label for="qY">Real output growth (%)</label><input type="number" id="qY" value="2" step="0.5"></div>
-</div>
-<div class="readouts"><div>Implied inflation<span class="o" id="qP">–</span></div></div>
-<p class="result-line" id="qTxt"></p>
-</div>
 
 <h2 id="winners-losers">Who wins and who loses</h2>
 <p>Inflation isn't just higher prices; it moves wealth around, usually without anyone voting on it.</p>
@@ -78,16 +67,6 @@
 </table>
 </div>
 <p>There are other costs too: time wasted shopping around and renegotiating, "<span class="g" data-g="menu-costs">menu costs</span>" of changing prices, distorted taxes (inflation pushes people into higher brackets wherever brackets aren't indexed, and taxes nominal capital gains), and the uncertainty that makes long-term planning harder. People also simply hate it: surveys find many feel their raises were earned while price rises were imposed on them.</p>
-<div class="widget" id="pp">
-<p class="wh">Calculator</p>
-<p class="wt">What inflation does to $100</p>
-<label for="ppR">Inflation rate: <span id="ppRO"></span></label>
-<input type="range" id="ppR" min="0" max="15" step="0.5" value="3">
-<label for="ppY">Years: <span id="ppYO"></span></label>
-<input type="range" id="ppY" min="1" max="40" step="1" value="20">
-<div class="readouts"><div>$100 then buys<span class="o" id="ppV">–</span></div><div class="right">Price of a $100 basket<span class="o" id="ppP">–</span></div></div>
-<p class="result-line" id="ppTxt"></p>
-</div>
 
 <h2 id="why-two-percent">Why aim for 2%, not 0%?</h2>
 <p>The Fed, the European Central Bank, the Bank of England and the Bank of Japan all target 2% inflation. Why not zero?</p>
@@ -186,22 +165,6 @@
     ann: [{ x: 1980, label: "13.5% (1980)", dy: 0 }, { x: 2022, label: "8.0% (2022)", left: true, dy: 70 }],
     tipX: String, tipFmt: function (v) { return v.toFixed(1) + "%"; }, xName: "Year", tableRows: 70
   });
-  function qtm() {
-    var m = parseFloat($("qM").value) || 0, v = parseFloat($("qV").value) || 0, y = parseFloat($("qY").value) || 0;
-    if (y <= -100 || m < -100 || v < -100) { $("qP").textContent = "–"; $("qTxt").textContent = "Each change must be above −100%."; return; }
-    var p = ((1 + m / 100) * (1 + v / 100) / (1 + y / 100) - 1) * 100;
-    $("qP").textContent = HEW.pct(p);
-    $("qTxt").innerHTML = "With money growing " + m + "%, velocity " + (v >= 0 ? "up " : "down ") + Math.abs(v) + "% and real output up " + y + "%, prices must rise about <b>" + p.toFixed(1) + "%</b> for the equation to balance. " + (v < 0 ? "Falling velocity (people and banks holding money instead of spending it) offsets money growth, as in the 2010s." : v > 0 ? "Rising velocity (people spending money faster) adds to inflation, as in every hyperinflation." : "");
-  }
-  ["qM", "qV", "qY"].forEach(function (id) { $(id).addEventListener("input", qtm); }); qtm();
-  function pp() {
-    var r = +$("ppR").value / 100, y = +$("ppY").value;
-    $("ppRO").textContent = (r * 100).toFixed(1) + "% a year"; $("ppYO").textContent = y;
-    var f = Math.pow(1 + r, y);
-    $("ppV").textContent = HEW.usd(100 / f, 2); $("ppP").textContent = HEW.usd(100 * f, 2);
-    $("ppTxt").innerHTML = "At " + (r * 100).toFixed(1) + "% inflation, prices " + (f >= 2 ? "more than double" : "rise " + ((f - 1) * 100).toFixed(0) + "%") + " in " + y + " years. Money stuffed in a mattress loses " + ((1 - 1 / f) * 100).toFixed(0) + "% of its purchasing power. " + (r > 0 ? "Prices double roughly every " + (70 / (r * 100)).toFixed(0) + " years at this rate." : "");
-  }
-  ["ppR", "ppY"].forEach(function (id) { $(id).addEventListener("input", pp); }); pp();
 })();
 </script>
 </body>

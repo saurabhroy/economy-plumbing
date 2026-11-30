@@ -53,7 +53,7 @@
     var L = letter(id);
     if (L !== cur) { if (cur) html += "</dl>"; html += '<h2 id="letter-' + L + '">' + L + "</h2><dl>"; letters.push(L); cur = L; }
     var g = G[id];
-    html += '<div class="gl-item" id="' + id + '" data-s="' + H.esc((g[0] + " " + g[1]).toLowerCase()) + '"><dt>' + H.esc(g[0]) + "</dt><dd>" + H.esc(g[1]) + ' <a href="' + H.chUrl(g[2]) + '">' + H.esc(chTitle[g[2]] || "") + " →</a></dd></div>";
+    html += '<div class="gl-item" id="' + id + '" data-s="' + H.esc((g[0] + " " + g[1]).toLowerCase()) + '"><dt>' + H.esc(g[0]) + "</dt><dd>" + H.esc(g[1]) + (chTitle[g[2]] ? ' <a href="' + H.chUrl(g[2]) + '">' + H.esc(chTitle[g[2]]) + " →</a>" : "") + "</dd></div>";
   });
   list.innerHTML = html + "</dl>";
   document.getElementById("glLetters").innerHTML = letters.map(function (L) { return '<a href="#letter-' + L + '">' + L + "</a>"; }).join("");

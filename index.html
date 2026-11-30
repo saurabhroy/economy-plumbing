@@ -35,7 +35,6 @@
       <a class="btn" href="map.html">The complete map: every institution, CDS, repo</a>
       <a class="btn" href="learn/foreign-central-banks.html">How foreign central banks buy US Treasuries</a>
       <a class="btn" href="learn/currency-markets.html">How currency markets work</a>
-      <a class="btn" href="watch.html">▶ Watch the animated explainers</a>
     </div>
   </header>
   <div class="hero-art" id="heroArt" aria-hidden="true"></div>
@@ -70,12 +69,6 @@
   <div id="usmap" role="tabpanel" aria-labelledby="tabMoney" hidden></div>
   <p class="home-sec map-more" id="mapMore" hidden>This map shows the main players. <a href="map.html">The complete map</a> adds every major part of the financial system, from money market funds and repo to credit default swaps, clearinghouses and regulators.</p>
 
-  <section class="home-sec" id="watch" aria-labelledby="watchH">
-    <h2 id="watchH">Watch how it works</h2>
-    <p class="sub">Seven short animations that follow real transactions and name every institution involved. Each one plays in the page or downloads as a video.</p>
-    <div class="filmgrid" id="homeFilms"></div>
-  </section>
-
   <section class="home-sec" aria-labelledby="pathH">
     <h2 id="pathH">Pick a path</h2>
     <p class="sub">Each chapter stands on its own, but these routes build on each other.</p>
@@ -83,13 +76,13 @@
       <div class="path"><h3>New to economics</h3><p>The foundations, in order. About an hour and a half.</p><ol><li><a href="learn/economy.html">What an economy is</a></li><li><a href="learn/supply-demand.html">Prices, supply and demand</a></li><li><a href="learn/money.html">What money is</a></li><li><a href="learn/banks.html">How banks create money</a></li><li><a href="learn/interest-rates.html">Interest rates and bonds</a></li><li><a href="learn/fed.html">The Federal Reserve</a></li></ol></div>
       <div class="path"><h3>Make sense of the news</h3><p>Rates, inflation, jobs and the deficit.</p><ol><li><a href="learn/measuring.html">Measuring the economy</a></li><li><a href="learn/inflation.html">Inflation</a></li><li><a href="learn/fed.html">The Federal Reserve</a></li><li><a href="learn/cycles.html">Booms and recessions</a></li><li><a href="learn/government.html">Taxes, spending and debt</a></li></ol></div>
       <div class="path"><h3>Global money</h3><p>Dollars, currencies and the countries that lend to America.</p><ol><li><a href="learn/treasury-market.html">How the Treasury borrows</a></li><li><a href="learn/trade.html">Trade and the balance of payments</a></li><li><a href="learn/currency-markets.html">How currency markets work</a></li><li><a href="learn/dollar.html">Why the dollar rules the world</a></li><li><a href="learn/foreign-central-banks.html">How foreign central banks buy US Treasuries</a></li></ol></div>
-      <div class="path"><h3>Markets and your money</h3><p>Bonds, stocks, derivatives and crashes.</p><ol><li><a href="learn/interest-rates.html">Interest rates and bonds</a></li><li><a href="learn/stocks.html">Stocks and the stock market</a></li><li><a href="learn/wall-street.html">Securitization and derivatives</a></li><li><a href="learn/crises.html">Financial crises</a></li><li><a href="learn/your-money.html">What it means for your money</a></li></ol></div>
+      <div class="path"><h3>Markets and finance</h3><p>Bonds, stocks, derivatives and crashes.</p><ol><li><a href="learn/interest-rates.html">Interest rates and bonds</a></li><li><a href="learn/stocks.html">Stocks and the stock market</a></li><li><a href="learn/wall-street.html">Securitization and derivatives</a></li><li><a href="learn/crises.html">Financial crises</a></li></ol></div>
     </div>
   </section>
 
   <section class="home-sec" id="chapters" aria-labelledby="chH">
-    <h2 id="chH">All 28 chapters</h2>
-    <p class="sub">Every chapter has worked examples, at least one thing to play with, common myths, key takeaways and its sources.</p>
+    <h2 id="chH">All 27 chapters</h2>
+    <p class="sub">Every chapter has worked examples, common myths, key takeaways and its sources.</p>
     <div class="parts" id="parts">
       <noscript><p>The chapter list needs JavaScript. You can also start at <a href="learn/economy.html">chapter 1</a>.</p></noscript>
     </div>
@@ -112,7 +105,6 @@
 <script src="assets/glossary.js"></script>
 <script src="assets/sections.js"></script>
 <script src="assets/site.js"></script>
-<script src="assets/films.js"></script>
 <script src="assets/flowmap.js"></script>
 <script>
 (function () {
@@ -244,7 +236,7 @@
       "<p>Banks hold Treasuries as safe, easy-to-sell assets they can pledge for cash in a pinch.</p>" +
       "<p>Big banks are also the dealers of the currency market. When an importer needs yen or an exporter wants to sell euros, a bank quotes a price, takes the other side, and earns the spread.</p>" +
       "<div class='mixup'><strong>Common mix-up</strong>Banks don't lend out deposits one-for-one, and reserve requirements have been 0% since March 2020. What actually limits lending is capital rules, liquidity rules, and how many good borrowers want loans.</div>" },
-    people: { kind: "Households", what: "About 135 million US households.", who: [["card", "Borrowing", "mortgages, car loans, credit cards, student loans"], ["cash", "Saving", "deposits, money market funds, 401(k)s and IRAs"], ["store", "Spending", "about two thirds of GDP"]], more: "your-money", html:
+    people: { kind: "Households", what: "About 135 million US households.", who: [["card", "Borrowing", "mortgages, car loans, credit cards, student loans"], ["cash", "Saving", "deposits, money market funds, 401(k)s and IRAs"], ["store", "Spending", "about two thirds of GDP"]], html:
       "<p>People work, borrow (mortgages, car loans, credit cards), spend, and save. Most of the money they hold is bank deposits, and most deposits began as a bank loan: lending creates money, and repaying destroys it. Consumer spending is about two thirds of GDP.</p>" +
       "<p>Loan rates sit on top of the Fed's rate. The prime rate banks quote is the top of the fed funds range plus 3 points: 7.00% in November 2026.</p>" +
       "<p>Retirement savings flow into pension funds, 401(k)s and index funds, which makes everyday savers among the biggest investors in the market.</p>" },
@@ -266,7 +258,7 @@
     investors: { kind: "Markets", what: "Not one entity: everyone who buys financial assets, through a chain of brokers, exchanges and clearinghouses.", who: [["briefcase", "Brokers", "Schwab, Fidelity, Robinhood and others"], ["exchange", "Exchanges and market makers", "NYSE, Nasdaq, Cboe; Citadel Securities, Virtu"], ["vault", "DTCC", "clears trades and holds almost all US securities"], ["scales", "Regulators", "the SEC and FINRA"]], more: "stocks", html:
       "<p>Anyone putting money to work, from you to giant sovereign wealth funds. What they trade:</p>" +
       "<ul><li><b>Stocks:</b> ownership in a company</li><li><b>Options:</b> the right to buy or sell at a set price</li><li><b>Bonds:</b> loans that pay a coupon</li><li><b>MBS and CDOs:</b> slices of loan pools</li><li><b>CDS:</b> contracts that pay out if a borrower defaults, used as protection or as a bet</li></ul>" },
-    retail: { kind: "Investor type", more: "your-money", html: "<p>Individuals trading through brokerage accounts: stocks, ETFs, options.</p>" },
+    retail: { kind: "Investor type", html: "<p>Individuals trading through brokerage accounts: stocks, ETFs, options.</p>" },
     pension: { kind: "Investor type", more: "wall-street", html: "<p>Funds that pool workers' retirement money. They need steady income, so they hold lots of bonds. Many bought AAA-rated mortgage slices before 2008.</p>" },
     index: { kind: "Investor type", more: "stocks", html: "<p>Funds that buy everything in an index, like the S&amp;P 500, at very low cost. They don't pick winners; they own the whole market.</p>" },
     hedge: { kind: "Investor type", more: "wall-street", html:
@@ -355,13 +347,6 @@
       { n: ["aig", "cds", "fed", "treasury"], e: ["aig-cds"], t: "September 2008: Lehman Brothers fails, and AIG is downgraded and can't meet collateral calls. The Fed and Treasury rescue AIG with up to $182 billion, acting as lender of last resort to the whole system." }
     ]}
   };
-  // Film cards
-  var F = window.HEW_FILMS || {}, order = ["fx-trade", "fcb-treasury", "loan-money", "fed-hike", "treasury-auction", "stock-trade", "mortgage-bond"];
-  document.getElementById("homeFilms").innerHTML = order.map(function (id) {
-    var f = F[id]; if (!f) return "";
-    var secs = f.scenes.reduce(function (a, s) { return a + s.d; }, 0);
-    return '<a class="filmcard" href="watch.html#' + id + '"><img src="video/' + id + '.jpg" alt="" loading="lazy" width="1280" height="720"><span class="fc"><span class="pl">▶ ' + Math.floor(secs / 60) + ":" + ("0" + Math.round(secs % 60)).slice(-2) + "</span><b>" + HEW.esc(f.title) + "</b></span></a>";
-  }).join("");
   // Hero illustration: the economy as a web of institutions with money flowing between them
   (function () {
     var host = document.getElementById("heroArt"), P = window.HEW_ICON_PATHS || {};
@@ -429,7 +414,7 @@
         say: "Americans buy about $0.9 trillion a year more from the world than they sell to it, so foreigners end up with spare dollars. They invest them in the US: Treasuries, stocks, corporate bonds, property and whole companies. A trade deficit is matched by money flowing in." }
     ],
     details: {
-      hh: { kind: "Sector", what: "Everyone in the US, grouped by household: about 135 million households in 2025.", who: [["person", "Workers", "163.6 million people had jobs in 2025, on average"], ["store", "Consumers", "their spending is about two thirds of GDP"], ["house", "Owners", "of homes, and through pensions and 401(k)s, of companies and bonds"], ["card", "Borrowers", "mortgages, car loans, student loans, credit cards"]], more: "your-money", html:
+      hh: { kind: "Sector", what: "Everyone in the US, grouped by household: about 135 million households in 2025.", who: [["person", "Workers", "163.6 million people had jobs in 2025, on average"], ["store", "Consumers", "their spending is about two thirds of GDP"], ["house", "Owners", "of homes, and through pensions and 401(k)s, of companies and bonds"], ["card", "Borrowers", "mortgages, car loans, student loans, credit cards"]], html:
         "<p>In the end, households own the economy: their own work, plus the homes, companies and bonds they hold directly or through pension funds and 401(k)s. They earn income from all of it, and spend most of what they earn.</p>" +
         "<p class='cx-h'>Income, 2025</p>" +
         "<div class='stats'><span>Wages and salaries, private employers</span><b>$11.0T</b><span>Wages and salaries, government</span><b>$1.9T</b><span>Health insurance, retirement plans and payroll tax paid by employers</span><b>$2.7T</b><span>Government benefits, including Medicare and Medicaid paid to doctors and hospitals</span><b>$4.8T</b><span>Interest</span><b>$2.4T</b><span>Dividends</span><b>$2.2T</b><span>Profits of the self-employed and partnerships</span><b>$2.0T</b><span>Rental income, mostly imputed rent: not cash (see below)</span><b>$1.1T</b><span>Other</span><b>$0.1T</b><span class='tot'>Total</span><b class='tot'>$28.3T</b></div>" +

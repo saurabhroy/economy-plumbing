@@ -79,18 +79,6 @@
 <p class="eq">Current account = National saving − Domestic investment<small>Split saving into private and government: CA = (Private saving − Investment) + (Taxes − Government spending)</small></p>
 <p>If a country invests more than it saves, it must borrow the difference from abroad, which shows up as a current account deficit. This means trade deficits are about <em>macroeconomics</em>, not just trade policy. A tariff that doesn't change saving or investment can't shrink the overall deficit much; it mostly shifts which countries the deficit is with.</p>
 
-<div class="widget" id="si">
-<p class="wh">Calculator</p>
-<p class="wt">Saving, investment and the current account</p>
-<p class="wd">Shares of GDP. Defaults are round numbers close to the recent US picture.</p>
-<div class="row">
-  <div><label for="siP">Private saving (%)</label><input type="number" id="siP" value="23" step="0.5"></div>
-  <div><label for="siI">Domestic investment (%)</label><input type="number" id="siI" value="21" step="0.5"></div>
-  <div><label for="siG">Government deficit (%)</label><input type="number" id="siG" value="6" step="0.5"></div>
-</div>
-<div class="readouts"><div>Current account<span class="o" id="siCA">–</span></div></div>
-<p class="result-line" id="siTxt"></p>
-</div>
 <p>Notice the link to the government budget: all else equal, a bigger government deficit means a bigger current account deficit. Economists call this the <b>twin deficits</b> idea. It held loosely in the 1980s and 2000s, though private saving and investment often move to offset it.</p>
 
 <h2 id="is-it-bad">Is a trade deficit bad?</h2>
@@ -117,20 +105,6 @@
 </ul>
 <p>Studies of the 2018–19 US tariffs on China, steel and washing machines, by Mary Amiti, Stephen Redding and David Weinstein and by Pablo Fajgelbaum and coauthors, found nearly all of the cost landed on US buyers: import prices before the tariff barely fell. A separate study of the washing machine tariffs, by Aaron Flaaen, Ali Hortaçsu and Felix Tintelnot, found washer prices rose about 12%, and dryers, which weren't even tariffed, rose too as makers took the chance.</p>
 
-<div class="widget" id="tar">
-<p class="wh">Calculator</p>
-<p class="wt">Follow a tariff</p>
-<p class="wd">An imported item, a tariff, and a guess at how the cost is shared.</p>
-<div class="row">
-  <div><label for="tP">Import price before tariff ($)</label><input type="number" id="tP" value="100" step="5"></div>
-  <div><label for="tT">Tariff rate (%)</label><input type="number" id="tT" value="25" step="5"></div>
-  <div><label for="tE">Demand elasticity</label><input type="number" id="tE" value="1.2" step="0.1"><span class="hint">1.2 means a 10% price rise cuts purchases 12%</span></div>
-</div>
-<label for="tS">Share of the tariff borne by US buyers: <span id="tSOut"></span></label>
-<input type="range" id="tS" min="0" max="100" step="5" value="90">
-<div class="readouts"><div>New US price<span class="o" id="tUS">–</span></div><div>Foreign seller gets<span class="o" id="tF">–</span></div><div class="right">Tariff collected<span class="o" id="tR">–</span></div></div>
-<p class="result-line" id="tTxt"></p>
-</div>
 
 <div class="box now">
 <p class="bh">The 2025–26 tariff fight</p>
@@ -214,34 +188,6 @@
   }
   ["rPW", "rPC", "rEW", "rEC"].forEach(function (id) { $(id).addEventListener("input", ric); });
   ric();
-  // Saving-investment
-  function si() {
-    var p = parseFloat($("siP").value) || 0, i = parseFloat($("siI").value) || 0, g = parseFloat($("siG").value) || 0;
-    var ca = p - i - g;
-    $("siCA").textContent = (ca > 0 ? "+" : "") + ca.toFixed(1) + "% of GDP";
-    $("siCA").style.color = ca < 0 ? "var(--seal)" : "var(--note)";
-    $("siTxt").innerHTML = "Households and firms save " + p + "% of GDP but invest " + i + "% at home, leaving " + (p - i).toFixed(1) + "% to lend. The government borrows " + g + "%. " +
-      (ca < 0 ? "The gap of " + Math.abs(ca).toFixed(1) + "% has to be borrowed from abroad: that's the <b>current account deficit</b>, financed by foreigners buying the country's assets." : ca > 0 ? "The country saves more than it invests, lending " + ca.toFixed(1) + "% of GDP abroad: a <b>current account surplus</b>, like Germany, Japan or China." : "Saving exactly matches investment, so the current account balances.");
-  }
-  ["siP", "siI", "siG"].forEach(function (id) { $(id).addEventListener("input", si); });
-  si();
-  // Tariff
-  function tar() {
-    var P = v("tP"), t = (parseFloat($("tT").value) || 0) / 100, e = parseFloat($("tE").value) || 0, phi = +$("tS").value / 100;
-    $("tSOut").textContent = Math.round(phi * 100) + "%";
-    // Split the tariff so US buyers bear exactly phi of it: the seller cuts its price to fob,
-    // the tariff is t × fob, and the US price is fob × (1 + t). Buyer share = (usP − P) ÷ (t × fob) = phi.
-    var fob = P / (1 + (1 - phi) * t); // foreign seller's price before tariff
-    var usP = fob * (1 + t);
-    var rev = fob * t;
-    var dq = -e * (usP / P - 1) * 100;
-    $("tUS").textContent = HEW.usd(usP, 2);
-    $("tF").textContent = HEW.usd(fob, 2);
-    $("tR").textContent = HEW.usd(rev, 2);
-    $("tTxt").innerHTML = "The US price rises " + HEW.pct((usP / P - 1) * 100) + ". The foreign seller cuts its price by " + HEW.usd(P - fob, 2) + " (" + HEW.pct((1 - fob / P) * 100) + "). The government collects " + HEW.usd(rev, 2) + " per item, but buyers purchase about " + HEW.pct(Math.abs(dq)) + " fewer, so some trades that would have benefited both sides simply don't happen: the <span class=\"g\" data-g=\"deadweight-loss\">deadweight loss</span>.";
-  }
-  ["tP", "tT", "tE", "tS"].forEach(function (id) { $(id).addEventListener("input", tar); });
-  tar();
 })();
 </script>
 </body>

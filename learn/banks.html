@@ -72,7 +72,6 @@
 </script>
 </div>
 
-<div class="film" data-film="loan-money"></div>
 
 <div class="box myth">
 <p class="bh">Myth vs fact</p>
@@ -232,17 +231,6 @@
 </ol>
 <p>Monetary policy works through these limits: by changing interest rates, the Fed changes how profitable lending is and how many people want to borrow.</p>
 
-<div class="widget" id="lev">
-<p class="wh">Calculator</p>
-<p class="wt">Leverage: why thin capital is dangerous</p>
-<p class="wd">A bank owns $100 billion of assets. Choose how much is funded by its own capital, then see what a loss does.</p>
-<label for="levC">Capital (equity): <span id="levCO"></span></label>
-<input type="range" id="levC" min="2" max="25" step="1" value="10">
-<label for="levL">Losses on its loans and securities: <span id="levLO"></span></label>
-<input type="range" id="levL" min="0" max="20" step="0.5" value="3">
-<div class="readouts"><div>Leverage<span class="o" id="levX">–</span></div><div>Capital left<span class="o" id="levK">–</span></div><div class="right">Return on equity if assets earn 1%<span class="o" id="levR">–</span></div></div>
-<p class="result-line" id="levTxt"></p>
-</div>
 
 <h2 id="bank-runs">Bank runs</h2>
 <p>Maturity transformation is useful, but it hides a fragility. A bank can be perfectly <span class="g" data-g="solvency">solvent</span> (its assets are worth more than its debts) and still fail if too many depositors want their money at once, because its loans can't be turned into cash quickly without selling them at a loss. That's a lack of <span class="g" data-g="liquidity">liquidity</span>.</p>
@@ -319,25 +307,9 @@
 <script src="../assets/glossary.js"></script>
 <script src="../assets/sections.js"></script>
 <script src="../assets/site.js"></script>
-<script src="../assets/films.js"></script>
-<script src="../assets/film.js"></script>
 <script>
 (function () {
   function $(id) { return document.getElementById(id); }
-  function lev() {
-    var c = +$("levC").value, l = +$("levL").value;
-    $("levCO").textContent = "$" + c + "B (" + c + "% of assets)";
-    $("levLO").textContent = l + "% ($" + l + "B)";
-    $("levX").textContent = (100 / c).toFixed(1) + " to 1";
-    var k = c - l;
-    $("levK").textContent = k > 0 ? "$" + k.toFixed(1) + "B" : "None";
-    $("levK").style.color = k > 0 ? "" : "var(--seal)";
-    $("levR").textContent = (1 / c * 100).toFixed(0) + "%";
-    $("levTxt").innerHTML = k > 0 ?
-      "A " + l + "% loss on assets cuts the owners' stake by <b>" + (l / c * 100).toFixed(0) + "%</b>. Leverage magnifies: the same 1% return on assets gives a " + (100 / c).toFixed(0) + "% return on equity, which is why banks like thin capital and regulators don't." :
-      "The bank is <b>insolvent</b>: losses have used up all its capital, so its assets no longer cover what it owes depositors and lenders. Lehman Brothers was leveraged about 30 to 1 in 2007, so a loss of just over 3% was enough.";
-  }
-  ["levC", "levL"].forEach(function (id) { $(id).addEventListener("input", lev); }); lev();
   function svb() {
     var r = +$("svR").value, w = +$("svW").value;
     $("svRO").textContent = r === 0 ? "none" : "+" + r.toFixed(2) + " points";

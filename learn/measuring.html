@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Measuring the economy: GDP, inflation and jobs · How the US Economy Works</title>
-<meta name="description" content="What GDP, CPI and the unemployment rate actually count, how they're collected, real vs nominal, PPP, and what the numbers miss. Includes a GDP sorting game and a real-growth calculator.">
+<meta name="description" content="What GDP, CPI and the unemployment rate actually count, how they're collected, real vs nominal, PPP, and what the numbers miss. Includes a GDP sorting game.">
 <meta property="og:title" content="Measuring the economy">
 <meta property="og:description" content="GDP, inflation and unemployment: what the headline numbers count and what they miss.">
 <meta property="og:site_name" content="How the US Economy Works">
@@ -88,17 +88,6 @@
 
 <h2 id="real-nominal">Real vs nominal: stripping out inflation</h2>
 <p>If GDP rises 6% in a year but prices rise 4%, the economy didn't produce 6% more; most of the rise is just higher prices. <span class="g" data-g="nominal">Nominal</span> GDP uses each year's actual prices. <span class="g" data-g="real">Real</span> GDP uses constant prices, so it measures changes in the actual quantity of stuff produced. When the news says "GDP grew 4.3%," it means real GDP, at an <em>annualized</em> rate: the quarter's growth compounded as if it continued for a whole year.</p>
-<div class="widget" id="rn">
-<p class="wp wh">Calculator</p>
-<p class="wt">Real growth from nominal numbers</p>
-<div class="row">
-  <div><label for="rnA">Nominal GDP last year ($T)</label><input type="number" id="rnA" value="30.0" step="0.1"></div>
-  <div><label for="rnB">Nominal GDP this year ($T)</label><input type="number" id="rnB" value="31.5" step="0.1"></div>
-  <div><label for="rnP">Price level change (%)</label><input type="number" id="rnP" value="2.7" step="0.1"></div>
-</div>
-<div class="readouts"><div>Nominal growth<span class="o" id="rnN">–</span></div><div class="right">Real growth<span class="o" id="rnR">–</span></div></div>
-<p class="note">Real growth ≈ (1 + nominal growth) ÷ (1 + inflation) − 1. The price index for all of GDP is called the <span class="g" data-g="gdp-deflator">GDP deflator</span>.</p>
-</div>
 <div class="box now">
 <p class="bh">Latest reading</p>
 <p>Real GDP grew at a 4.3% annual rate in July–September 2026, according to the BEA's second estimate on November 25, revised up from 3.4% in the first estimate a month earlier, mainly because investment and consumer spending were stronger than first thought. First estimates are revised twice in the following two months and again in annual updates. This one moved almost a full percentage point in a month, a reminder of how provisional the first headline is.</p>
@@ -265,15 +254,6 @@
       });
     });
   });
-  // Real vs nominal
-  function rn() {
-    var a = parseFloat($("rnA").value) || 0, b = parseFloat($("rnB").value) || 0, p = (parseFloat($("rnP").value) || 0) / 100;
-    if (a <= 0 || p <= -1) { $("rnN").textContent = "–"; $("rnR").textContent = "–"; return; }
-    var n = b / a - 1, r = (1 + n) / (1 + p) - 1;
-    $("rnN").textContent = HEW.pct(n * 100);
-    $("rnR").textContent = HEW.pct(r * 100);
-  }
-  ["rnA", "rnB", "rnP"].forEach(function (id) { $(id).addEventListener("input", rn); }); rn();
   // CPI basket
   HEWChart.bars($("chCPI"), {
     aria: "Bar chart of CPI basket weights",

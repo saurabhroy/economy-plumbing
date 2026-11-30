@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Stocks and the stock market · How the US Economy Works</title>
-<meta name="description" content="What a share is, how stock prices are set in an order book, how to value a company, why interest rates move stock prices, bubbles and crashes, and why most investors now buy index funds. With an order book, a valuation model and a fee calculator.">
+<meta name="description" content="What a share is, how stock prices are set in an order book, how to value a company, why interest rates move stock prices, bubbles and crashes, and why most investors now buy index funds. With an order book and a valuation model.">
 <meta property="og:title" content="Stocks and the stock market">
 <meta property="og:description" content="What a share is, how prices are set, how to value a company, and why most investors buy the whole market.">
 <meta property="og:site_name" content="How the US Economy Works">
@@ -69,7 +69,6 @@
 </div>
 <p>By the mid-2020s close to half of US stock trading happened off the main exchanges, through wholesalers that execute retail orders and through private "dark pools," and high-frequency trading firms act as market makers, trading in microseconds. The result is that spreads for big stocks are a penny or two, far cheaper than a generation ago.</p>
 
-<div class="film" data-film="stock-trade"></div>
 
 <div class="anat" data-title="Who handles a stock trade" data-dek="From your phone to the vault where the shares are recorded.">
 <script type="application/json">
@@ -253,17 +252,6 @@
 <h2 id="index-funds">Why most people buy the whole market</h2>
 <p>In 1976 John Bogle's Vanguard launched the first index mutual fund for ordinary investors, mocked at the time as "Bogle's folly." The idea: instead of paying professionals to pick winners, simply buy every stock in the index at very low cost. Decades of evidence vindicated it. S&amp;P's SPIVA scorecards consistently find that around 90% of actively managed US large-company funds trail the S&amp;P 500 over 15 years, after fees. At the end of 2023, passive funds overtook active ones in US fund assets for the first time.</p>
 <p>Why is beating the market so hard? The <span class="g" data-g="efficient-market">efficient market hypothesis</span>, developed by Eugene Fama, holds that prices already reflect available information, so there's no easy edge. Markets aren't perfectly efficient (Fama shared the 2013 Nobel with Robert Shiller, who documented bubbles), but they're efficient enough that, after fees, most stock pickers lose to the index. And fees compound just like returns:</p>
-<div class="widget" id="fee">
-<p class="wh">Calculator</p>
-<p class="wt">What fees cost over a lifetime</p>
-<div class="row">
-  <div><label for="feA">Invest each month ($)</label><input type="number" id="feA" value="500" step="50"></div>
-  <div><label for="feR">Return before fees (%)</label><input type="number" id="feR" value="7" step="0.5"></div>
-  <div><label for="feY">Years</label><input type="number" id="feY" value="35" step="1"></div>
-</div>
-<div class="readouts"><div>Index fund (0.05% fee)<span class="o" id="feL">–</span></div><div class="right">Active fund (1.0% fee)<span class="o" id="feH">–</span></div></div>
-<p class="result-line" id="feTxt"></p>
-</div>
 
 <h2 id="bubbles">Bubbles and crashes</h2>
 <p>Sometimes prices detach from any reasonable valuation, because people buy expecting prices to keep rising. Historian Charles Kindleberger described the pattern: a new technology or opportunity, easy credit, rising prices that attract newcomers, euphoria ("this time is different"), then a shock and a rush for the exits.</p>
@@ -314,8 +302,6 @@
 <script src="../assets/glossary.js"></script>
 <script src="../assets/sections.js"></script>
 <script src="../assets/site.js"></script>
-<script src="../assets/films.js"></script>
-<script src="../assets/film.js"></script>
 <script>
 (function () {
   "use strict";
@@ -363,16 +349,6 @@
     $("vlTxt").innerHTML = "At a " + (r * 100).toFixed(2) + "% required return and " + (g * 100).toFixed(2) + "% growth, each share is worth about <b>" + HEW.usd(v, 2) + "</b>. If interest rates rose and investors demanded one point more, the value would drop to " + HEW.usd(v2, 2) + ", a fall of " + ((1 - v2 / v) * 100).toFixed(0) + "%.";
   }
   ["vlG", "vlR"].forEach(function (id) { $(id).addEventListener("input", val); }); val();
-  // Fees
-  function fv(m, r, y) { var mr = r / 12, b = 0; for (var i = 0; i < y * 12; i++) b = b * (1 + mr) + m; return b; }
-  function fee() {
-    var m = Math.max(0, parseFloat($("feA").value) || 0), r = Math.max(-20, Math.min(30, parseFloat($("feR").value) || 0)) / 100, y = Math.max(1, Math.min(60, parseInt($("feY").value, 10) || 1));
-    var lo = fv(m, r - 0.0005, y), hi = fv(m, r - 0.01, y);
-    if (lo <= 0) { $("feL").textContent = HEW.usd(0); $("feH").textContent = HEW.usd(0); $("feTxt").textContent = "Enter a monthly amount to compare."; return; }
-    $("feL").textContent = HEW.usd(lo); $("feH").textContent = HEW.usd(hi);
-    $("feTxt").innerHTML = "A one-point difference in fees costs <b>" + HEW.usd(lo - hi) + "</b> over " + y + " years, " + ((1 - hi / lo) * 100).toFixed(0) + "% of what you'd have had. You contributed " + HEW.usd(m * 12 * y) + " either way.";
-  }
-  ["feA", "feR", "feY"].forEach(function (id) { $(id).addEventListener("input", fee); }); fee();
 })();
 </script>
 </body>

@@ -43,8 +43,7 @@
     { id: "glossary", t: "Glossary", d: "Over 300 economic terms in plain English.", k: "definitions terms a-z" },
     { id: "timeline", t: "Timeline of economic history", d: "From the first coins to the 2026 yen interventions.", k: "history dates events" },
     { id: "myths", t: "Economic myths, corrected", d: "Common misunderstandings about money, debt, trade and the Fed.", k: "misconceptions myths facts" },
-    { id: "sources", t: "Sources and further reading", d: "The data, books and papers this guide is built on.", k: "books reading data references bibliography" },
-    { id: "about", t: "About this guide", d: "Who makes it, what might shape it, how it's built, and how to report a mistake.", k: "about author who made fogpier contact email corrections errors bias ai claude" }
+    { id: "sources", t: "Sources and further reading", d: "The data, books and papers this guide is built on.", k: "books reading data references bibliography" }
   ];
   var UPDATED = "November 28, 2026";
 
@@ -271,7 +270,7 @@
       cols += "</div>";
     });
     cols += "<div><h2>Reference</h2><ul>" + REFS.map(function (r) { return '<li><a href="' + refUrl(r.id) + '">' + esc(r.t) + "</a></li>"; }).join("") + '<li><a href="' + ROOT + 'index.html">The money map</a></li></ul></div>';
-    f.innerHTML = '<div class="in">' + cols + '</div><p class="fine">How the US Economy Works is a free, independent explainer, a hobby project by Fogpier (<a href="' + refUrl("about") + '">about</a>). Spotted a mistake? <a href="mailto:economy@fogpier.com">economy@fogpier.com</a>. Figures are the latest available as of ' + UPDATED + '; each chapter names its sources. Banks A, B and C and Corps A, B and C are illustrations, not real institutions. Nothing here is financial advice.</p>';
+    f.innerHTML = '<div class="in">' + cols + '</div>';
   }
 
   // ---------- Chapter scaffolding: TOC, prev/next, progress ----------

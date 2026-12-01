@@ -1,6 +1,6 @@
 /* How the US Economy Works: shared site script.
    One registry of chapters drives the menu, search, home page cards, and prev/next links.
-   Also: theme toggle, glossary pop-ups, quizzes, balance-sheet steppers, reading progress. */
+   Also: glossary pop-ups, quizzes, balance-sheet steppers, reading progress. */
 (function () {
   "use strict";
 
@@ -85,33 +85,16 @@
     close: '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
   };
 
-  // ---------- Theme ----------
-  function effectiveTheme() {
-    var t = document.documentElement.getAttribute("data-theme");
-    if (t) return t;
-    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  }
-  function setTheme(t) {
-    document.documentElement.setAttribute("data-theme", t);
-    try { localStorage.setItem("hew-theme", t); } catch (e) {}
-    var b = document.getElementById("themeBtn");
-    if (b) { b.innerHTML = t === "dark" ? IC.sun : IC.moon; b.setAttribute("aria-label", t === "dark" ? "Switch to light mode" : "Switch to dark mode"); }
-    document.dispatchEvent(new CustomEvent("hew:theme"));
-  }
-
   // ---------- Top bar, drawer, search ----------
   function buildTopbar() {
     var tb = document.querySelector(".topbar");
     if (!tb) return;
-    var dark = effectiveTheme() === "dark";
     tb.innerHTML =
       '<div class="topbar-in">' +
       '<a class="brand" href="' + ROOT + 'index.html">' + IC.logo + '<span class="brand-name">How the US <span class="nw">Economy Works</span></span></a>' +
       '<button type="button" class="tb-btn" id="menuBtn" aria-label="Chapters" aria-haspopup="dialog" aria-expanded="false">' + IC.menu + '<span class="lbl">Chapters</span></button>' +
       '<button type="button" class="tb-btn" id="searchBtn" aria-label="Search" aria-haspopup="dialog">' + IC.search + '<span class="lbl">Search</span> <kbd>/</kbd></button>' +
-      '<button type="button" class="tb-btn icon" id="themeBtn" aria-label="' + (dark ? "Switch to light mode" : "Switch to dark mode") + '">' + (dark ? IC.sun : IC.moon) + '</button>' +
       '</div><div class="progressbar" id="progressbar"></div>';
-    document.getElementById("themeBtn").addEventListener("click", function () { setTheme(effectiveTheme() === "dark" ? "light" : "dark"); });
     document.getElementById("menuBtn").addEventListener("click", openDrawer);
     document.getElementById("searchBtn").addEventListener("click", openSearch);
   }

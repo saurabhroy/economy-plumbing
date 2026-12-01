@@ -1,5 +1,5 @@
 /* Instrument plumbing maps: one FlowMap per instrument, drawn into any element with data-imap="<id>".
-   Green arrows carry cash, gold arrows carry securities or collateral, dashed arrows are contracts or
+   Blue arrows carry cash, gold arrows carry securities or collateral, dashed arrows are contracts or
    instructions. Used by plumbing-maps.html and by chapters that embed a map (for example the
    cross-currency basis swaps chapter). Requires flowmap.js. */
 (function () {
@@ -12,7 +12,7 @@
   }
   var BASE = {
     width: 1180, minWidth: 820, headingTag: "p", storyLabel: "Step through it",
-    legendLead: "<b>How to read it:</b> green arrows carry cash and gold arrows carry securities or collateral. Each points to whoever receives it. A two-headed arrow goes out on the first leg and comes back on the last. Tap any box or arrow for the details, or step through the trade.",
+    legendLead: "<b>How to read it:</b> blue arrows carry cash and gold arrows carry securities or collateral. Each points to whoever receives it. A two-headed arrow goes out on the first leg and comes back on the last. Tap any box or arrow for the details, or step through the trade.",
     legendText: {
       money: "Cash moving: the arrow points to whoever receives it",
       sec: "Securities or collateral moving",

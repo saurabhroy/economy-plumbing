@@ -15,7 +15,6 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/site.css">
-<script>try{var t=localStorage.getItem("hew-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <style>
 .cm-read{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin:18px 0 6px;font-family:var(--sans)}
 .cm-read div{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:14px 16px}
@@ -56,7 +55,7 @@
     <div><span class="n">Columns 1 to 4</span><b>Left to right: savers to borrowers</b><p>Money starts with savers (1), passes through middlemen such as banks and funds (2), buys something in a market (3) and ends up with whoever uses it (4).</p></div>
     <div><span class="n">Top row</span><b>Rules and safety nets</b><p>The Fed, the FDIC, regulators and Congress don't do most of the lending. They set the price of money, insure deposits and write the rules.</p></div>
     <div><span class="n">Bottom row</span><b>The plumbing</b><p>Dealers, exchanges, clearinghouses, payment systems and custodians carry out almost every arrow above, so they're shown once, underneath.</p></div>
-    <div><span class="n">Arrows</span><b>Always the way money moves</b><p>Green is money, blue is money crossing borders, dotted purple is protection (who covers whose losses), dashed gray is rules with no money moving.</p></div>
+    <div><span class="n">Arrows</span><b>Always the way money moves</b><p>Blue is money, teal is money crossing borders, dotted purple is protection (who covers whose losses), dashed gray is rules with no money moving.</p></div>
   </div>
 </div>
 
@@ -377,7 +376,7 @@
       more: "clearing", html: "<p>A clearinghouse becomes the buyer to every seller and the seller to every buyer, and collects collateral (margin) from both sides every day. After 2008, rules pushed most standard derivatives into clearinghouses. An SEC rule requires most Treasury trades to be centrally cleared starting at the end of 2026, and Treasury repo from mid-2027.</p>" },
     pay: { kind: "Plumbing", what: "The networks that actually move money between bank accounts.",
       who: [["central", "Fedwire Funds", "the Fed's system for large, final, same-second payments between banks"], ["network", "ACH", "batch payments: paychecks, bills (run by the Fed and The Clearing House)"], ["clock", "FedNow and RTP", "instant payments, any time"], ["card", "Card networks", "Visa and Mastercard; they route payments, banks lend the money"]],
-      more: "banks", html: "<p>Every green arrow on this map ends up as a payment between banks, settled by moving reserves between their accounts at the Fed. CHIPS, run by the big banks, handles most large international dollar payments.</p>" },
+      more: "banks", html: "<p>Every blue arrow on this map ends up as a payment between banks, settled by moving reserves between their accounts at the Fed. CHIPS, run by the big banks, handles most large international dollar payments.</p>" },
     fxm: { kind: "Plumbing (global)", what: "Not one place: a network of dealer banks, electronic platforms and a settlement bank.",
       who: [["bank", "Dealer banks", "quote prices to clients and each other"], ["screen", "Platforms", "EBS, Refinitiv (LSEG), 360T"], ["vault", "CLS Bank", "settles both sides of a trade at once"]],
       more: "currency-markets#who-runs-it", moreText: "Who runs the currency market", html: "<p>About $9.5 trillion of currencies are swapped every day (BIS, April 2025). Foreign savers buying Treasuries, US companies paying foreign suppliers, and central banks intervening all pass through it.</p>" },

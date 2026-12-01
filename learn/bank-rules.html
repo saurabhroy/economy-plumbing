@@ -102,6 +102,37 @@
 <p>The US G-SIB framework calculates two scores. Method 1 includes substitutability and cross-jurisdictional activity. Method 2 replaces substitutability with short-term wholesale funding and uses US calibrations. Both use multiple indicators. The holding-company risk-based surcharge generally reflects the higher resulting surcharge. The revised eSLR buffer uses Method 1 specifically. Measurement dates and averaging vary across indicators and jurisdictions. Even when published ratios look comfortable, a dealer can hit internal return, inventory, liquidity or counterparty limits. <a href="https://www.federalreserve.gov/frrs/regulations/appendix-to-subpart-h-calibrating-the-gsib-surcharge.htm">Federal Reserve G-SIB framework</a>. <a href="https://www.bis.org/basel_framework/">Basel Framework</a>.</p>
 <p>The ability to monetize Treasuries depends on the venue, funding access and time available. Reserves already settle payments at par. Any policy that tries to make Treasuries and contingent funding closer substitutes for reserves has to account for eligible collateral, prepositioning, haircuts and the ability to act during stress. <a href="backstops.html#dw">Discount window mechanics</a>. <a href="../plumbing-maps.html#fed-funds">Who can use which cash outlet</a>.</p>
 
+<h2 id="deep-dive" class="dd-head">Deep dive: how the rules bind, trade by trade</h2>
+<p class="lead-in">A big bank faces several limits at once: risk-based capital, the leverage ratio, the G-SIB surcharge, and liquidity rules for the end of the day and the middle of it. Whichever is tightest for a given trade decides whether the trade happens. This section works out what each rule costs a dealer that holds Treasuries, and why the timing of the measurement matters as much as the level.</p>
+
+<h3 id="dd-slr-math">What the leverage ratio costs a Treasury position</h3>
+<p>The supplementary leverage ratio divides a bank's Tier 1 capital by its total leverage exposure, which counts almost every asset at full size, however safe. A Treasury or a reverse repo needs the same capital as a corporate loan of the same size. For low-risk, low-margin business, that makes the leverage ratio the rule that bites.</p>
+<div class="box example">
+  <p class="bh">Worked example: $10 billion of Treasuries financed in repo</p>
+  <p>A dealer bank holds $10 billion of Treasuries, financed in repo. Its leverage exposure rises by $10 billion.</p>
+  <p><b>Old rule:</b> if the binding requirement is 5% (3% plus the 2% buffer that applied to US G-SIB holding companies until 2026), it needs $500 million more Tier 1 capital. If shareholders expect 12% a year on that capital, the position must earn $60 million a year: <b>0.60 percentage points</b> on $10 billion before it's worth doing.</p>
+  <p><b>Recalibrated rule:</b> since April 1, 2026 the buffer is half the bank's Method 1 G-SIB surcharge. For a bank with a 1.5-point Method 1 surcharge, the requirement falls to 3.75%: $375 million of capital and a hurdle of about <b>0.45 percentage points</b>.</p>
+  <p>Treasury market-making and repo intermediation usually earn far less than that, which is why dealers keep them small at the margin and why negative swap spreads persisted for years.</p>
+</div>
+<p>Easing the leverage ratio helps only where it's the binding constraint. For many of the largest banks, risk-based capital, including the G-SIB surcharge, binds first across the whole firm. Treasuries carry a zero risk weight, but the repo financing and derivatives that come with intermediating them use risk-based capital too. That's why relief aimed only at the leverage ratio was expected to have a modest effect on dealer capacity, and why regulators have looked at the surcharge and liquidity rules as well.</p>
+
+<h3 id="dd-window">Window dressing on a reporting date</h3>
+<p>Rules measured on a single day invite banks to look small on that day. US banks report their leverage exposure as an average over the quarter, which limits the effect. Many foreign banks have been measured at quarter-end, and several G-SIB surcharge indicators are measured at year-end. So on those dates the banks that intermediate repo shrink:</p>
+<ol>
+  <li><b>Days before the date,</b> dealers let term repo mature and stop rolling some overnight trades.</li>
+  <li><b>They swap un-nettable funding for nettable funding.</b> Triparty borrowing from money funds can't be netted against reverse repos with other clients, so dealers move what they can into centrally cleared trades.</li>
+  <li><b>On the day,</b> money funds can't find dealers to lend to, so they lend to the Fed at the reverse repo floor.</li>
+  <li><b>At the same time,</b> borrowers who still need cash bid repo rates up, sometimes above the top of the Fed's range. On December 31, 2025, dealers borrowed a record $74.6 billion from the Fed's standing repo.</li>
+</ol>
+<p>Regulators have moved toward averaging to reduce these swings, but year-end remains the hardest date in money markets.</p>
+
+<h3 id="dd-gsib">The G-SIB surcharge in brief</h3>
+<p>The largest banks hold extra common equity based on how systemic they are. US rules compute it two ways and use the higher. <b>Method 1</b>, the international Basel method, scores size, interconnectedness, substitutability, complexity and cross-border activity. <b>Method 2</b>, used only in the US, replaces substitutability with reliance on short-term wholesale funding, such as repo, and usually produces a higher surcharge. Surcharges rise in steps of 0.5 percentage points, and the highest US surcharge, JPMorgan’s, has been 4.5 points in recent years. Repo borrowing raises both a bank's size score and, under Method 2, its wholesale funding score. That's why big US banks pull back from repo as year-end approaches.</p>
+
+<h3 id="dd-liquidity">Why liquidity rules create demand for reserves</h3>
+<p>The liquidity coverage ratio requires a large bank to hold high-quality liquid assets at least equal to its expected cash outflows over a 30-day stress. Reserves and Treasuries both count in full. On paper they're interchangeable. In practice banks prefer reserves for the first days of a stress and for payments during the day, because Treasuries have to be sold or financed first, and that takes a functioning repo market. Asked in Fed surveys, banks name a lowest comfortable level of reserves well above anything they need to settle payments. Add up those preferences across banks and you get much of the demand that decides what "ample" reserves means, a theme picked up in the <a href="money-markets.html#dd-intraday">money markets deep dive</a>.</p>
+<p class="see-map">See it on the map: <a href="../plumbing-maps.html#fed-funds">how banks top up reserves from the Home Loan Banks</a> and <a href="../plumbing-maps.html#clearing">how netting works in sponsored repo</a>.</p>
+
 <div class="box key">
 <p class="bh">Key takeaways</p>
 <ul>
@@ -119,7 +150,6 @@
   <li>Federal Reserve, OCC and FDIC, <a href="https://occ.treas.gov/news-issuances/bulletins/2025/bulletin-2025-41.html">final rule modifying the enhanced supplementary leverage ratio</a> (2025, effective April 1, 2026).</li>
   <li>Federal Reserve, <a href="https://www.federalreserve.gov/data/sfos/March-2026-Senior-Financial-Officer-Survey-Results.htm">Senior Financial Officer Survey</a> (March 2026), on banks' reserve demand and views of standing repo.</li>
   <li>Basel Committee on Banking Supervision, the Basel III leverage ratio and liquidity coverage ratio standards.</li>
-  <li>Conks, <a href="https://www.conks.plumbing/p/infographic-how-dealers-survive-under">How Dealers Survive Under Basel III</a> (2024), <a href="https://www.conks.plumbing/p/infographics-bank-window-dressing">Bank Window Dressing</a> (2024), <a href="https://www.conks.plumbing/p/the-feds-relief-valve-part-i">The Fed's Relief Valve</a> (2025), <a href="https://www.conks.plumbing/p/infographics-the-g-sib-surcharge">The G-SIB Surcharge</a> (2026) and <a href="https://www.conks.plumbing/p/infographics-modern-bank-regulatory">Modern Bank Regulatory Arbitrage</a> (2026).</li>
   <li>Darrell Duffie, "Still the World's Safe Haven? Redesigning the U.S. Treasury Market After the COVID-19 Crisis," Hutchins Center working paper (2020).</li>
 </ul>
 </div>

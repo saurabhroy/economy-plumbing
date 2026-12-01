@@ -103,6 +103,44 @@
 <p>The reverse repo is money funds lending to the Fed. When the balance falls, they're lending that cash to someone else instead, usually by buying Treasury bills or lending in private repo. It doesn't create money; it shows where existing cash is going.</p>
 </div>
 
+<h2 id="deep-dive" class="dd-head">Deep dive: inside the Fed's facilities</h2>
+<p class="lead-in">The Fed's floor and ceiling look simple on a chart: two lines with the market in between. In practice each one is an operation with a time window, a list of eligible firms and a settlement route. Those details explain why the floor usually holds and the ceiling sometimes hasn't. This section takes them apart, starting with the day the system failed.</p>
+
+<h3 id="dd-2019">Anatomy of September 17, 2019</h3>
+<p>Reserves had been falling for two years as the Fed shrank its balance sheet. No single event that week was unusual. Together they were too much:</p>
+<ul>
+  <li><b>Corporate taxes were due on September 16.</b> Payments moved deposits, and the reserves behind them, into the Treasury's account at the Fed.</li>
+  <li><b>New Treasury notes settled the same day.</b> Buyers paid with reserves, which also went into the Treasury's account.</li>
+  <li><b>The Treasury's cash balance had been rebuilt</b> after a debt-limit standoff ended in August, draining reserves in the weeks before.</li>
+  <li><b>The big banks with spare reserves held back.</b> They needed reserves to meet their own intraday and liquidity requirements and wouldn't lend them even at high rates.</li>
+</ul>
+<p>Overnight repo traded as high as 10% that morning, and SOFR printed at 5.25%, with the Fed's target range at 2.00–2.25%. The fed funds rate rose above the range. The Fed ran its first repo operation in a decade, offering up to $75 billion a day, then added term operations and began buying Treasury bills in October to rebuild reserves. Its conclusion: the level of reserves at which money markets stop working smoothly is higher than it had thought, and it's hard to see in advance.</p>
+
+<h3 id="dd-rrp">How the floor actually works</h3>
+<p>The overnight reverse repo facility is an operation, not a posted rate anyone can get. Every business day from 12:45 to 1:15 p.m., eligible firms submit offers to lend cash to the Fed. They're money funds, banks, primary dealers and government-sponsored enterprises, each up to $160 billion a day. The Fed accepts them at its offering rate. Settlement runs on BNY's triparty platform: the fund's cash goes to the Fed, and the Fed allocates Treasuries from its own portfolio to the fund's collateral account. The trade unwinds the next day.</p>
+<p>Because the floor is open only to eligible firms, rates can trade below it. Lenders without access sometimes accept less than the ON RRP rate from dealers that do have access. From 2021 to 2023, when the facility held $1 trillion to more than $2 trillion, some triparty and bill rates sat a basis point or two below the floor for that reason.</p>
+<p class="see-map">See it on the map: <a href="../plumbing-maps.html#fed-repo">the floor, the ceiling and the discount window</a>.</p>
+
+<h3 id="dd-srp">How a standing repo operation works, and why it's little used</h3>
+<p>Standing repo runs as two short daily auctions, one in the morning and one in the afternoon, on the New York Fed's trading platform. Primary dealers and approved banks submit "propositions": an amount, a rate at or above the minimum bid rate (the top of the Fed's range), and a collateral type, Treasuries, agency debt or agency mortgage bonds. Accepted trades settle through BNY, the cash credited to the borrower's account and the collateral pledged to the Fed overnight.</p>
+<p>Dealers have avoided it for reasons that a rate chart doesn't show:</p>
+<ul>
+  <li><b>Timing.</b> Most repo trades before 9 a.m. A dealer that lends cash to clients at 4.05% at 8 a.m. needs the money then, not in the afternoon. Until the morning operation was added in 2025, the Fed's cash came hours too late.</li>
+  <li><b>Spreads, not levels.</b> A dealer cares about the gap between what it borrows at and what it lends at. Borrowing from the Fed at 4.00% is worth doing only if it can lend on at more, after balance-sheet costs.</li>
+  <li><b>No netting.</b> A trade with the Fed sits on the dealer's balance sheet at full size and uses up leverage capacity. A cleared private repo can be netted.</li>
+  <li><b>Stigma.</b> Borrowing from the Fed can be read as a sign of trouble, though less so now that dealers use it routinely at year-ends.</li>
+</ul>
+
+<h3 id="dd-buybacks">How Treasury cash moves reserves</h3>
+<p>The Treasury General Account and bank reserves are both liabilities of the Fed, so every payment between the government and the private sector shifts money from one to the other. Taxes and auction settlements move money into the TGA and out of reserves. Spending moves it back. That's why the TGA appears in every money market forecast.</p>
+<p>Buybacks add a third flow. The Treasury runs two kinds. <b>Liquidity-support</b> buybacks give holders of older, less-traded bonds a regular place to sell them, freeing dealer balance sheet. <b>Cash-management</b> buybacks, timed around big tax receipts, let the Treasury buy back securities instead of leaving cash idle and then issuing more bills later. In each operation dealers submit offers through the Fed's trading platform, the Treasury buys the cheapest offers up to a cap, pays from the TGA and retires the bonds. Because the purchases are financed with new bills or notes, total debt barely changes, but the mix shifts toward securities that are easier to trade.</p>
+<div class="box example">
+  <p class="bh">Worked example: a tax day in reserves</p>
+  <p>On a corporate tax date, firms pay $90 billion. The TGA rises by $90 billion, and bank reserves fall by $90 billion the same day.</p>
+  <p>If $30 billion of new bills also settles, bought by money funds with cash they had lent to the Fed at ON RRP, the TGA rises another $30 billion, but reserves don't fall: the funds' cash was already sitting at the Fed. If the funds had paid from bank deposits instead, reserves would have fallen by $120 billion in total.</p>
+</div>
+<p class="see-map">See it on the map: <a href="../plumbing-maps.html#tga">taxes, spending, bills and buybacks</a>.</p>
+
 <div class="box key">
 <p class="bh">Key takeaways</p>
 <ul>
@@ -120,7 +158,6 @@
   <li>Federal Reserve Bank of New York, <a href="https://www.newyorkfed.org/markets/desk-operations/repo">repo</a> and <a href="https://www.newyorkfed.org/markets/desk-operations/reverse-repo">reverse repo</a> operations; <a href="https://tellerwindow.newyorkfed.org/?p=4833">surveys on standing repo use</a> (May 2026).</li>
   <li>Federal Reserve Bank of New York, <a href="https://newyorkfed.org/newsevents/speeches/2026/ost261105">speech on central clearing of standing repo and Treasury cash in repo</a> (November 5, 2026).</li>
   <li>US Treasury, <a href="https://home.treasury.gov/policy-issues/financing-the-government/quarterly-refunding">quarterly refunding documents</a> and <a href="https://www.treasurydirect.gov/help-center/faqs/buyback-faqs">buyback FAQs</a>.</li>
-  <li>Conks, <a href="https://www.conks.plumbing/p/the-feds-repo-defensive-part-one">The Fed's Repo Defensive</a> (2024), <a href="https://www.conks.plumbing/p/infographics-the-tga-drawdown">The TGA Drawdown</a> (2025), <a href="https://www.conks.plumbing/p/infographics-treasury-buybacks">Treasury Buybacks</a> (2026) and <a href="https://www.conks.plumbing/p/infographics-tga-repos">TGA Repos</a> (2026).</li>
   <li>Walter Bagehot, <i>Lombard Street</i> (1873), the classic case for lending freely in a panic.</li>
 </ul>
 </div>

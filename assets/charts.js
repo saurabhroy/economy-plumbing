@@ -1,5 +1,5 @@
 /* Tiny SVG chart helpers: line charts with a hover crosshair, ranked horizontal bars.
-   Colours come from CSS tokens (--s1, --s2, --s3, --note...), so charts follow light/dark mode. */
+   Colours come from CSS tokens (--s1, --s2, --s3, --note...), so charts match the site theme. */
 (function () {
   "use strict";
   var NS = "http://www.w3.org/2000/svg";

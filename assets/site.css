@@ -379,6 +379,25 @@ img,svg{max-width:100%}
   .instrument-index{position:sticky;top:76px;max-height:calc(100vh - 96px);overflow:auto;padding:.5rem .25rem}
 }
 .instrument-maps section{margin-block:2.5rem}
+.im-text .prose{max-width:760px;margin:0 auto}
+.im-sec{margin:3.2rem 0 1rem}
+.im-sec h2{scroll-margin-top:80px}
+.imap{margin:.6rem 0 0}
+.imap.fm{padding:0}
+.im-note{font-size:16.5px;line-height:1.55;color:var(--ink2);margin-top:1rem}
+.im-words{margin:.6rem 0 0;font:15px/1.5 var(--sans)}
+.im-words summary{cursor:pointer;color:var(--note);font-weight:600}
+.im-words .instrument-map{margin-top:.6rem}
+.im-links{font:15px/1.5 var(--sans);margin-top:.8rem}
+.im-links span{color:var(--ink2);font-weight:600}
+.im-links .sep{font-weight:400;margin:0 .35em}
+.im-index ol{columns:2;column-gap:2rem;font:15.5px/1.45 var(--sans);padding-left:1.3rem;margin:1rem 0 0}
+.im-index li{break-inside:avoid;margin:0 0 .35rem}
+@media (max-width:640px){.im-index ol{columns:1}}
+.dd-head{border-top:2px solid var(--note);padding-top:1.2rem;margin-top:2.6rem}
+.dd-kicker{display:block;font:700 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--note);margin-bottom:.45rem}
+.see-map{font:15px/1.45 var(--sans);background:var(--note-soft);border-radius:10px;padding:.55rem .8rem;margin:1rem 0}
+.see-map a{font-weight:600}
 .instrument-map{margin:1rem 0 0;border:1px solid var(--rule);border-radius:14px;background:var(--card);overflow:hidden}
 .instrument-lanes{margin:0;padding:0}
 .instrument-lanes>div{padding:1rem;border-bottom:1px solid var(--rule)}
@@ -477,6 +496,9 @@ img,svg{max-width:100%}
 .map .edge{fill:none;transition:opacity .3s}
 .map .edge.money{stroke:var(--note);stroke-width:2}
 .map .edge.fx{stroke:var(--sky);stroke-width:2}
+.map .edge.sec{stroke:var(--cert-edge);stroke-width:2.2}
+.map .mk-sec path{fill:var(--cert-edge)}
+.map .elabel.k-sec rect{stroke:var(--cert-edge)}
 .map .edge.infl{stroke:var(--slate);stroke-width:1.6;stroke-dasharray:6 5}
 .map .edge.risk{stroke:var(--plum);stroke-width:2.6;stroke-dasharray:1.5 5;stroke-linecap:round}
 .map .mk-money path{fill:var(--note)} .map .mk-fx path{fill:var(--sky)} .map .mk-infl path{fill:var(--slate)} .map .mk-risk path{fill:var(--plum)} .map .mk-seal path{fill:var(--seal)}
@@ -485,6 +507,7 @@ img,svg{max-width:100%}
 .map .elabel:hover rect{stroke:var(--ink);stroke-width:1.2}
 .map .elabel.k-risk rect{stroke:var(--plum)}
 .map.hide-money .edge.money,.map.hide-money .edge-hit.money,.map.hide-money .elabel.k-money,
+.map.hide-sec .edge.sec,.map.hide-sec .edge-hit.sec,.map.hide-sec .elabel.k-sec,
 .map.hide-fx .edge.fx,.map.hide-fx .edge-hit.fx,.map.hide-fx .elabel.k-fx,
 .map.hide-risk .edge.risk,.map.hide-risk .edge-hit.risk,.map.hide-risk .elabel.k-risk,
 .map.hide-infl .edge.infl,.map.hide-infl .edge-hit.infl,.map.hide-infl .elabel.k-infl{display:none}
@@ -831,6 +854,7 @@ body.capture .capbrand{position:absolute;right:-74px;bottom:-92px;font:600 13px 
 .sheet ul.cx li{display:flex;gap:10px;align-items:baseline;font-size:14.5px;line-height:1.5;margin:0 0 7px}
 .cx-sw{flex:none;display:inline-block;width:22px;height:0;border-top:2.5px solid var(--note);position:relative;top:-4px}
 .cx-sw.k-fx{border-top-color:var(--sky)}
+.cx-sw.k-sec{border-top:2.5px solid var(--cert-edge)}
 .cx-sw.k-risk{border-top:3px dotted var(--plum)}
 .cx-sw.k-infl{border-top:2px dashed var(--slate)}
 .sheet .cx-go{border:0;background:none;padding:0;font:inherit;font-weight:600;color:var(--note);text-decoration:underline;text-underline-offset:2px;cursor:pointer}

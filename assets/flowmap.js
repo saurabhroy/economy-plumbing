@@ -62,7 +62,8 @@
     EDGES.forEach(function (e) { EDGE_BY[e.id] = e; });
     function nameOf(id) { return (DETAILS[id] && DETAILS[id].title) || NODES[id].t; }
     function sayOf(e) { return e.say || (e.l ? e.l.replace(/\n/g, " ") : nameOf(e.a) + " to " + nameOf(e.b)); }
-    var KIND_NAME = { money: "Money flow", fx: "Money crossing borders or currencies", risk: "Protection or guarantee", infl: "Rule, rating or decision" };
+    var KIND_NAME = { sec: "Securities or collateral moving", money: "Money flow", fx: "Money crossing borders or currencies", risk: "Protection or guarantee", infl: "Rule, rating or decision" };
+    if (cfg.kindNames) Object.keys(cfg.kindNames).forEach(function (k) { KIND_NAME[k] = cfg.kindNames[k]; });
 
     // Controls and legend
     var ctr = h("div", "controls");
@@ -87,9 +88,10 @@
       money: LT.money || "Money moving: the arrow points to whoever receives it",
       fx: LT.fx || "Money crossing a border or changing currency",
       risk: LT.risk || "Protection: who covers whose losses (dotted)",
-      infl: LT.infl || "Rules, ratings or decisions: no money moves (dashed)"
+      infl: LT.infl || "Rules, ratings or decisions: no money moves (dashed)",
+      sec: LT.sec || "Securities or collateral moving: the arrow points to whoever receives them"
     };
-    var COL = { money: "var(--note)", fx: "var(--sky)", risk: "var(--plum)", infl: "var(--slate)" };
+    var COL = { sec: "var(--cert-edge)", money: "var(--note)", fx: "var(--sky)", risk: "var(--plum)", infl: "var(--slate)" };
     function swatch(k) {
       var dash = k === "infl" ? ' stroke-dasharray="5 4"' : k === "risk" ? ' stroke-dasharray="1.5 4.5" stroke-linecap="round"' : "";
       return '<svg width="34" height="12" aria-hidden="true"><line x1="1" y1="6" x2="26" y2="6" style="stroke:' + COL[k] + '" stroke-width="' + (k === "risk" ? 2.6 : 2) + '"' + dash + '/><path d="M24 1 L33 6 L24 11z" style="fill:' + COL[k] + '"/></svg>';
@@ -101,7 +103,7 @@
     var leg = h("ul", "legend" + (cfg.filters ? " filters" : ""));
     leg.setAttribute("aria-label", cfg.filters ? "Legend. Tap an arrow style to hide or show it" : "Legend");
     var legHtml = "";
-    ["money", "fx", "risk", "infl"].forEach(function (k) {
+    ["money", "sec", "fx", "risk", "infl"].forEach(function (k) {
       if (!KINDS[k] && !(k === "fx" && cfg.fxLegend)) return;
       legHtml += cfg.filters
         ? '<li><button type="button" data-k="' + k + '" aria-pressed="true">' + swatch(k) + LEG[k] + "</button></li>"
@@ -116,7 +118,7 @@
     var svg = el("svg", { "class": "map intro", viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": cfg.aria || "Map" }, wrap);
     var defs = el("defs", {}, svg);
     var mid = cfg.idPrefix || "fm";
-    ["money", "fx", "infl", "risk", "seal"].forEach(function (k) {
+    ["money", "sec", "fx", "infl", "risk", "seal"].forEach(function (k) {
       var mk = el("marker", { id: mid + "-m-" + k, "class": "mk-" + k, viewBox: "0 0 10 10", refX: 9, refY: 5, markerUnits: "userSpaceOnUse", markerWidth: k === "infl" ? 10 : 11, markerHeight: k === "infl" ? 10 : 11, orient: "auto-start-reverse" }, defs);
       el("path", { d: "M0,0 L10,5 L0,10 z" }, mk);
     });
@@ -433,7 +435,7 @@
     function connections(id) {
       var base = {}; base[id] = 1;
       Object.keys(NODES).forEach(function (k) { if (NODES[k].parent === id) base[k] = 1; });
-      var groups = { inn: [], out: [], both: [], risk: [], rule: [] };
+      var groups = { inn: [], out: [], both: [], sin: [], sout: [], risk: [], rule: [] };
       EDGES.forEach(function (e) {
         var fromHere = base[e.a], toHere = base[e.b];
         if (!fromHere && !toHere) return;
@@ -442,11 +444,12 @@
         var li = "<li>" + sw(e.k) + "<span>" + (e.both ? "↔ " : fromHere ? "→ " : "← ") + go(other) + ": " + sayOf(e) + "</span></li>";
         if (e.k === "risk") groups.risk.push(li);
         else if (e.k === "infl") groups.rule.push(li);
+        else if (e.k === "sec") groups[e.both ? "both" : fromHere ? "sout" : "sin"].push(li);
         else if (e.both) groups.both.push(li);
         else if (fromHere) groups.out.push(li);
         else groups.inn.push(li);
       });
-      var heads = [["inn", "Money coming in"], ["out", "Money going out"], ["both", "Money going both ways"], ["risk", "Protection and guarantees"], ["rule", "Rules, ratings and decisions"]];
+      var heads = [["inn", "Money coming in"], ["out", "Money going out"], ["sin", "Securities or collateral coming in"], ["sout", "Securities or collateral going out"], ["both", "Going both ways"], ["risk", "Protection and guarantees"], ["rule", cfg.ruleHead || "Rules, ratings and decisions"]];
       var html = "";
       heads.forEach(function (hd) { if (groups[hd[0]].length) html += '<p class="cx-h">' + hd[1] + '</p><ul class="cx">' + groups[hd[0]].join("") + "</ul>"; });
       return html ? '<div class="cxs"><p class="bh">How it connects on this map</p>' + html + "</div>" : "";
@@ -457,8 +460,9 @@
       var e = EDGE_BY[eid];
       sheetKind.textContent = KIND_NAME[e.k] || "Connection";
       sheetTitle.textContent = nameOf(e.a) + (e.both ? " ↔ " : " → ") + nameOf(e.b);
-      var dir = e.k === "infl" ? "This arrow means one side sets rules for, rates, or decides something for the other. No money moves along it."
+      var dir = e.k === "infl" ? (cfg.inflDir || "This arrow means one side sets rules for, rates, or decides something for the other. No money moves along it.")
         : e.k === "risk" ? "This arrow points from whoever provides the protection to whoever (or whatever) is protected."
+        : e.k === "sec" ? (e.both ? "Securities or collateral move both ways along this arrow." : "Securities or collateral move in the direction of the arrow, toward " + nameOf(e.b) + ".")
         : e.both ? "Money moves both ways along this arrow."
         : "Money moves in the direction of the arrow, toward " + nameOf(e.b) + ". Whatever it pays for travels the other way.";
       sheetBody.innerHTML = '<p class="cx-say">' + sayOf(e) + "</p>" + (e.x || "") + '<p class="cx-dir">' + sw(e.k) + dir + "</p>" +

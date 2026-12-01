@@ -130,6 +130,44 @@
 <p>Clearing makes losses far less likely to spread, but it doesn't make them vanish. A defaulting member's margin is used first, then FICC's capital, then the guaranty fund paid in by other members, who share the losses. The design goal is that the clearinghouse survives the failure of its largest members, not that no one pays.</p>
 </div>
 
+<h2 id="deep-dive" class="dd-head">Deep dive: rewiring the repo chains for the clearing mandate</h2>
+<p class="lead-in">The mandate doesn't create a new market. It reroutes existing chains of trades so that each link involving a FICC member passes through FICC. This section follows those chains, before and after, and asks who pays for the change.</p>
+
+<h3 id="dd-novation">What "submitting for clearing" changes on the day</h3>
+<p>A repo has the same economics cleared or uncleared: cash out against collateral, cash and interest back at the end. What changes is who the counterparty is and when. In an uncleared trade the dealer and its client face each other from execution to unwind. In a cleared trade the dealer submits the trade to FICC, FICC accepts it under its rules, and the trade is novated: from that point FICC is the buyer to the seller and the seller to the buyer. FICC nets the member's obligations in each security, calls margin on the member's whole portfolio at least daily, and more often when markets swing, and settles the net amounts over Fedwire or on BNY's books.</p>
+<p>Sponsored trades add one more layer. The sponsoring dealer guarantees its client's obligations to FICC and usually collects margin from the client, so the client's real constraint is its agreement with the sponsor. Done-away clearing separates the two roles: the client can trade with one dealer and clear through another.</p>
+
+<h3 id="dd-chains">Before and after: three chains</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th scope="col">Chain</th><th scope="col">Typical route today</th><th scope="col">Route once the repo deadline applies</th></tr></thead>
+<tbody>
+<tr><th scope="row">Money fund cash to a big dealer</th><td>Triparty, uncleared: the fund faces the dealer on BNY's platform.</td><td>Sponsored GC or cleared triparty: the fund faces FICC, settlement still on BNY's books.</td></tr>
+<tr><th scope="row">Big dealer to a smaller dealer or bank</th><td>Already cleared: GCF repo or FICC's DVP service.</td><td>Unchanged, but funded from cleared rather than uncleared triparty.</td></tr>
+<tr><th scope="row">Dealer to a hedge fund</th><td>Mostly uncleared bilateral repo, with negotiated, often near-zero, haircuts.</td><td>Sponsored DVP or done-away clearing, with FICC-based margin.</td></tr>
+</tbody>
+</table>
+</div>
+<p>Not every trade moves. The requirement applies to eligible repo in which a FICC direct participant is a counterparty, so trades between two firms that aren't members fall outside it. Trades with central banks, sovereign entities and international financial institutions are excluded, and the SEC has granted relief for specified trades between affiliates of the same group and for some non-US repo. Inter-affiliate trades matter: large dealers book a big share of their repo between their own entities.</p>
+<p class="see-map">See it on the map: <a href="../plumbing-maps.html#clearing">uncleared versus sponsored repo</a>, step by step.</p>
+
+<h3 id="dd-sofr">What the move does to SOFR</h3>
+<p>SOFR is built from triparty, GCF and cleared DVP trades. It leaves out uncleared bilateral repo, the corner where dealers finance hedge funds at the highest rates. As those trades move into cleared DVP, they enter SOFR's inputs. Two things follow:</p>
+<ul>
+  <li><b>SOFR's volume rises</b> without any change in how much is borrowed.</li>
+  <li><b>SOFR may print a little higher</b> relative to TGCR and to fed funds, because higher-rate hedge fund financing now counts. Market estimates are in the low single digits of basis points.</li>
+</ul>
+<p>That matters for anyone reading the plumbing through spreads. The <a href="money-markets.html#sofr-effr-basis">SOFR–fed funds spread</a> is a standard gauge of how tight repo is. Through 2027 part of any widening may come from the change in what SOFR measures rather than from scarce reserves. TGCR, SOFR's percentiles and volumes, and use of the Fed's standing repo help tell the two apart.</p>
+
+<h3 id="dd-costs">Who pays for clearing</h3>
+<p>Clearing has a price, and a payoff. FICC requires margin on every cleared position, so the near-zero haircuts common in uncleared bilateral repo largely disappear. Dealers post the margin and pass the cost to clients through haircuts, fees or rates. Against that, dealers get netting. When both legs of a matched book face FICC, the loan and the borrowing can offset on the balance sheet, freeing room under the leverage ratio. That room is what lets a dealer intermediate more Treasuries.</p>
+<div class="box example">
+  <p class="bh">Worked example: the margin bill for one basis trade</p>
+  <p>A hedge fund finances $1 billion of Treasuries. Uncleared, with a zero haircut, it ties up none of its own capital in the repo. Cleared, suppose its sponsor passes on margin equal to 2% of the position: <b>$20 million</b>.</p>
+  <p>If the fund's capital has to earn 10% a year, that $20 million costs it $2 million a year, or <b>0.20 percentage points</b> on the $1 billion position. A trade that earns a few hundredths of a percent before leverage has to be repriced or shrunk.</p>
+  <p>The dealer, meanwhile, may be able to net the $1 billion loan against $1 billion of money fund borrowing. At a leverage requirement of, say, 5%, that saves $50 million of capital it would otherwise hold. The incentives pull in opposite directions, which is why the move has been slow and why the deadlines were pushed back once.</p>
+</div>
+
 <div class="box key">
 <p class="bh">Key takeaways</p>
 <ul>
@@ -148,7 +186,7 @@
   <li>SIFMA, <a href="https://www.sifma.org/news/blog/countdown-to-clearing-preparing-for-the-shift-to-u-s-treasury-central-clearing">Countdown to Clearing</a> (November 2026).</li>
   <li>DTCC, <a href="https://www.dtcc.com/insights/2026/what-the-new-volume-peak-at-ficc-is-really-telling-us-about-the-treasury-market">What the new volume peak at FICC is telling us</a> (2026).</li>
   <li>ISDA and Actrix, <a href="https://www.isda.org/a/DmPiE/ISDA-Actrix-US-Treasury-Repo-Market-Clearing-Indicators-August-2026.pdf">US Treasury Repo Market Clearing Indicators</a> (monthly).</li>
-  <li>Conks, <a href="https://www.conks.plumbing/p/the-repo-market-rewire">The Repo Market Rewire</a> (2024), <a href="https://www.conks.plumbing/p/the-repo-market-exodus-part-i">The Repo Market Exodus</a> (2024) and <a href="https://www.conks.plumbing/p/the-repo-dark-spot-part-i">The Repo Dark Spot</a> (2026).</li>
+  <li>Conks, <i>The Repo Market Rewire</i> (2024), <i>The Repo Market Exodus</i> (2024) and <i>The Repo Dark Spot</i> (2026). Used with permission.</li>
   <li>Group of Thirty, <i>U.S. Treasury Markets: Steps Toward Increased Resilience</i> (2021).</li>
 </ul>
 </div>

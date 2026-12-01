@@ -100,7 +100,7 @@
 
 <h2 id="equity-financing">Equity repo and securities lending</h2>
 <p>A leveraged investor can finance eligible shares through a broker or a repo desk. A short seller borrows shares and sells them for cash, then buys equivalent shares to return. An agent can source stock from pension funds, index funds or other long-term holders, taking cash or eligible securities as collateral. In a cash-collateral loan, the lender may reinvest cash and rebate part of the return to the borrower. A hard-to-borrow stock can command a large fee or a low or negative rebate.</p>
-<p>Prime brokers may net or hedge parts of the long-client financing, share-lending and derivative exposures subject to contractual and regulatory limits. A total-return swap can give a client economic exposure to a stock or basket, while the dealer can hedge by holding or shorting the assets. The stock-loan recall, dividend treatment, collateral reinvestment and margin terms determine risks that a simple cash-versus-shares trade leaves out. <a href="../plumbing-maps.html#equity-repo">Equity financing map</a>. <a href="https://www.conks.plumbing/p/infographics-the-equity-repo-complex">Conks’ equity repo diagrams</a>.</p>
+<p>Prime brokers may net or hedge parts of the long-client financing, share-lending and derivative exposures subject to contractual and regulatory limits. A total-return swap can give a client economic exposure to a stock or basket, while the dealer can hedge by holding or shorting the assets. The stock-loan recall, dividend treatment, collateral reinvestment and margin terms determine risks that a simple cash-versus-shares trade leaves out. <a href="../plumbing-maps.html#equity-repo">Equity financing map</a>.</p>
 
 <h2 id="when-it-breaks">When repo breaks</h2>
 <p><b>September 2008.</b> Lenders stopped rolling repo to Bear Stearns in March and Lehman Brothers in September; without overnight funding, both collapsed within days. Lenders also pulled back from lower-quality collateral across the market, a run on the shadow banking system.</p>
@@ -112,6 +112,59 @@
 <p class="claim">"Repo is risk-free because it's backed by Treasuries."</p>
 <p>The collateral is safe; the plumbing isn't. Lenders can refuse to roll, as they did to Bear Stearns and Lehman. Haircuts can jump just when borrowers can least afford it. And if many borrowers have to sell the same collateral at once, its price falls, which forces more selling. Repo moves risk from the lender to the borrower; it doesn't remove it.</p>
 </div>
+
+<h2 id="deep-dive" class="dd-head">Deep dive: one trade through the four repo markets</h2>
+<p class="lead-in">The sections above describe repo by its parts. This one follows the money. It sorts the market into four segments, spends one night inside triparty, shows how netting works in the dealer-to-dealer market, and then tracks a single hedge fund trade from execution to unwind.</p>
+
+<h3 id="dd-hierarchy">Two kinds of repo, four markets, four rates</h3>
+<p>Every repo answers two questions. Does the cash lender care which bond it gets? And does a clearinghouse stand in the middle? The answers split the market into four segments.</p>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th scope="col"></th><th scope="col">Any bond from a basket (general collateral)</th><th scope="col">A particular bond (specific collateral)</th></tr></thead>
+<tbody>
+<tr><th scope="row">Not centrally cleared</th><td><b>Triparty.</b> Money funds lend to dealers on BNY's platform. Rate: TGCR.</td><td><b>Uncleared bilateral (NCCBR).</b> Dealers lend to hedge funds directly. Not in any of the Fed's benchmark rates.</td></tr>
+<tr><th scope="row">Centrally cleared by FICC</th><td><b>GCF.</b> Dealers and banks lend to each other, anonymously, through brokers. Rate: DTCC's GCF Repo Index.</td><td><b>Cleared DVP</b>, including sponsored trades. Dealers lend to each other and to sponsored clients. Rate: the OFR's cleared repo rates.</td></tr>
+</tbody>
+</table>
+</div>
+<p>General collateral is a funding market: the lender wants interest and doesn't plan to trade the bond, so the bonds stay locked in accounts at BNY. Specific collateral is a trading market. The bond moves over Fedwire into the lender's own account, so it can be sold short or delivered into a futures contract. General collateral usually funds specific collateral. A dealer borrows cheaply from money funds in triparty and lends the cash, at a higher rate, against the particular bonds its clients want.</p>
+<p>That gives the market a ladder of rates. The biggest dealers borrow at the bottom, in triparty, because money funds will lend only to the strongest names. Smaller dealers borrow one rung up, in GCF. Hedge funds pay the most, in DVP and uncleared bilateral repo. Off the ladder entirely are <span class="g" data-g="specials">specials</span>: bonds so much in demand that lenders accept a rate far below general collateral, sometimes near zero, to get them.</p>
+<p class="see-map">See it on the map: <a href="../plumbing-maps.html#repo">a triparty repo, leg by leg</a> and <a href="../plumbing-maps.html#clearing">uncleared versus sponsored repo</a>.</p>
+
+<h3 id="dd-triparty-day">One night inside triparty</h3>
+<p>Triparty exists so that a money fund can lend billions without handling bonds. BNY, the only triparty agent since JPMorgan left the business (a move it announced in 2016), keeps accounts for both sides. Here's a typical overnight trade:</p>
+<ol>
+  <li><b>Morning.</b> A dealer and a money fund agree terms, mostly between 7 and 9 a.m.: $5 billion overnight at the triparty rate, against Treasuries. Through the day both send BNY their instructions.</li>
+  <li><b>Collateral rules.</b> Each lender gives BNY a schedule of what it will accept and at what margin: Treasuries at 102%, say, or agency mortgage bonds at a higher margin. BNY's software picks bonds from the dealer's account that fit.</li>
+  <li><b>3:30 p.m.</b> BNY settles everything at once. Yesterday's trades unwind and today's start, so most of the market simply rolls. Cash moves from the fund's account to the dealer's, and $5.1 billion of bonds move into a collateral account held for the fund.</li>
+  <li><b>Overnight.</b> BNY values the bonds and can swap in others the dealer wants back. If the dealer failed, the fund would own the collateral and could sell it.</li>
+  <li><b>Next day, 3:30 p.m.</b> $5 billion plus a night's interest goes back to the fund, and the bonds go back to the dealer, unless the trade rolls again.</li>
+</ol>
+<p>Until reforms in the early 2010s, triparty trades unwound in the morning and BNY and JPMorgan lent dealers the cash to cover them all day. In 2008 that intraday credit was itself a risk: if a clearing bank refused to unwind a weak dealer's trades, the dealer would fail in the morning. Moving the unwind to the afternoon and settling new and old trades together largely removed the need for it.</p>
+
+<h3 id="dd-gcf">Netting: why dealers trade with each other through FICC</h3>
+<p>Dealers trade repo with each other all day to balance their books. In GCF repo they do it anonymously, through interdealer brokers, and FICC nets the results. Suppose a dealer borrows $30 billion and lends $20 billion against the same basket of Treasuries during the day. At the afternoon cutoff FICC works out its net position in that basket: a $10 billion borrower. Only the net amount settles, through BNY, at 3:30 p.m. FICC is the counterparty to every trade, and members post margin to FICC for their overall positions rather than haircuts on each trade.</p>
+<p>Netting is what makes clearing attractive to dealers. Under accounting and capital rules, offsetting trades with the same counterparty can be shown net on the balance sheet. When that counterparty is FICC for every trade, a dealer's repo lending and borrowing largely cancel, and less of its balance sheet is used up. That's the economics behind <a href="clearing.html#sponsored">sponsored repo</a>.</p>
+
+<h3 id="dd-rv-trade">Following one relative-value trade</h3>
+<p>Most uncleared bilateral repo finances trades like this one. A hedge fund thinks a recently reopened 10-year note will gain against an older, nearly identical note. It buys $500 million of the first and sells short $500 million of the second. It has almost none of its own cash in the trade. The repo market supplies both legs:</p>
+<ul>
+  <li><b>The long.</b> The fund borrows $500 million from its dealer in repo, pledging the note it bought: say at 3.95%.</li>
+  <li><b>The short.</b> To deliver the note it sold, the fund borrows it from the same dealer in a reverse repo, lending the cash from the sale and receiving the bond: say at 3.80%.</li>
+</ul>
+<p>The trades are agreed the day before settlement. Early on settlement day, the fund, its dealer and the counterparties in the Treasury trades send instructions to their clearing banks. Fedwire Securities opens at 8:30 a.m., and each transfer settles bond against cash. The clearing banks order the messages so that every account has the bond or the cash it needs at each step, lending intraday if necessary. After that, the dealer marks both positions daily and calls for margin if prices move against the fund. To close, the fund reverses the Treasury trades and the repos unwind on the same day.</p>
+<div class="box example">
+  <p class="bh">Worked example: what leverage does to a one-week trade</p>
+  <p><b>Financing cost.</b> The dealer charges 0.15 percentage points more on the repo than it pays on the reverse repo. On $500 million for 7 days: $500m × 0.15% × 7/360 = <b>$14,583</b>.</p>
+  <p><b>Profit.</b> If the gap between the two notes narrows by half a basis point of yield, and each has a duration of about 8.5, the long gains about 0.0425% relative to the short: $500m × 0.0425% = <b>$212,500</b>. Net of financing: about $198,000.</p>
+  <p><b>Capital.</b> With a 2% haircut on each $500 million leg, the fund puts up $20 million, so it earns about 1% on its capital in a week, or 50 times the return on the gross position. With a zero haircut it puts up almost nothing. That's why haircuts, not interest rates, decide how much of this trading exists.</p>
+</div>
+<p>From June 30, 2027, a repo like this one between a FICC member dealer and a hedge fund must be centrally cleared, through sponsored or agent clearing. FICC's margin will then put a floor under the haircut. The <a href="clearing.html#deep-dive">clearing chapter's deep dive</a> follows how dealers are rewiring these chains.</p>
+
+<h3 id="dd-equity">Financing stocks: repo, stock loan and swaps</h3>
+<p>Stocks run on a parallel set of pipes. A leveraged buyer borrows cash against its shares, through a margin loan or an equity repo. A short seller borrows shares from a pension or index fund through an agent, posting cash worth about 102% of their value, and sells them. Prime brokers sit in the middle, often using one client's long shares to cover another client's borrow.</p>
+<p>A third route is a total return swap: the dealer pays the client the stock's return and charges a floating rate plus a spread, then hedges by holding the shares and financing them itself. All three routes price the same thing, the cost of holding stock on borrowed money. It shows up in equity index futures as the <b>equity futures basis</b>: the financing rate implied by the futures price, compared with SOFR. When demand for leveraged stock exposure outruns dealers' balance sheet, that implied rate rises above SOFR. It works the same way as the Treasury basis in the <a href="basis-trade.html">basis trade chapter</a>.</p>
+<p class="see-map">See it on the map: <a href="../plumbing-maps.html#equity-repo">financing and borrowing equities</a>.</p>
 
 <div class="box key">
 <p class="bh">Key takeaways</p>
@@ -130,7 +183,7 @@
   <li>Office of Financial Research, <a href="https://www.financialresearch.gov/short-term-funding-monitor/">Short-term Funding Monitor</a>: data on every repo segment.</li>
   <li>Federal Reserve, FEDS Notes: <a href="https://www.federalreserve.gov/econres/notes/feds-notes/hedge-fund-treasury-exposures-repo-and-margining-20230908.html">Hedge Fund Treasury Exposures, Repo, and Margining</a> (2023) and <a href="https://www.federalreserve.gov/econres/notes/feds-notes/decomposing-hedge-funds-u-s-treasury-exposures-20260622.html">Decomposing Hedge Funds' U.S. Treasury Exposures</a> (2026).</li>
   <li>Federal Reserve Bank of New York, <a href="https://www.newyorkfed.org/markets/desk-operations/repo">standing repo operations</a> and <a href="https://www.newyorkfed.org/markets/desk-operations/reverse-repo">reverse repo operations</a>.</li>
-  <li>Conks, <a href="https://www.conks.plumbing/p/plumbing-notes-repo-101">Plumbing Notes: Repo 101</a> (2026), the <a href="https://www.conks.plumbing/p/demystifying-the-repo-market">Demystifying the Repo Market</a> series (2023–24) and <a href="https://www.conks.plumbing/p/infographics-the-modern-repo-market">The Modern Repo Market</a> infographic (2026).</li>
+  <li>Conks, <i>Plumbing Notes: Repo 101</i> (2026), the <i>Demystifying the Repo Market</i> series (2023–24) and <i>The Modern Repo Market</i> infographic (2026). Used with permission.</li>
   <li>Gary Gorton, <i>Slapped by the Invisible Hand: The Panic of 2007</i> (2010), on the repo run.</li>
 </ul>
 </div>

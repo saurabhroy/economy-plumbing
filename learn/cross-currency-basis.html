@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The cross-currency basis · How the US Economy Works</title>
-<meta name="description" content="A primer on covered interest parity, synthetic dollar funding, cross-currency basis swaps, quote signs, hedging, swapped issuance and the basis curve.">
-<meta property="og:title" content="The cross-currency basis">
-<meta property="og:description" content="Follow the cash flows and work out what it costs to raise dollars by swapping another currency.">
+<title>Cross-currency basis swaps · How the US Economy Works</title>
+<meta name="description" content="Cross-currency basis swaps explained: the cash flows, covered interest parity and the basis, how quotes and signs work, hedgers, asset swaps and swapped bond issuance, how dealers fund the book, the basis curve, trading the basis and its history since 2008.">
+<meta property="og:title" content="Cross-currency basis swaps">
+<meta property="og:description" content="How banks and investors swap currencies for years at a time, and what the basis says about the price of dollars.">
 <meta property="og:type" content="article">
 <meta name="theme-color" content="#E8EDE5">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -19,96 +19,172 @@
 <main id="main">
 <header class="chap-head">
   <p class="kicker">Part 6 · The plumbing · Chapter 23</p>
-  <h1>The cross-currency basis</h1>
-  <p class="dek">A bank can raise dollars in the cash market or borrow euros and swap them for dollars. The difference in cost tells us how the FX market prices funding, hedging and dealer balance sheet capacity.</p>
+  <h1>Cross-currency basis swaps</h1>
+  <p class="dek">A European bank that needs dollars for five years can borrow them directly, or lend euros and borrow dollars in one contract. That contract is a cross-currency basis swap, and its price, the basis, is one of the clearest readings of what dollars cost outside America.</p>
   <p class="meta"></p>
 </header>
+
+<div class="wrapw">
+  <div class="imap" data-imap="currency-basis"></div>
+</div>
 
 <div class="chap-grid">
 <nav class="toc" aria-label="In this chapter"></nav>
 <article class="prose">
-<h2 id="parity">Covered interest parity</h2>
-<p class="lead-in">Start with a dollar investor who can either invest in dollars or buy euros, invest the euros, and lock in their conversion back to dollars with an FX forward. Covered interest parity (CIP) says both routes have the same terminal dollar payoff in the frictionless benchmark. The benchmark assumes comparable credit and collateral, aligned value and maturity dates, and access to both markets at the stated rates.</p>
-<p>Quote both spot <var>S</var> and forward <var>F</var> in dollars per euro. Let <var>r</var><sub>USD</sub> and <var>r</var><sub>EUR</sub> be annualized simple rates, and let <var>τ</var><sub>USD</sub> and <var>τ</var><sub>EUR</sub> be the relevant day-count fractions. One initial dollar grows to 1 + <var>r</var><sub>USD</sub><var>τ</var><sub>USD</sub> invested directly. It grows to (<var>F</var>/<var>S</var>)(1 + <var>r</var><sub>EUR</sub><var>τ</var><sub>EUR</sub>) through euros. Equating the two payoffs gives the parity forward.</p>
-<div class="box example">
-  <p class="bh">The parity forward</p>
-  <p><var>F</var><sub>CIP</sub> = <var>S</var>(1 + <var>r</var><sub>USD</sub><var>τ</var><sub>USD</sub>)/(1 + <var>r</var><sub>EUR</sub><var>τ</var><sub>EUR</sub>)</p>
-  <p>If spot is $1.10000 per euro, the annual rates are 4.00% in dollars and 2.00% in euros, and both accrual fractions are 0.25, the parity forward is $1.10547 per euro. The forward points are the difference between the outright forward and spot. They reflect pricing over the funding horizon and can arise even when the basis is zero.</p>
-</div>
 
-<h2 id="quote">A negative quote can mean more expensive dollars</h2>
-<p>Put the quoted basis <var>b</var> on the euro leg and leave the dollar benchmark flat. For a single period, replace <var>r</var><sub>EUR</sub> with <var>r</var><sub>EUR</sub> + <var>b</var> in the parity equation and use the observed forward to solve for <var>b</var>. The synthetic dollar funding rate at the observed forward is the annualized cost of borrowing euros, selling them for dollars at spot and buying the euros needed for repayment forward.</p>
-<div class="box example">
-  <p class="bh">From a −30 basis point quote to a 4.30% synthetic rate</p>
-  <p>Using the same inputs, a forward of about $1.10630 implies a euro-leg basis of about −30 basis points. A borrower raises €1 million, exchanges it for $1.1 million and owes €1.005 million in three months. Buying that repayment forward costs about $1.112 million. The dollar return to the lender, or cost to the borrower, is about 4.30% annualized, versus the 4.00% dollar benchmark.</p>
-  <p><var>r</var><sub>USD, synthetic</sub> = [(<var>F</var>/<var>S</var>)(1 + <var>r</var><sub>EUR</sub><var>τ</var><sub>EUR</sub>) − 1]/<var>τ</var><sub>USD</sub>. The exact premium over the benchmark is −(<var>F</var>/<var>S</var>)<var>b</var><var>τ</var><sub>EUR</sub>/<var>τ</var><sub>USD</sub>. The premium is positive in this example. The similar magnitudes of the premium and the quoted spread are an approximation.</p>
-</div>
-<p>A USD borrower in a euro-leg basis swap receives dollars at inception and pays USD interest. It delivers euros and receives euro interest at €STR plus the basis. A negative basis reduces the euro interest it receives. A terminal can display a positive dollar funding premium for the same economics. Ask which leg carries the spread, which currency is the numerator in the FX quote, and whose cash flows the label describes. <a href="https://www.bis.org/publ/qtrpdf/r_qt1609e.htm">BIS explanation of CIP deviations</a>.</p>
-
-<h2 id="cash-flows">FX swaps and longer cross-currency swaps</h2>
+<h2 id="what-it-is">What a cross-currency basis swap is</h2>
+<p class="lead-in">A cross-currency basis swap is a long-term exchange of two currencies. At the start, two parties swap principal amounts, say €100 million for $110 million. Every quarter, each pays floating interest on the currency it received. At the end, they swap the same principal amounts back. Economically, one side has borrowed dollars for years and lent euros against them, and the other side has done the reverse.</p>
+<p>The name comes from the price. Each side pays a floating overnight rate: <span class="g" data-g="sofr">SOFR</span> on the dollars and €STR, the euro short-term rate, on the euros. If that were all, the swap would be close to a fair exchange. In practice one leg carries an extra spread, the <b>basis</b>, set so the swap is worth zero to both sides on the day it's agreed. By market convention the spread goes on the non-dollar leg: the euro leg pays €STR plus the basis. Since 2008 the basis against the dollar has usually been negative, meaning the party that receives euros accepts less than €STR. That's the price of getting dollars.</p>
+<p>Three related contracts are easy to mix up:</p>
 <div class="tbl-wrap">
 <table class="tbl">
-<thead><tr><th scope="col">Contract</th><th scope="col">Initial exchange</th><th scope="col">During the trade</th><th scope="col">Final exchange</th></tr></thead>
+<thead><tr><th scope="col">Contract</th><th scope="col">Start</th><th scope="col">During</th><th scope="col">End</th><th scope="col">Typical term</th></tr></thead>
 <tbody>
-<tr><th scope="row">FX forward</th><td>Typically no exchange at trade inception</td><td>Margin may move before settlement</td><td>Deliver currencies at the agreed rate on one value date for a deliverable forward</td></tr>
-<tr><th scope="row">FX swap</th><td>Exchange currencies on the near date</td><td>No contractual coupon stream</td><td>Reverse the exchange at the agreed far rate, which embeds the relative funding cost</td></tr>
-<tr><th scope="row">Cross-currency swap</th><td>Typically exchange principals set using spot in a physically funded spot-starting trade</td><td>Pay one currency's coupons and receive the other's. Fixed–fixed, fixed–floating and floating–floating structures exist.</td><td>Exchange principal again. In a constant-notional swap, the opening principal amounts are typically reversed.</td></tr>
-<tr><th scope="row">Resettable basis swap</th><td>Begin with notionals set at the initial FX fixing</td><td>Pay floating against floating. One notional is reset to reflect FX, and the resulting principal adjustments are exchanged as specified.</td><td>Return the applicable final notionals. Resets limit accumulated FX mark-to-market exposure and create interim funding flows.</td></tr>
+<tr><th scope="row">FX forward</th><td>Nothing exchanged</td><td>Nothing, apart from margin</td><td>One exchange at the forward rate agreed at the start</td><td>Days to a year</td></tr>
+<tr><th scope="row">FX swap</th><td>Exchange at the spot rate</td><td>No coupons</td><td>Reverse at a forward rate set at the start; the gap between the two rates is the interest</td><td>Overnight to a year, mostly under three months</td></tr>
+<tr><th scope="row">Cross-currency basis swap</th><td>Exchange at the spot rate</td><td>Floating interest in each currency, with the basis on the non-dollar leg</td><td>Reverse at the <i>same</i> spot rate</td><td>One to 30 years</td></tr>
 </tbody>
 </table>
 </div>
-<p>A dealer matches customer, interdealer and funding flows. It can hedge part of a cross-currency position with FX forwards and local interest-rate swaps, and finance residual exposures with deposits, commercial paper, repo or internal treasury. There are limits to how freely liquid assets and cash can move across legal entities. Eligible deliverable FX trades can use payment-versus-payment settlement, in which final delivery of one currency is conditional on final delivery of the other. <a href="../plumbing-maps.html#fx-swap">FX settlement and swap maps</a>. <a href="https://www.bis.org/publ/qtrpdf/r_qt1709e.htm">BIS analysis of FX swaps and forwards</a>.</p>
+<p>Cross-currency swaps also come with one or both legs fixed. A fixed-for-floating swap is a basis swap combined with an ordinary interest rate swap, and dealers price it that way.</p>
 
-<h2 id="valuation">Par spreads and changes in value</h2>
-<p>A floating–floating basis swap is commonly quoted against compounded overnight rates. In USD/EUR, for example, the contracts can reference SOFR and €STR. A dealer values both legs in one currency, including any principal exchanges and reset cash flows, using market curves consistent with the collateral agreement. Given the rest of the inputs, the par basis is the spread that sets the two present values equal. It can be positive, negative or zero.</p>
-<p>For the side receiving the euro leg, let <var>V</var>(0) be the net present value at zero contractual spread, and <var>A</var> the dollar present value of a unit annual spread on that leg across coupon periods. The par spread is −<var>V</var>(0)/<var>A</var>. When the par quote moves from −30 to −50 basis points, a contract that already receives €STR −30 has gained value from the basis move alone, holding the other valuation inputs fixed. The payer of that contractual euro leg loses on the same move.</p>
-<p>Traders may describe a more negative quote as widening and a less negative quote as tightening. Confirm the actual pay and receive legs. Contract value also responds to the interest-rate curves, forward FX, collateral currency and any reset terms. Spreads measured from FX forwards and spreads traded on multi-period basis swaps depend on their instruments and conventions. <a href="https://www.bis.org/publ/qtrpdf/r_qt1609e.htm">BIS discussion of FX and currency swaps</a>.</p>
-<div class="tbl-wrap">
-<table class="tbl">
-<thead><tr><th scope="col">Currency</th><th scope="col">Overnight benchmarks and common alternatives</th></tr></thead>
-<tbody>
-<tr><th scope="row">USD and EUR</th><td>SOFR and €STR</td></tr>
-<tr><th scope="row">GBP, JPY, CAD and CHF</th><td>SONIA, TONA (also called TONAR), CORRA and SARON</td></tr>
-<tr><th scope="row">AUD and NZD</th><td>Australian OIS can reference the cash rate (AONIA), and New Zealand OIS commonly references the official cash rate (OCR). AUD and NZD contracts also use BBSW and BKBM, respectively, which are term bank-bill benchmarks with bank credit and liquidity components.</td></tr>
-</tbody>
-</table>
-</div>
-
-<h2 id="uses">What hedgers, investors and issuers do</h2>
+<h2 id="cash-flows">The cash flows, leg by leg</h2>
+<p>Take a five-year euro-dollar basis swap between a euro-area bank and a swap dealer, with spot at $1.10 per euro and the basis at −0.15%. The map at the top of the page shows the same flows.</p>
 <ul>
-  <li><strong>Hedge a bond portfolio.</strong> A euro investor holding a dollar bond sells expected dollar cash flows forward and receives euros. With rolling short-dated hedges, the realized cost depends on future roll prices, collateral and the timing and size of the underlying cash flows. A hedge removes the covered exchange-rate exposure while leaving bond price, credit and liquidity risks.</li>
-  <li><strong>Compare swapped issuance.</strong> A euro-based agency or supranational can issue a dollar bond and convert the proceeds into euros. It receives dollar coupons in the swap to offset the bond payments and pays euro coupons. A like-for-like comparison includes both credit spreads, the basis, fees, any new-issue concession, and the cost of aligning timing and fixed or floating coupons. A positive or negative basis alone cannot select the cheaper market.</li>
-  <li><strong>Convert an asset's cash flows.</strong> A USD investor can use dollars to obtain yen, buy a Japanese government bond, swap its fixed yen coupon to floating yen, pay yen floating plus basis in a cross-currency swap and receive USD floating. Receiving fixed against USD floating can then create a fixed USD cash-flow profile. Japanese sovereign exposure, funding and swap terms still differ from those on a Treasury. Under the stated convention, a more negative JPY-leg basis lowers the yen payment and can improve the swapped yield, other things equal.</li>
+  <li><b>Start.</b> The bank delivers €100 million and receives $110 million.</li>
+  <li><b>Every quarter.</b> The bank pays compounded SOFR on $110 million. The dealer pays compounded €STR minus 0.15% on €100 million.</li>
+  <li><b>Year five.</b> The bank pays back $110 million and gets its €100 million back, whatever the exchange rate is by then.</li>
 </ul>
-<p>Names such as Yankee, reverse Yankee, Samurai and Kangaroo refer to issuance into foreign currency markets. Compare the currency actually raised, the home currency the issuer wants, and the swap direction. <a href="https://www.bis.org/publ/bppdf/bispap52h.pdf">BIS study of swap-covered borrowing</a>.</p>
+<p>The bank has, in effect, borrowed $110 million for five years at SOFR, secured by euros on which it earns €STR minus 0.15%. It can use the dollars to fund five-year dollar loans or bonds, with no currency risk on the principal. A string of three-month FX swaps could do the same job, but each roll is repriced, and in a squeeze the next one might be very expensive or unavailable. The basis swap locks in the funding price for the full term.</p>
+<div class="box example">
+  <p class="bh">Worked example: what the basis costs over the life of the swap</p>
+  <p>At −0.15%, the bank receives 0.15% a year less on €100 million than plain €STR would pay: <b>€150,000 a year</b>, or €750,000 over five years. That's the premium it pays for five-year dollars on top of the plain difference between dollar and euro interest rates.</p>
+  <p>The dealer earns that premium, less what it costs to fund and hedge the position.</p>
+</div>
+<p>Two variations matter in practice. In a <b>mark-to-market</b> (resettable) swap, the dollar principal is reset every quarter to the current exchange rate, with the difference paid in cash. That keeps the two sides' currency exposure to each other small, at the cost of interim cash flows. And a <b>forward-starting</b> swap begins on a later date, so no principal changes hands until then. That makes forwards popular with traders who only want exposure to the basis itself.</p>
 
-<h2 id="curve">What different maturities tell you</h2>
-<p><strong>Front end.</strong> Days to months of FX swap and basis pricing can reflect the immediate funding needs of foreign banks, hedge rolls, settlement demand and reporting dates. Tomorrow-next is an exchange across two successive value dates. Dislocations in 2008, the euro area crisis and March 2020 illustrate how rapidly a short-horizon dollar premium can rise. Standing and temporary swap arrangements can reduce funding pressure for banks reached through their central bank.</p>
-<p><strong>Longer maturities.</strong> Hedged investments and swapped bond issuance can create persistent order imbalances, often around liquid benchmark tenors of several years. Different currencies have different investors, sources of dollar cash and benchmark curves. A negative yen basis can coexist with a positive quote in another currency. The level, slope and spread across pairs combine demand, the dealer's marginal intermediation cost and the pricing of the instruments used to measure them.</p>
-<p><strong>Forward starts and relative value.</strong> A 5y5y swap starts in five years and runs for another five. Its opening principal exchange, if specified, occurs at its effective date. Its par basis depends on discounted cash flows over that forward window, which differ from the cash flows of a ten-year spot swap. Curve trades compare two tenors and normally size their legs by basis sensitivity. Cross-pair trades also need a common currency, consistent valuation and a clear convention. If the curve behaves as assumed, a position can gain or lose as it ages into a different part of the curve. This is roll-down, and it depends on how the curve actually evolves.</p>
+<h2 id="parity">Covered interest parity, and what breaks it</h2>
+<p>Why should the basis be zero? Because of an arbitrage that once held almost exactly. An investor with dollars can invest them at the dollar rate. Or it can convert them to euros at spot, invest at the euro rate, and lock in the conversion back with a forward. If both routes earn the same, the forward rate must be:</p>
+<div class="box example">
+  <p class="bh">Covered interest parity</p>
+  <p><var>F</var> = <var>S</var> × (1 + <var>r</var><sub>USD</sub> × <var>τ</var>) ÷ (1 + <var>r</var><sub>EUR</sub> × <var>τ</var>)</p>
+  <p>with spot <var>S</var> and forward <var>F</var> in dollars per euro, simple annual rates <var>r</var> and the fraction of a year <var>τ</var>. With spot at $1.10000, dollar rates at 4.00%, euro rates at 2.00% and three months to go, parity puts the forward at <b>$1.10547</b>. The forward is above spot because dollar rates are higher. That's not a forecast that the euro will rise, just the interest-rate difference.</p>
+</div>
+<p>Before 2008 the three-month euro-dollar basis rarely strayed more than a few basis points from zero. Banks with large balance sheets closed any gap almost immediately. Since then the gap has persisted, for three reasons:</p>
+<ul>
+  <li><b>Balance sheets became expensive.</b> The arbitrage means borrowing in one currency and lending in another, which makes a bank's balance sheet bigger. Under the post-2008 leverage and capital rules, a trade earning a few basis points can't cover the capital it uses. Arbitrage happens, but only once the gap is wide enough.</li>
+  <li><b>Demand for dollars is one-sided.</b> Banks, insurers and pension funds outside the US hold far more dollar assets than they have dollar funding, and many hedge the currency risk. Someone has to lend them dollars against their home currency, and there are fewer natural lenders the other way.</li>
+  <li><b>The "same" rates aren't the same.</b> Unsecured bank borrowing rates carry credit risk that differs by bank and currency, so a trader can't always borrow at the benchmark rates the formula assumes.</li>
+</ul>
+<p>The research that documented this, by Wenxin Du, Alexander Tepper and Adrien Verdelhan, found the deviations widen at quarter-ends, when banks' balance sheets are measured, which points to regulation as a cause.</p>
+
+<h2 id="quote">Reading the quote: signs, legs and lingo</h2>
+<p>A basis of −0.30% is not a tiny number to a funding desk. Here's how to turn it into a dollar rate. Put the basis on the euro leg, use the observed forward, and work out what dollars really cost a euro holder:</p>
+<div class="box example">
+  <p class="bh">Worked example: from a −30 basis point quote to a 4.30% dollar rate</p>
+  <p>With the same inputs as above, suppose the three-month forward actually trades at <b>$1.10630</b>, not the parity value of $1.10547.</p>
+  <p>A bank raises €1 million at 2.00%, converts it to $1.1 million and buys the euros it will owe, €1.005 million, forward for about $1.112 million. Its dollar cost is [(1.10630 ÷ 1.10000) × 1.005 − 1] ÷ 0.25 = <b>4.30%</b> a year, against a dollar benchmark of 4.00%.</p>
+  <p>The same forward implies a euro-leg basis of about <b>−0.30%</b>: the euro rate that would make parity hold is 1.70%, not 2.00%. A negative basis on the euro leg and a positive premium on synthetic dollars are the same fact stated two ways.</p>
+</div>
+<p>Terminals and dealers use a few conventions that trip people up:</p>
+<ul>
+  <li><b>Which leg.</b> Dollar basis swaps put the spread on the non-dollar leg. If someone quotes a premium on the dollar leg instead, the sign flips. Always ask which leg carries the spread.</li>
+  <li><b>Widening and tightening.</b> A more negative basis is said to <i>widen</i>: dollars got more expensive. A move toward zero or above is a <i>tightening</i>.</li>
+  <li><b>Paying and receiving.</b> In trading, "paying the basis" means paying the non-dollar leg plus the spread. That position gains when the basis rises (tightens), because the contract locks in a lower spread than new swaps would pay. "Receiving the basis" gains when it widens. A trader who expects a dollar squeeze receives the basis.</li>
+</ul>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th scope="col">Currency</th><th scope="col">Floating rate on that leg</th></tr></thead>
+<tbody>
+<tr><th scope="row">US dollar</th><td>SOFR</td></tr>
+<tr><th scope="row">Euro</th><td>€STR</td></tr>
+<tr><th scope="row">Pound, yen, Canadian dollar, Swiss franc</th><td>SONIA, TONA, CORRA, SARON</td></tr>
+<tr><th scope="row">Australian and New Zealand dollars</th><td>Often the term bank-bill rates BBSW and BKBM, which carry bank credit risk, though overnight rates are also used</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="who">Who uses them</h2>
+<p><b>Hedgers.</b> A Japanese life insurer that owns US corporate bonds, or a Dutch pension fund that owns Treasuries, doesn't want its returns to depend on the exchange rate. It sells the dollars forward or swaps them. Many hedge with short FX swaps and roll them. Longer-dated hedges, and banks funding long-term dollar loans, use basis swaps. When the basis is very negative, hedged returns on US bonds fall, and some of these investors buy fewer.</p>
+<p><b>Investors building a synthetic bond.</b> A negative basis is a cost to the dollar borrower but income to the dollar lender. An investor with dollars can earn it. Suppose the yen basis is −0.40%:</p>
+<ol>
+  <li>The investor enters a yen basis swap, delivering dollars and receiving yen.</li>
+  <li>It buys a Japanese government bond with the yen and swaps the bond's fixed coupon into floating yen, say TONA plus 0.10%.</li>
+  <li>In the basis swap it pays the yen leg, TONA minus 0.40%, and receives SOFR on its dollars.</li>
+</ol>
+<p>Net, it earns SOFR plus 0.50% (0.10% from the bond, 0.40% from the basis) on a position with Japanese government credit risk and no currency risk. A dollar Treasury bill earns about SOFR. That pick-up is why foreign official and private investors with dollars hold large amounts of yen and euro government bonds on a hedged basis, and their trades push the basis back toward zero.</p>
+<p><b>Issuers.</b> Development banks, agencies and supranational institutions, known as SSAs, compare the cost of borrowing at home with borrowing in dollars and swapping back. Germany's KfW, which needs euros, can issue a euro bond at €STR plus 0.10%, or a dollar bond at SOFR plus 0.20% and swap the dollars into euros. In the swap it delivers the dollars, receives euros, receives SOFR to pay its bondholders, and pays €STR plus the basis. At a basis of −0.15% its all-in euro cost is €STR + 0.20% − 0.15% = <b>€STR + 0.05%</b>, cheaper than issuing in euros. The test is whether the dollar credit spread plus the basis is lower than the home-currency spread.</p>
+<p>That kind of issue has names. A foreign borrower's dollar bond in the US is a <b>Yankee</b>, a foreign borrower's yen bond in Japan a <b>Samurai</b>, an Australian-dollar bond by a foreign borrower a <b>Kangaroo</b>, and a US company's euro bond a <b>reverse Yankee</b>. Swapped issuance runs both ways, and it's the biggest driver of the basis at maturities of five to ten years. When the basis turns positive, euro-area issuers find dollars less attractive and US companies find euro issuance more so.</p>
+
+<h2 id="dealers">How dealers fund the book</h2>
+<p>A handful of large banks make markets in basis swaps, connecting hedgers, investors and issuers who want opposite sides. The flows rarely balance. When more customers want to borrow dollars than lend them, the dealer lends the difference itself, and has to find those dollars somewhere:</p>
+<ul>
+  <li><b>Reserves and repo.</b> A US bank with spare reserves can lend them through the swap. It does so only if the swap pays more than the reserves earn at the Fed or in repo, after capital costs. For a dealer, FX and cross-currency swaps are often the highest-paying use of dollars.</li>
+  <li><b>Unsecured funding.</b> Foreign banks fill gaps with commercial paper and certificates of deposit sold to US money funds, or deposits at their New York branches.</li>
+  <li><b>Home Loan Bank advances.</b> US banks that are members can borrow from the FHLBs against mortgages.</li>
+  <li><b>The swap lines.</b> In a squeeze, banks abroad borrow dollars from their own central bank, which draws on its swap line with the Fed.</li>
+</ul>
+<p>The basis is, in the end, the price of that balance sheet and funding. When dealers have room and dollars are plentiful, it shrinks. When they don't, it widens.</p>
+<p class="see-map">See it on the map: <a href="../plumbing-maps.html#currency-basis">a basis swap, leg by leg</a>, and where the dealer's dollars come from in an <a href="../plumbing-maps.html#fx-swap">FX swap</a>.</p>
+
+<h2 id="curve">The basis curve: front end, middle and long end</h2>
+<p>Basis swaps trade at maturities from a few months to 30 years or more, and each part of the curve has different drivers:</p>
+<ul>
+  <li><b>The front end</b>, from three months to a year, reflects short-term funding: banks' immediate dollar needs, hedge rolls, quarter-end and year-end balance sheets, and how much cash is in US money markets. It moves the most in a crisis. The three-month euro-dollar basis is the most widely watched reading. CME lists futures on it.</li>
+  <li><b>The middle</b>, roughly five to ten years, reflects issuance and asset swaps: how much SSAs and companies issue in one currency and swap into another, and how many investors buy foreign bonds on a swapped basis.</li>
+  <li><b>The long end</b>, beyond ten years, is thinner. Long-dated hedges and the occasional large issue can move it.</li>
+</ul>
+<p>Currencies differ too. The yen basis has been among the most negative for years, because Japanese banks, insurers and pension funds have far more dollar assets than dollar funding. The sterling basis has often been close to zero or positive. The Australian and Canadian bases slope upward with maturity. Long-end euro-dollar basis tends to move with the gap between euro and dollar swap spreads, a sign that it's mostly about issuance and bank balance sheets rather than a dollar shortage.</p>
+
+<h2 id="trading">Trading the basis</h2>
+<p>Hedge funds and bank trading desks also trade the basis for its own sake:</p>
+<ul>
+  <li><b>Outright.</b> Receive the basis to bet it widens, for example ahead of a dollar squeeze, or pay it to bet it tightens.</li>
+  <li><b>Forward-starting.</b> A "1y1y" swap starts in one year and runs for one more; a "5y5y" starts in five and runs five. Traders prefer them because no principal changes hands until the start, and because they isolate one part of the curve.</li>
+  <li><b>Curve trades.</b> Pay one maturity and receive another, sized so a parallel move in the basis roughly cancels. A steepener bets the gap between short and long maturities grows.</li>
+  <li><b>Across currencies.</b> Pay the euro-dollar basis and receive the Canadian-dollar basis, for instance, to bet on funding conditions in one region against another.</li>
+</ul>
+<p>A swap is worth zero when it's agreed. After that, its value moves with the basis and with the interest-rate and forward-exchange curves. For the party receiving the euro leg, the par basis is the spread that makes the swap worth zero: minus the swap's value at a zero spread, divided by the present value of one basis point a year paid on the euro leg. If the par quote moves from −0.30% to −0.50%, a swap that already receives €STR minus 0.30% has gained: it receives 0.20% a year more than a new swap would.</p>
+<p>On an upward-sloping basis curve, a forward-starting swap that receives the basis earns <b>rolldown</b>: as time passes, its rate converges toward the lower spot rate for its remaining maturity. That's what traders call carry in a forward, since a forward swap pays no coupons before it starts.</p>
+
+<h2 id="history">From near zero to persistent: a short history</h2>
+<ul>
+  <li><b>Before 2008.</b> The three-month euro-dollar basis stayed within a few basis points of zero. Banks arbitraged any gap.</li>
+  <li><b>2007–2008.</b> As unsecured lending between banks froze, banks abroad couldn't roll their dollar funding. The basis hit record negative levels until the Fed's swap lines, which peaked at about $580 billion in December 2008, eased the squeeze.</li>
+  <li><b>2011–2012.</b> The euro-area debt crisis pushed the euro basis sharply negative again, and US money funds pulled back from European banks.</li>
+  <li><b>2014–2016.</b> The basis stayed negative even without a crisis, as the leverage ratio and other rules raised the cost of arbitrage, investors hedged more dollar assets, and the 2016 money fund reforms cut European banks' access to unsecured dollar funding.</li>
+  <li><b>March 2020.</b> Dollar funding seized up worldwide. The basis spiked until the Fed cut the swap line rate and opened temporary lines with nine more central banks.</li>
+  <li><b>2021–2026.</b> With US money markets full of cash, the front-end basis moved closer to zero. In mid-2025 the three-month euro-dollar basis drifted slightly above zero, before slipping back below it at the end of September as US funding tightened. Longer euro-dollar maturities have also traded above zero at times, driven by issuance and swap spreads.</li>
+</ul>
 
 <h2 id="limits">Why arbitrage leaves a spread</h2>
-<p>An apparent gain requires executable bid and offer prices, financing at one's actual marginal rates and enough collateral and balance sheet to carry the trade. Credit risk and different term premia can contaminate a comparison of cash benchmarks. Leverage exposure, liquidity rules, margin, internal limits and costly dollar funding can make modest deviations unprofitable after costs. Research documents larger deviations when short trades cross reporting dates and also finds a role for persistent demand to hedge USD assets. <a href="https://www.nber.org/papers/w23170">Du, Tepper and Verdelhan on CIP deviations</a>. <a href="https://www.bis.org/publ/work590.htm">BIS research on hedging demand and balance sheet costs</a>.</p>
-<p>Read the quote alongside dealer spreads, volumes, actual funding access, onshore secured and unsecured rates, issuance, and the maturity calendar. A widening euro-leg basis during a regional stress event can be consistent with higher marginal dollar demand even when onshore funding is calm. It can also reflect thinner intermediation or a shift in hedge demand. The price alone cannot identify the cause. FX derivatives can hedge currency risk while leaving large gross dollar payments that still have to be settled or rolled. <a href="https://www.bis.org/publ/qtrpdf/r_qt2212h.htm">BIS estimates of dollar payment obligations</a>.</p>
+<p>An apparent gain in the basis has to survive real-world costs. A bank needs executable prices on both sides, funding at its own marginal rates rather than the benchmark, enough collateral and margin capacity, and the balance sheet to carry the trade to maturity. Leverage and liquidity rules, internal limits and the cost of dollar funding can make a gap of a few basis points unprofitable. So the basis settles where the cheapest available balance sheet is just willing to step in.</p>
+<p>The basis on its own can't tell you why it moved. A wider euro-dollar basis during a regional stress can mean more demand for dollars, less capacity at dealers, or a shift in hedging or issuance. Read it alongside dealer spreads, onshore funding rates, issuance calendars, swap spreads and use of the swap lines.</p>
 
 <div class="box myth">
-  <p class="bh">Common mix-up</p>
-  <p>Cross-currency basis measures relative funding prices across currencies. The <a href="basis-trade.html">Treasury cash–futures basis</a> concerns a bond and its futures contract. The <a href="money-markets.html#sofr-effr-basis">SOFR–EFFR basis</a> compares two overnight dollar benchmarks.</p>
+  <p class="bh">Myth vs fact</p>
+  <p><b>"A negative basis means the dollar is weak."</b> It means the opposite. A negative basis on the non-dollar leg means people pay a premium to get dollars through the swap market. It says nothing about which way the exchange rate is heading.</p>
+  <p><b>"It's the same as the basis trade."</b> No. The <a href="basis-trade.html">Treasury cash–futures basis</a> is the gap between a bond and its futures contract, and the <a href="money-markets.html#sofr-effr-basis">SOFR–fed funds basis</a> compares two overnight dollar rates. All three are called "the basis".</p>
 </div>
 <div class="box key">
   <p class="bh">Key takeaways</p>
   <ul>
-    <li>CIP equates terminal payoffs once conversion rates are locked and financing conditions are matched.</li>
-    <li>A negative spread on the non-dollar leg can correspond to a positive premium for synthetic dollar funding.</li>
-    <li>Short and long maturities reflect different funding, hedging and issuance pressures.</li>
+    <li>A cross-currency basis swap exchanges principals at spot, pays floating interest in each currency and swaps the same principals back at maturity.</li>
+    <li>The basis is a spread on the non-dollar leg. When it's negative, the dollar borrower pays a premium beyond the interest-rate difference.</li>
+    <li>It has stayed away from zero since 2008 because arbitrage uses costly balance sheet and demand for dollar hedging and funding is one-sided.</li>
+    <li>The front end tracks funding and liquidity; the middle tracks issuance and asset swaps.</li>
+    <li>Hedgers, investors building synthetic bonds, issuers and dealers all trade it, and the Fed's swap lines cap it in a crisis.</li>
   </ul>
 </div>
 <div class="box deeper">
   <p class="bh">Sources and further reading</p>
   <ul>
-    <li><a href="https://www.bis.org/publ/qtrpdf/r_qt1609e.htm">BIS Quarterly Review on covered interest parity and the cross-currency basis</a>.</li>
-    <li><a href="https://www.federalreserve.gov/monetarypolicy/bst_liquidityswaps.htm">Federal Reserve central bank liquidity swaps</a>.</li>
-    <li><a href="https://www.conks.plumbing/p/primer-the-cross-currency-basis">Conks’ primer and currency-swap flow diagrams</a>.</li>
+    <li>Claudio Borio, Robert McCauley, Patrick McGuire and Vladyslav Sushko, <a href="https://www.bis.org/publ/qtrpdf/r_qt1609e.htm">"Covered interest parity lost: understanding the cross-currency basis"</a>, <i>BIS Quarterly Review</i>, September 2016.</li>
+    <li>Wenxin Du, Alexander Tepper and Adrien Verdelhan, "Deviations from Covered Interest Rate Parity", <i>Journal of Finance</i>, 2018.</li>
+    <li>Claudio Borio, Robert McCauley and Patrick McGuire, "FX swaps and forwards: missing global debt?", <i>BIS Quarterly Review</i>, September 2017.</li>
+    <li>Federal Reserve, <a href="https://www.federalreserve.gov/monetarypolicy/bst_liquidityswaps.htm">central bank liquidity swaps</a>.</li>
+    <li>CME Group, <a href="https://www.cmegroup.com/markets/interest-rates/stirs/eur-xccy.html">EUR/USD cross-currency basis futures</a>.</li>
+    <li>Conks, market-structure notes on the cross-currency basis and global dollar funding (2023–2026), used with permission.</li>
   </ul>
 </div>
 </article>
@@ -119,5 +195,7 @@
 <script src="../assets/glossary.js"></script>
 <script src="../assets/sections.js"></script>
 <script src="../assets/site.js"></script>
+<script src="../assets/flowmap.js"></script>
+<script src="../assets/instrument-maps.js"></script>
 </body>
 </html>

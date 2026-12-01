@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Instrument plumbing maps · How the US Economy Works</title>
-<meta name="description" content="Follow the cash, collateral and settlement legs of repo, FX swaps, Treasury trades, Fed facilities and other financial instruments.">
+<meta name="description" content="Interactive maps of thirteen financial instruments: follow the cash and the collateral, leg by leg, through fed funds, repo, central clearing, FX, cross-currency basis swaps, the Treasury basis trade, Treasury settlement, the TGA, the Fed’s facilities, bond ETFs and equity financing.">
 <meta name="theme-color" content="#E8EDE5">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/site.css">
@@ -17,12 +17,12 @@
 <header class="chap-head">
   <p class="kicker">Part 6 · The plumbing</p>
   <h1>Instrument plumbing maps</h1>
-  <p class="dek">Follow the cash, collateral, securities and coupon payments through each transaction.</p>
+  <p class="dek">Thirteen trades, drawn box by box. Follow the cash and the collateral through each leg, then read the deep dive behind it.</p>
 </header>
-<div class="chap-grid">
-<nav class="instrument-index" aria-label="Instrument maps">
-  <h2>On this page</h2>
-  <ul>
+<div class="wrapw im-text"><div class="prose">
+<p class="lead-in">Every map works the same way. Boxes are the institutions and contracts involved. Green arrows carry cash and gold arrows carry securities or collateral, each pointing to whoever receives them. Dashed arrows are contracts or instructions, where nothing is paid. Tap a box or an arrow to see what it does, or press a button above a map to step through the trade in order. For how all these venues fit together, see the <a href="map.html#plumbing">plumbing map</a>.</p>
+<nav class="im-index" aria-label="Maps on this page">
+  <ol>
     <li><a href="#fed-funds">Fed funds and the cash rate hierarchy</a></li>
     <li><a href="#repo">Treasury repo and reverse repo</a></li>
     <li><a href="#clearing">Bilateral and centrally cleared repo</a></li>
@@ -36,14 +36,19 @@
     <li><a href="#global-backstops">Central bank swap lines and FIMA repo</a></li>
     <li><a href="#shadow-cash">Bond ETF shares and underlying securities</a></li>
     <li><a href="#equity-repo">Financing and borrowing equities</a></li>
-  </ul>
+  </ol>
 </nav>
-<article class="prose instrument-maps">
-<p class="lead-in">Each arrow starts with the sender and ends with the receiver. Paired arrows under the same stage can settle together. The diagrams focus on a representative trade. See the <a href="map.html#plumbing">market-wide map</a> for how the venues and institutions fit together.</p>
+</div></div>
 
-<section aria-labelledby="fed-funds">
+<section class="im-sec" aria-labelledby="fed-funds">
+<div class="wrapw im-text"><div class="prose">
 <h2 id="fed-funds">Fed funds and the cash rate hierarchy</h2>
 <p>The same dollar earns different rates depending on who can hold it, whether the loan is secured, and which facility the institution can use.</p>
+</div></div>
+<div class="wrapw"><div class="imap" data-imap="fed-funds"></div></div>
+<div class="wrapw im-text"><div class="prose">
+<p class="im-note">The effective fed funds rate summarizes eligible unsecured loans. SOFR summarizes specified Treasury repo trades. Interest on reserves and the ON RRP offering rate apply to different counterparties, so access and balance sheet costs matter.</p>
+<details class="im-words"><summary>The legs in words</summary>
 <figure class="instrument-map">
   <dl class="instrument-lanes">
     <div>
@@ -79,14 +84,20 @@
       </dd>
     </div>
   </dl>
-  <figcaption>The effective fed funds rate summarizes eligible unsecured loans. SOFR summarizes specified Treasury repo trades. Interest on reserves and the ON RRP offering rate apply to different counterparties, so access and balance sheet costs matter.</figcaption>
 </figure>
-<p class="instrument-links"><a href="learn/money-markets.html#fhlb">Money markets and the rate hierarchy</a> · <a href="https://www.conks.plumbing/p/infographics-the-fed-funds-arbitrage">Conks’ Fed funds arbitrage diagrams</a></p>
+</details>
+<p class="im-links"><span>Deep dive:</span> <a href="learn/money-markets.html#dd-fhlb">Where the Home Loan Banks’ cash goes</a> <span class="sep">·</span> <span>Chapter:</span> <a href="learn/money-markets.html">Money markets and the rate hierarchy</a></p>
+</div></div>
 </section>
-
-<section aria-labelledby="repo">
+<section class="im-sec" aria-labelledby="repo">
+<div class="wrapw im-text"><div class="prose">
 <h2 id="repo">Treasury repo and reverse repo</h2>
 <p>The dealer borrows $98 against $100 of Treasury market value. The $2 difference is a 2% haircut measured as a fraction of collateral value.</p>
+</div></div>
+<div class="wrapw"><div class="imap" data-imap="repo"></div></div>
+<div class="wrapw im-text"><div class="prose">
+<p class="im-note">The dealer calls this a repo. The cash lender calls the same trade a reverse repo. In a triparty trade, the agent applies collateral eligibility rules, values and allocates securities, and settles cash and securities on its books. A specific-issue trade can instead be driven by demand to borrow a particular bond.</p>
+<details class="im-words"><summary>The legs in words</summary>
 <figure class="instrument-map">
   <dl class="instrument-lanes">
     <div>
@@ -116,14 +127,20 @@
       </dd>
     </div>
   </dl>
-  <figcaption>The dealer calls this a repo. The cash lender calls the same trade a reverse repo. In a triparty trade, the agent applies collateral eligibility rules, values and allocates securities, and settles cash and securities on its books. A specific-issue trade can instead be driven by demand to borrow a particular bond.</figcaption>
 </figure>
-<p class="instrument-links"><a href="learn/repo.html">How the repo market works</a> · <a href="https://www.conks.plumbing/p/the-triparty-repo-market">Conks’ triparty repo diagrams</a></p>
+</details>
+<p class="im-links"><span>Deep dive:</span> <a href="learn/repo.html#dd-triparty-day">A day in triparty, and the repo rate ladder</a> <span class="sep">·</span> <span>Chapter:</span> <a href="learn/repo.html">How the repo market works</a></p>
+</div></div>
 </section>
-
-<section aria-labelledby="clearing">
+<section class="im-sec" aria-labelledby="clearing">
+<div class="wrapw im-text"><div class="prose">
 <h2 id="clearing">Bilateral and centrally cleared repo</h2>
 <p>Execution, clearing and settlement are distinct. A CCP becomes a counterparty only after it accepts the trade or leg under its rules.</p>
+</div></div>
+<div class="wrapw"><div class="imap" data-imap="clearing"></div></div>
+<div class="wrapw im-text"><div class="prose">
+<p class="im-note">FICC's guarantee applies only to novated obligations. For example, the opening leg of a same-day done-with Sponsored DVP trade can settle bilaterally, while the closing leg is cleared. Interdealer GCF is centrally cleared even though settlement uses triparty infrastructure.</p>
+<details class="im-words"><summary>The legs in words</summary>
 <figure class="instrument-map">
   <dl class="instrument-lanes">
     <div>
@@ -161,14 +178,20 @@
       </dd>
     </div>
   </dl>
-  <figcaption>FICC's guarantee applies only to novated obligations. For example, the opening leg of a same-day done-with Sponsored DVP trade can settle bilaterally, while the closing leg is cleared. Interdealer GCF is centrally cleared even though settlement uses triparty infrastructure.</figcaption>
 </figure>
-<p class="instrument-links"><a href="learn/clearing.html#trade-lifecycle">Clearing models and the trade lifecycle</a> · <a href="https://www.conks.plumbing/p/infographics-sponsored-repo">Conks’ sponsored repo diagrams</a></p>
+</details>
+<p class="im-links"><span>Deep dive:</span> <a href="learn/clearing.html#deep-dive">Rewiring the repo chains for the clearing mandate</a> <span class="sep">·</span> <span>Chapter:</span> <a href="learn/clearing.html#sponsored">Sponsored and agent clearing</a></p>
+</div></div>
 </section>
-
-<section aria-labelledby="fx-spot">
+<section class="im-sec" aria-labelledby="fx-spot">
+<div class="wrapw im-text"><div class="prose">
 <h2 id="fx-spot">Spot FX and payment versus payment</h2>
 <p>A euro-area importer buys dollars from a dealer to pay an invoice. Trade execution sets the price, and settlement delivers the currencies.</p>
+</div></div>
+<div class="wrapw"><div class="imap" data-imap="fx-spot"></div></div>
+<div class="wrapw im-text"><div class="prose">
+<p class="im-note">A dealer can offset the trade with another customer or dealer. Where payment-versus-payment is used, final settlement of either leg is conditional on final settlement of the other. CLS settles eligible trades submitted by members or their clients. Some currencies and trades use other arrangements.</p>
+<details class="im-words"><summary>The legs in words</summary>
 <figure class="instrument-map">
   <dl class="instrument-lanes">
     <div>
@@ -196,14 +219,20 @@
       </dd>
     </div>
   </dl>
-  <figcaption>A dealer can offset the trade with another customer or dealer. Where payment-versus-payment is used, final settlement of either leg is conditional on final settlement of the other. CLS settles eligible trades submitted by members or their clients. Some currencies and trades use other arrangements.</figcaption>
 </figure>
-<p class="instrument-links"><a href="learn/currency-markets.html">How currency markets work</a> · <a href="https://www.conks.plumbing/p/infographics-the-foreign-exchange">Conks’ FX market diagrams</a></p>
+</details>
+<p class="im-links"><span>Deep dive:</span> <a href="learn/offshore-dollar.html#dd-cls">How FX settles, and why CLS exists</a> <span class="sep">·</span> <span>Chapter:</span> <a href="learn/currency-markets.html">How currency markets work</a></p>
+</div></div>
 </section>
-
-<section aria-labelledby="fx-swap">
+<section class="im-sec" aria-labelledby="fx-swap">
+<div class="wrapw im-text"><div class="prose">
 <h2 id="fx-swap">FX swaps and dollar rollover</h2>
 <p>The two settlements use rates agreed on the same trade date. Here, the bank is borrowing dollars for the interval between them.</p>
+</div></div>
+<div class="wrapw"><div class="imap" data-imap="fx-swap"></div></div>
+<div class="wrapw im-text"><div class="prose">
+<p class="im-note">The difference between the near and far rates embeds the relative funding cost. If the bank finances a longer-lived asset, it must find dollars at the far date by rolling the swap or by using other funding. Contractual FX protection leaves that liquidity need in place.</p>
+<details class="im-words"><summary>The legs in words</summary>
 <figure class="instrument-map">
   <dl class="instrument-lanes">
     <div>
@@ -233,14 +262,20 @@
       </dd>
     </div>
   </dl>
-  <figcaption>The difference between the near and far rates embeds the relative funding cost. If the bank finances a longer-lived asset, it must find dollars at the far date by rolling the swap or by using other funding. Contractual FX protection leaves that liquidity need in place.</figcaption>
 </figure>
-<p class="instrument-links"><a href="learn/offshore-dollar.html#fx-swaps">The offshore dollar</a> · <a href="https://www.conks.plumbing/p/infographics-the-foreign-exchange">Conks’ FX swap diagrams</a></p>
+</details>
+<p class="im-links"><span>Deep dive:</span> <a href="learn/offshore-dollar.html#dd-dealer-ladder">Who lends dollars when they get scarce</a> <span class="sep">·</span> <span>Chapter:</span> <a href="learn/offshore-dollar.html#fx-swaps">FX swaps</a></p>
+</div></div>
 </section>
-
-<section aria-labelledby="currency-basis">
+<section class="im-sec" aria-labelledby="currency-basis">
+<div class="wrapw im-text"><div class="prose">
 <h2 id="currency-basis">Cross-currency basis swap</h2>
 <p>This illustration uses constant notionals and puts the spread on the euro leg. The SOFR leg is flat.</p>
+</div></div>
+<div class="wrapw"><div class="imap" data-imap="currency-basis"></div></div>
+<div class="wrapw im-text"><div class="prose">
+<p class="im-note">A negative basis reduces the EUR coupon received by the dollar borrower. Resettable swaps can also exchange principal adjustments over the life of the trade. An issuer that has raised dollars and wants euros takes the opposite side of this financing flow.</p>
+<details class="im-words"><summary>The legs in words</summary>
 <figure class="instrument-map">
   <dl class="instrument-lanes">
     <div>
@@ -283,14 +318,20 @@
       </dd>
     </div>
   </dl>
-  <figcaption>A negative basis reduces the EUR coupon received by the dollar borrower. Resettable swaps can also exchange principal adjustments over the life of the trade. An issuer that has raised dollars and wants euros takes the opposite side of this financing flow.</figcaption>
 </figure>
-<p class="instrument-links"><a href="learn/cross-currency-basis.html#cash-flows">The cross-currency basis primer</a> · <a href="https://www.conks.plumbing/p/primer-the-cross-currency-basis">Conks’ currency-swap flow diagrams</a></p>
+</details>
+<p class="im-links"><span>Deep dive:</span> <a href="learn/cross-currency-basis.html#cash-flows">The cash flows of a basis swap</a> <span class="sep">·</span> <span>Chapter:</span> <a href="learn/cross-currency-basis.html">Cross-currency basis swaps</a></p>
+</div></div>
 </section>
-
-<section aria-labelledby="treasury-basis">
+<section class="im-sec" aria-labelledby="treasury-basis">
+<div class="wrapw im-text"><div class="prose">
 <h2 id="treasury-basis">Treasury cash–futures basis trade</h2>
 <p>A fund buys a deliverable Treasury, borrows against it, and takes a short futures position. Cash financing and futures margin settle on separate timetables.</p>
+</div></div>
+<div class="wrapw"><div class="imap" data-imap="treasury-basis"></div></div>
+<div class="wrapw im-text"><div class="prose">
+<p class="im-note">At exit the fund closes or delivers into the futures and unwinds repo. A duration hedge can offset price sensitivity while an adverse basis move, margin call or skipped repo roll still requires cash.</p>
+<details class="im-words"><summary>The legs in words</summary>
 <figure class="instrument-map">
   <dl class="instrument-lanes">
     <div>
@@ -326,14 +367,20 @@
       </dd>
     </div>
   </dl>
-  <figcaption>At exit the fund closes or delivers into the futures and unwinds repo. A duration hedge can offset price sensitivity while an adverse basis move, margin call or skipped repo roll still requires cash.</figcaption>
 </figure>
-<p class="instrument-links"><a href="learn/basis-trade.html">Hedge funds and the basis trade</a> · <a href="https://www.conks.plumbing/p/infographics-relative-value-trading">Conks’ relative-value trade diagrams</a></p>
+</details>
+<p class="im-links"><span>Deep dive:</span> <a href="learn/basis-trade.html#deep-dive">The basis trade’s arithmetic and where it breaks</a> <span class="sep">·</span> <span>Chapter:</span> <a href="learn/basis-trade.html#why-futures">The basis trade, step by step</a></p>
+</div></div>
 </section>
-
-<section aria-labelledby="treasury-settlement">
+<section class="im-sec" aria-labelledby="treasury-settlement">
+<div class="wrapw im-text"><div class="prose">
 <h2 id="treasury-settlement">Treasury securities settlement</h2>
 <p>Fedwire Securities is the top tier of Treasury book-entry settlement. A customer usually accesses it through a dealer, broker or custodian.</p>
+</div></div>
+<div class="wrapw"><div class="imap" data-imap="treasury-settlement"></div></div>
+<div class="wrapw im-text"><div class="prose">
+<p class="im-note">The Fed and participating institutions keep different tiers of the securities ledger. Customer trades within one custodian may be internal book transfers. A cleared trade can settle a net obligation rather than each original gross trade.</p>
+<details class="im-words"><summary>The legs in words</summary>
 <figure class="instrument-map">
   <dl class="instrument-lanes">
     <div>
@@ -366,14 +413,20 @@
       </dd>
     </div>
   </dl>
-  <figcaption>The Fed and participating institutions keep different tiers of the securities ledger. Customer trades within one custodian may be internal book transfers. A cleared trade can settle a net obligation rather than each original gross trade.</figcaption>
 </figure>
-<p class="instrument-links"><a href="learn/treasury-market.html#settlement-infrastructure">How Treasury trades settle</a> · <a href="https://www.conks.plumbing/p/infographics-how-us-government-securities">Conks’ Fedwire diagrams</a></p>
+</details>
+<p class="im-links"><span>Deep dive:</span> <a href="learn/treasury-market.html#deep-dive">From paper bonds to Fedwire</a> <span class="sep">·</span> <span>Chapter:</span> <a href="learn/treasury-market.html#settlement-infrastructure">How a Treasury trade gets to Fedwire</a></p>
+</div></div>
 </section>
-
-<section aria-labelledby="tga">
+<section class="im-sec" aria-labelledby="tga">
+<div class="wrapw im-text"><div class="prose">
 <h2 id="tga">Treasury taxes, spending and buybacks</h2>
 <p>The Treasury General Account (TGA) and bank reserves are separate Federal Reserve liabilities. Treasury payments can change their mix.</p>
+</div></div>
+<div class="wrapw"><div class="imap" data-imap="tga"></div></div>
+<div class="wrapw im-text"><div class="prose">
+<p class="im-note">Treasury auction settlement can also refill the TGA. The reserve impact depends on the source of the auction cash and other concurrent flows, such as changes in overnight reverse repo. Investing excess Treasury cash in market repo would be a separate policy.</p>
+<details class="im-words"><summary>The legs in words</summary>
 <figure class="instrument-map">
   <dl class="instrument-lanes">
     <div>
@@ -406,14 +459,20 @@
       </dd>
     </div>
   </dl>
-  <figcaption>Treasury auction settlement can also refill the TGA. The reserve impact depends on the source of the auction cash and other concurrent flows, such as changes in overnight reverse repo. Investing excess Treasury cash in market repo would be a separate policy.</figcaption>
 </figure>
-<p class="instrument-links"><a href="learn/backstops.html#treasury-cash-management">Treasury cash management</a> · <a href="https://www.conks.plumbing/p/infographics-the-tga-drawdown">Conks’ TGA drawdown diagrams</a></p>
+</details>
+<p class="im-links"><span>Deep dive:</span> <a href="learn/backstops.html#dd-buybacks">How Treasury cash moves reserves</a> <span class="sep">·</span> <span>Chapter:</span> <a href="learn/backstops.html#treasury-cash-management">Treasury cash management</a></p>
+</div></div>
 </section>
-
-<section aria-labelledby="fed-repo">
+<section class="im-sec" aria-labelledby="fed-repo">
+<div class="wrapw im-text"><div class="prose">
 <h2 id="fed-repo">The Fed’s domestic liquidity backstops</h2>
 <p>The Fed can absorb cash through overnight reverse repo or lend it through standing repo and the discount window.</p>
+</div></div>
+<div class="wrapw"><div class="imap" data-imap="fed-repo"></div></div>
+<div class="wrapw im-text"><div class="prose">
+<p class="im-note">In Fed repo and reverse repo, the cash and securities legs reverse at maturity. Window collateral can include eligible loans as well as securities. Two different firms can face different effective borrowing limits on the same day because of access, timing, collateral and intermediation costs.</p>
+<details class="im-words"><summary>The legs in words</summary>
 <figure class="instrument-map">
   <dl class="instrument-lanes">
     <div>
@@ -441,14 +500,20 @@
       </dd>
     </div>
   </dl>
-  <figcaption>In Fed repo and reverse repo, the cash and securities legs reverse at maturity. Window collateral can include eligible loans as well as securities. Two different firms can face different effective borrowing limits on the same day because of access, timing, collateral and intermediation costs.</figcaption>
 </figure>
-<p class="instrument-links"><a href="learn/backstops.html">The Fed’s backstops</a> · <a href="https://www.conks.plumbing/p/infographics-the-mechanics-of-the">Conks’ Fed liquidity diagrams</a></p>
+</details>
+<p class="im-links"><span>Deep dive:</span> <a href="learn/backstops.html#deep-dive">Inside the Fed’s facilities</a> <span class="sep">·</span> <span>Chapter:</span> <a href="learn/backstops.html#toolkit">The Fed’s toolkit at a glance</a></p>
+</div></div>
 </section>
-
-<section aria-labelledby="global-backstops">
+<section class="im-sec" aria-labelledby="global-backstops">
+<div class="wrapw im-text"><div class="prose">
 <h2 id="global-backstops">Central bank swap lines and FIMA repo</h2>
 <p>The Fed can provide dollars to foreign official counterparties against a partner currency or against Treasury securities.</p>
+</div></div>
+<div class="wrapw"><div class="imap" data-imap="global-backstops"></div></div>
+<div class="wrapw im-text"><div class="prose">
+<p class="im-note">In a swap line, the partner central bank owes the Fed and bears credit risk on its own onward lending. FIMA repo gives approved foreign official accounts a way to raise dollars against Treasuries without selling the bonds outright.</p>
+<details class="im-words"><summary>The legs in words</summary>
 <figure class="instrument-map">
   <dl class="instrument-lanes">
     <div>
@@ -481,14 +546,20 @@
       </dd>
     </div>
   </dl>
-  <figcaption>In a swap line, the partner central bank owes the Fed and bears credit risk on its own onward lending. FIMA repo gives approved foreign official accounts a way to raise dollars against Treasuries without selling the bonds outright.</figcaption>
 </figure>
-<p class="instrument-links"><a href="learn/offshore-dollar.html#backstops">The Fed’s global dollar backstops</a> · <a href="https://www.conks.plumbing/p/infographics-the-plumbing-of-global">Conks’ global dollar swap diagrams</a></p>
+</details>
+<p class="im-links"><span>Deep dive:</span> <a href="learn/offshore-dollar.html#dd-fima">Swap lines and FIMA repo, step by step</a> <span class="sep">·</span> <span>Chapter:</span> <a href="learn/offshore-dollar.html#backstops">The Fed’s backstops for the world</a></p>
+</div></div>
 </section>
-
-<section aria-labelledby="shadow-cash">
+<section class="im-sec" aria-labelledby="shadow-cash">
+<div class="wrapw im-text"><div class="prose">
 <h2 id="shadow-cash">Bond ETF shares and underlying securities</h2>
 <p>ETF shares can trade while the bonds in the fund trade over the counter. The primary creation and redemption mechanism links the two markets.</p>
+</div></div>
+<div class="wrapw"><div class="imap" data-imap="shadow-cash"></div></div>
+<div class="wrapw im-text"><div class="prose">
+<p class="im-note">ETF shares and swaps can transfer risk without a contemporaneous trade in each bond. The ability to assemble, finance or redeem the basket still matters when the arbitrage incentive is large or balance sheet capacity is scarce.</p>
+<details class="im-words"><summary>The legs in words</summary>
 <figure class="instrument-map">
   <dl class="instrument-lanes">
     <div>
@@ -526,14 +597,20 @@
       </dd>
     </div>
   </dl>
-  <figcaption>ETF shares and swaps can transfer risk without a contemporaneous trade in each bond. The ability to assemble, finance or redeem the basket still matters when the arbitrage incentive is large or balance sheet capacity is scarce.</figcaption>
 </figure>
-<p class="instrument-links"><a href="learn/basis-trade.html#shadow-cash">Bond ETFs and the shadow cash market</a> · <a href="https://www.conks.plumbing/p/infographics-shadow-cash-trades-and">Conks’ shadow cash diagrams</a></p>
+</details>
+<p class="im-links"><span>Deep dive:</span> <a href="learn/basis-trade.html#dd-shadow-cash">How ETF arbitrage moves bonds</a> <span class="sep">·</span> <span>Chapter:</span> <a href="learn/basis-trade.html#shadow-cash">The “shadow cash” market</a></p>
+</div></div>
 </section>
-
-<section aria-labelledby="equity-repo">
+<section class="im-sec" aria-labelledby="equity-repo">
+<div class="wrapw im-text"><div class="prose">
 <h2 id="equity-repo">Financing and borrowing equities</h2>
 <p>Equity repo and securities lending both move securities temporarily. A dealer may connect long clients that need financing and short sellers that need shares.</p>
+</div></div>
+<div class="wrapw"><div class="imap" data-imap="equity-repo"></div></div>
+<div class="wrapw im-text"><div class="prose">
+<p class="im-note">The financing and stock loans are separate contracts, even if a dealer economically offsets exposures. Haircuts, borrow fees, collateral reinvestment, substitution and recalls depend on the agreement. An equity total-return swap is a derivative route to similar market exposure.</p>
+<details class="im-words"><summary>The legs in words</summary>
 <figure class="instrument-map">
   <dl class="instrument-lanes">
     <div>
@@ -569,18 +646,22 @@
       </dd>
     </div>
   </dl>
-  <figcaption>The financing and stock loans are separate contracts, even if a dealer economically offsets exposures. Haircuts, borrow fees, collateral reinvestment, substitution and recalls depend on the agreement. An equity total-return swap is a derivative route to similar market exposure.</figcaption>
 </figure>
-<p class="instrument-links"><a href="learn/repo.html#equity-financing">Equity repo and securities lending</a> · <a href="https://www.conks.plumbing/p/infographics-the-equity-repo-complex">Conks’ equity repo diagrams</a></p>
+</details>
+<p class="im-links"><span>Deep dive:</span> <a href="learn/repo.html#dd-equity">Financing stocks: repo, stock loan and swaps</a> <span class="sep">·</span> <span>Chapter:</span> <a href="learn/repo.html#equity-financing">Equity repo and securities lending</a></p>
+</div></div>
 </section>
 
-</article>
-</div>
+<div class="wrapw im-text"><div class="prose">
+<p class="updated">Rates are illustrative, set near the Fed’s range in November 2026 (3.75% to 4.00%). Amounts are round numbers chosen for the example. See <a href="sources.html">Sources</a>.</p>
+</div></div>
 </main>
 <footer class="site-foot"></footer>
 <script src="assets/icons.js"></script>
 <script src="assets/glossary.js"></script>
 <script src="assets/sections.js"></script>
 <script src="assets/site.js"></script>
+<script src="assets/flowmap.js"></script>
+<script src="assets/instrument-maps.js"></script>
 </body>
 </html>

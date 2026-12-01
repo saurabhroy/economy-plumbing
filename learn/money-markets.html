@@ -149,7 +149,7 @@
 <h2 id="sofr-effr-basis">The SOFR–EFFR basis across dates</h2>
 <p>A single overnight print measures one realized interval. For a forward-looking comparison, match the delivery month of one-month SOFR futures and 30-day fed funds futures. Both settle to a monthly arithmetic average of daily reference rates, with the contract methodology governing weekends and holidays. Three-month SOFR futures use compounded SOFR over a different reference period. A futures-implied spread can also reflect risk compensation, liquidity and settlement conventions. <a href="https://www.cmegroup.com/markets/interest-rates/stirs/one-month-sofr.contractSpecs.html">CME one-month SOFR contract</a>. <a href="https://www.cmegroup.com/markets/interest-rates/stirs/30-day-federal-fund.contractSpecs.html">CME fed funds contract</a>.</p>
 <p>Suppose the economic spread is +20 basis points in July and +10 in September. The July-minus-September spread is +10 basis points in rate terms and −0.10 in the corresponding SOFR-minus-fed-funds futures price spread. State both leg order and units. A steepener or flattener compares month-specific spreads, so it can gain or lose even when the overall level of the basis barely changes.</p>
-<p>A turn is a funding interval that crosses a reporting date. Month-end and year-end pricing can affect several calendar days of a monthly average, especially over a weekend or holiday. Coupon settlements, taxes, bill supply, ON RRP alternatives and dealer capacity can move the spread without a change in the policy target. Compare TGCR, SOFR percentiles, volumes and facility use before attributing it to a reserve shortage. <a href="https://www.conks.plumbing/p/the-sofr-ff-basis">Conks’ SOFR–fed funds primer</a>.</p>
+<p>A turn is a funding interval that crosses a reporting date. Month-end and year-end pricing can affect several calendar days of a monthly average, especially over a weekend or holiday. Coupon settlements, taxes, bill supply, ON RRP alternatives and dealer capacity can move the spread without a change in the policy target. Compare TGCR, SOFR percentiles, volumes and facility use before attributing it to a reserve shortage.</p>
 
 <h2 id="reserves">How many reserves are enough?</h2>
 <p>The whole floor system depends on reserves being <span class="g" data-g="ample-reserves">ample</span>: enough that banks aren't scrambling for them, but not so many that the Fed's balance sheet is larger than it needs to be. Nobody knows the exact line in advance. The Fed found it the hard way in September 2019: reserves had fallen below 9% of GDP, a big Treasury coupon settlement landed on a corporate tax date, and overnight repo spiked to 5.25% in a single morning.</p>
@@ -170,6 +170,49 @@
 <p>FHLB discount notes and bonds raise cash for the system. A member advance is a separate collateralized loan. An FHLB can place excess cash in fed funds or repo, weighing the rate, credit limits, available collateral and its own liquidity needs. A bank may keep proceeds as reserves or lend across another market. The bank's gross spread is before intermediation costs and the lender retains counterparty exposure on an unsecured fed funds trade. <a href="../plumbing-maps.html#fed-funds">Map of the funding routes</a>.</p>
 <p>Aggregate reserves can look ample while one bank needs cash before settlement. Treasury and repo settlement, payment queues and daylight credit shape a bank's intraday need for reserve balances. Fed funds, private repo and standing repo may all move cash, but their cutoffs, eligible participants and credit arrangements differ. An overnight benchmark cannot reveal every intraday bottleneck. <a href="repo.html#intraday">A day in the repo market</a>.</p>
 
+<h2 id="deep-dive" class="dd-head">Deep dive: how the money moved from unsecured to secured</h2>
+<p class="lead-in">Twenty years ago the center of the dollar money market was banks lending to each other on trust. Today it's repo against Treasuries, with the Fed at both edges. This section explains how that happened, follows the Home Loan Banks' cash through what's left of fed funds, and shows why big banks now want reserves during the day, not just overnight.</p>
+
+<h3 id="dd-before">Fed funds before and after 2008</h3>
+<p>Before the crisis, fed funds was a busy market, often well over $200 billion a day. Reserves were scarce and earned nothing, so banks kept as few as possible. The big money-center banks ran short most days and borrowed from hundreds of regional and community banks with a little to spare. The fed funds rate really was the price of reserves, and the Fed steered it by adding or draining a few billion dollars.</p>
+<p>Four changes, all within a few years, emptied that market:</p>
+<ul>
+  <li><b>Reserves became plentiful.</b> Quantitative easing paid for bonds with new reserves. Most banks had more than they needed, so few had to borrow.</li>
+  <li><b>Reserves started earning interest.</b> From October 2008 the Fed paid interest on reserves. A bank had little reason to lend reserves overnight for less than it earned keeping them.</li>
+  <li><b>Lending to a bank became expensive.</b> Under the post-crisis rules, an unsecured loan to another bank needs capital against it, counts against the leverage ratio, and gets little credit in liquidity rules. Since 2011 the FDIC also charges deposit insurance assessments on almost all of a bank's liabilities, not just its deposits, so borrowing fed funds costs a US bank more.</li>
+  <li><b>The benchmark lost its credibility.</b> LIBOR, the unsecured interbank rate the world priced off, turned out to be partly a survey of what banks chose to report, and traders at several banks were caught rigging it.</li>
+</ul>
+<p>Cash moved to secured lending instead. The 2016 money fund reforms pushed in the same direction: about $1 trillion left prime funds, which bought bank IOUs, for government funds, which lend in repo and buy Treasury bills. SOFR replaced LIBOR. What's left of fed funds is one trade, described next.</p>
+<div class="box myth">
+  <p class="bh">The catch with a secured benchmark</p>
+  <p>SOFR is close to risk-free, so it doesn't rise when banks look shaky. In March 2020 unsecured bank borrowing costs jumped while SOFR fell with the Fed's rate cuts. Lenders who wanted a rate that reflected bank credit tried credit-sensitive alternatives, such as Bloomberg's BSBY. Few took hold, and BSBY was discontinued in November 2024.</p>
+</div>
+
+<h3 id="dd-fhlb">Where the Home Loan Banks' cash goes</h3>
+<p>The 11 Federal Home Loan Banks raise money cheaply because investors treat their debt as close to government debt. Government money funds are the biggest buyers of their short-term <b>discount notes</b>. The FHLBs keep part of what they raise as a liquidity buffer, so they can make advances to members at short notice. That buffer has to sit somewhere overnight, and the FHLBs' Fed accounts pay nothing. So every afternoon each FHLB chooses where to lend it:</p>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th scope="col">Outlet</th><th scope="col">Borrower</th><th scope="col">Secured?</th><th scope="col">Typical rate</th></tr></thead>
+<tbody>
+<tr><th scope="row">Fed funds</th><td>US branches of foreign banks, which keep the cash at the Fed and earn IORB</td><td>No</td><td>Lowest: a basis point or two below IORB</td></tr>
+<tr><th scope="row">Overnight repo</th><td>Dealers, in triparty or as a sponsored member of FICC</td><td>Yes, Treasuries</td><td>Chosen when it pays more than fed funds</td></tr>
+<tr><th scope="row">Interest-bearing deposits</th><td>Large US banks needing reserves to meet liquidity requirements</td><td>No</td><td>Above fed funds</td></tr>
+<tr><th scope="row">Advances</th><td>Member banks, credit unions and insurers</td><td>Yes, mortgages and securities</td><td>Highest, and the FHLBs' core business</td></tr>
+</tbody>
+</table>
+</div>
+<p>The choice links markets. When repo rates rise above fed funds, FHLBs move cash from fed funds into repo. Fewer lenders are left in fed funds, so that rate edges up too. That's how pressure in repo can reach the Fed's policy rate, even though no bank in the fed funds market is short of reserves.</p>
+<div class="box example">
+  <p class="bh">Worked example: one FHLB, $5 billion, one night</p>
+  <p>Fed funds pays 3.88% and overnight triparty repo 3.87%. The FHLB lends in fed funds: $5bn × 3.88% ÷ 360 = <b>$538,889</b>.</p>
+  <p>A week later, tax payments have drained cash and triparty repo pays 3.93%. Lending in repo instead earns $5bn × 3.93% ÷ 360 = <b>$545,833</b>, about $6,900 more for the night, and it's secured. The FHLB moves the money. The foreign bank branches that relied on it must bid a little more for fed funds, and the effective rate ticks up.</p>
+</div>
+<p class="see-map">See it on the map: <a href="../plumbing-maps.html#fed-funds">fed funds and the Home Loan Banks</a>.</p>
+
+<h3 id="dd-intraday">Liquidity during the day, not just overnight</h3>
+<p>Money market rates are quoted overnight, but banks also need reserves during the day. Payments go out over Fedwire one by one, in real time, and a bank can't always wait for incoming payments first. The Fed lends intraday by letting banks overdraw their accounts, free if the overdraft is backed by collateral, with a fee if it isn't. Large banks are also expected to show they could keep paying through a stress or a resolution, and the liquidity coverage ratio requires them to hold high-quality liquid assets at the end of each day.</p>
+<p>Reserves meet all of those needs at once, instantly. Treasuries need to be sold or financed first. So the biggest banks hold far more reserves than they need overnight. That demand is a large part of why the Fed's estimate of "ample" reserves turned out higher than expected in 2019, and why reserves can feel scarce while the total still looks large. Deposits from the FHLBs are one way big banks top up during the day.</p>
+
 <div class="box key">
 <p class="bh">Key takeaways</p>
 <ul>
@@ -188,7 +231,7 @@
   <li>Roberto Perli, <a href="https://www.newyorkfed.org/newsevents/speeches/2026/per260519">Reserve Management and the Fed's System Open Market Account</a>, May 19, 2026.</li>
   <li>Federal Reserve, FEDS Notes, <a href="https://www.federalreserve.gov/econres/notes/feds-notes/repo-markets-and-the-feds-balance-sheet-implications-for-monetary-policy-implementation-20260826.html">Repo Markets and the Fed's Balance Sheet</a> (August 2026).</li>
   <li>Alternative Reference Rates Committee, <a href="https://www.newyorkfed.org/arrc">the transition from LIBOR to SOFR</a>.</li>
-  <li>Conks, <a href="https://www.conks.plumbing/p/demystifying-money-markets">Demystifying Money Markets</a> (2023), <a href="https://www.conks.plumbing/p/the-sofr-ff-basis">Primer: The SOFR/FF Basis</a> (2026), <a href="https://www.conks.plumbing/p/infographics-the-global-dollar-rates-ef1">The Global Dollar Rates Hierarchy</a> (2025) and <a href="https://www.conks.plumbing/p/infographics-the-fhlb-federal-home">The FHLB Money Market Nexus</a> (2026).</li>
+  <li>Conks, <i>Demystifying Money Markets</i> (2023), <i>Primer: The SOFR/FF Basis</i> (2026), <i>The Global Dollar Rates Hierarchy</i> (2025) and <i>The FHLB Money Market Nexus</i> (2026). Used with permission.</li>
   <li>Zoltan Pozsar, <i>Global Money Notes</i> (Credit Suisse, 2015–2021), and Perry Mehrling's course <i>Economics of Money and Banking</i>.</li>
 </ul>
 </div>

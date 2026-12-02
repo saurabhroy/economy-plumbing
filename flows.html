@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who funds whom: the financial flows map · How the US Economy Works</title>
+<meta name="description" content="Interactive maps of US financial claims: who funds whom inside the US, from the Federal Reserve's From-Whom-to-Whom data, and money across borders by country, from Treasury International Capital (TIC) data. With the full matrix, a reconciliation and the source files.">
+<meta property="og:title" content="Who funds whom: the financial flows map">
+<meta property="og:description" content="$426 trillion of claims between 14 groups of the US economy, and $61 trillion of securities crossing its border, drawn from Federal Reserve and Treasury data.">
+<meta property="og:site_name" content="How the US Economy Works">
+<meta property="og:image" content="https://saurabhroy.github.io/economy-plumbing/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="How the US economy works: a free, plain-English, interactive guide to money, banks, governments and global markets.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-root="" data-page="flows">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><div class="topbar-in"><a class="brand" href="index.html">How the US Economy Works</a><a class="tb-btn" href="index.html#chapters">Chapters</a></div></header>
+<main id="main">
+<header class="chap-head">
+  <p class="kicker">Reference · Maps</p>
+  <h1>Who funds whom</h1>
+  <p class="dek">Every financial claim is someone's asset and someone else's debt. These maps follow those claims between the big groups of the US economy, and across its border country by country, using the Federal Reserve's and the Treasury's own data.</p>
+</header>
+
+<div class="chap-grid" style="grid-template-columns:minmax(0,760px);justify-content:center">
+<article class="prose">
+<h2 id="inside">Inside the US</h2>
+<p>The Federal Reserve's <a href="https://www.federalreserve.gov/releases/efa/fwtw.htm">From-Whom-to-Whom</a> data, part of its Enhanced Financial Accounts, splits every instrument in the Financial Accounts of the United States by who issued it and who holds it. Grouped here into 14 sectors, that's about <b>$426 trillion</b> of claims at the end of June 2026, roughly 14 times GDP.</p>
+<p>An arrow from households to nonfinancial business means households own claims on businesses, mostly shares, so money went from the first to the second. Drag the slider back to 1960 to watch the system grow, switch to <b>net between each pair</b> to see who ultimately funds whom, or pick one instrument.</p>
+</article>
+</div>
+
+<div id="fwtwFull" class="fl"></div>
+
+<div class="chap-grid" style="grid-template-columns:minmax(0,760px);justify-content:center">
+<article class="prose">
+<h3>What stands out, mid-2026</h3>
+<ul>
+  <li><b>Households are the ultimate lenders.</b> They hold about $154 trillion of claims and owe $22 trillion, mainly mortgages. Most of what they hold is ownership of businesses ($52 trillion, in shares and in partnerships and family firms), pension entitlements ($31 trillion), mutual fund and ETF shares ($21 trillion) and bank deposits ($14 trillion).</li>
+  <li><b>Businesses and the federal government are the ultimate borrowers.</b> Nonfinancial business owes $143 trillion, most of it equity; the federal government owes $35 trillion, including $29 trillion of Treasury securities whose holders the accounts identify (they record $30.9 trillion issued).</li>
+  <li><b>Foreigners are the largest single holder of Treasuries:</b> $9.3 trillion, against $4.1 trillion at the Fed and $3.3 trillion in money market funds.</li>
+  <li><b>The world's share has grown.</b> The rest of the world held 3.6% of all claims in 1980, 8.8% in 2000 and 15% now. It holds $64 trillion of US claims and owes $44 trillion to US holders.</li>
+  <li><b>Finance is mostly pass-through.</b> Banks, funds, pensions and insurers each hold about as much as they owe. Their circles are big, but their net positions are small.</li>
+</ul>
+</article>
+</div>
+
+<div class="chap-grid" style="grid-template-columns:minmax(0,760px);justify-content:center">
+<article class="prose">
+<h2 id="world">Across the border</h2>
+<p>The rest-of-the-world circle above, broken out by country. The Treasury's <a href="https://home.treasury.gov/data/treasury-international-capital-tic-system">Treasury International Capital (TIC)</a> system reports, every month, the securities foreigners hold in the US and the foreign securities Americans hold, and the purchases and sales behind the changes. Unlike the domestic map, the <b>net purchases</b> view here is a true flow: it leaves out price and exchange-rate changes.</p>
+<p>Read the country names with care. TIC records where the holder of record sits, so custody hubs and fund domiciles such as Belgium (home of Euroclear), Luxembourg, Ireland and the Cayman Islands look far bigger than their residents' wealth. Research that looks through these structures (Coppola, Maggiori, Neiman and Schreger, 2021) reassigns much of their holdings to investors in larger economies.</p>
+</article>
+</div>
+
+<div id="ticFull" class="fl"></div>
+
+<div class="chap-grid" style="grid-template-columns:minmax(0,760px);justify-content:center">
+<article class="prose">
+<h2 id="check">Do the two sources agree?</h2>
+<p>They should, roughly: the Financial Accounts build their rest-of-the-world sector largely from TIC and the Bureau of Economic Analysis. Same date, same instruments, different methods.</p>
+<div id="recon"><p class="fl-muted">Loading…</p></div>
+<p>The gaps are small: within 4%. The Financial Accounts adjust TIC for coverage and use annual benchmark surveys, and TIC's "corporate and other" bonds include municipal bonds and private-label asset-backed securities. One instructive difference: about $2.2 trillion that Americans hold in offshore hedge funds and private debt funds, mostly in the Cayman Islands, is "foreign stock" in TIC but "hedge fund shares" in the Financial Accounts.</p>
+
+<h2 id="read">How to read these maps</h2>
+<h3>The domestic map</h3>
+<ul>
+  <li><b>They are stocks, not flows.</b> FWTW reports claims outstanding at the end of each quarter. The Fed says estimates of transactions are still being developed. The "change over a year" view is the change in outstanding claims, so it includes price changes: equity arrows swing with the stock market.</li>
+  <li><b>Many links are estimated.</b> Where the source data name both the issuer and the holder, FWTW uses them. The rest of each instrument is spread across holders in proportion to their holdings, except for pairs ruled out by what's known about the market. The Fed's <a href="https://www.federalreserve.gov/econres/notes/feds-notes/from-whom-to-whom-relationships-in-the-financial-accounts-of-the-united-states-20230324.html">FEDS Note (March 2023)</a> explains the method; the <a href="data/fwtw/fwtw_templates.xlsx">template workbook</a> shows, cell by cell, which links are known and which are proportional.</li>
+  <li><b>Negative levels are flipped.</b> A few cells are negative, usually because a sector is reported net. Following the Fed's note, each is read as the same claim with holder and issuer swapped. In June 2026 that moved $1.6 trillion, almost all of it in miscellaneous claims.</li>
+  <li><b>The Fed's discrepancy sector is left out.</b> It reconciles identified holdings with total issuance; for Treasuries, about $1.9 trillion of issuance has no identified holder.</li>
+  <li><b>The unidentified residual is left out by default.</b> $24 trillion of "unidentified miscellaneous claims" is the gap between what sectors report as miscellaneous assets and liabilities, not a measured claim. You can switch it on.</li>
+  <li><b>Equity is at market value.</b> The largest arrow on the map, households to nonfinancial business ($52 trillion), is $35 trillion of corporate shares plus $17 trillion of owners' equity in noncorporate businesses such as partnerships and family firms.</li>
+  <li><b>Groups are sums of sectors.</b> Each of the 29 Financial Accounts sectors belongs to one group: tap a circle to see which. Claims within a group, such as banks' deposits at other banks, appear as the inner disc and on the matrix diagonal.</li>
+</ul>
+<h3>The world map</h3>
+<ul>
+  <li><b>Into the US</b> is foreigners' holdings of US Treasuries (including bills), agency bonds, corporate and other bonds, and equity including fund shares. <b>US money abroad</b> is Americans' holdings of foreign long-term bonds and stocks; TIC's monthly data have no short-term foreign securities.</li>
+  <li><b>Only portfolio investment.</b> Stakes of 10% or more in a company are direct investment, which TIC leaves out. So are bank loans and deposits, which TIC reports separately.</li>
+  <li><b>Custodial data.</b> Holdings are collected mainly from US custodians, so a Treasury held for a Chinese investor by a Belgian custodian counts as Belgian. The Treasury warns the country figures may not precisely show who owns what.</li>
+  <li>Monthly figures are benchmarked to annual surveys and revised. "Other countries" are those TIC reports only inside regional totals.</li>
+</ul>
+
+<h2 id="data">Download the data</h2>
+<p>Everything on this page is built from public files kept in this site's <a href="https://github.com/saurabhroy/economy-plumbing/tree/main/data">GitHub repository</a>, with the scripts that process them.</p>
+<ul>
+  <li><a href="data/fwtw/fwtw_2026Q2_matrices.xlsx">FWTW workbook (Excel)</a>: holder-by-issuer matrices for June 2026 by instrument and group, the full sector detail, and group totals back to 1960. Built from the Fed's file.</li>
+  <li><a href="data/fwtw/fwtw_data.csv.gz">fwtw_data.csv.gz</a>: the Fed's complete FWTW file, 1945:Q4 to 2026:Q2, every instrument, holder and issuer, compressed (5 MB; 96 MB unzipped, too many rows for one Excel sheet). With its <a href="data/fwtw/fwtw_data_dictionary.txt">data dictionary</a>.</li>
+  <li><a href="data/fwtw/fwtw_templates.xlsx">fwtw_templates.xlsx</a>: the Fed's template workbook showing the inputs to the FWTW algorithm, September 18, 2026 release.</li>
+  <li><a href="https://github.com/saurabhroy/economy-plumbing/tree/main/data/tic">TIC tables</a>: SLT tables 1, 2, 3 and 5 as published, through September 2026.</li>
+  <li>Processed data used by the maps: <a href="assets/data/fwtw.json">fwtw.json</a>, <a href="assets/data/tic.json">tic.json</a>.</li>
+</ul>
+
+<h2 id="sources">Sources</h2>
+<ul>
+  <li>Board of Governors of the Federal Reserve System, <a href="https://www.federalreserve.gov/releases/efa/fwtw.htm">Enhanced Financial Accounts: Issuer-to-Holder (From-Whom-to-Whom) data</a>, release of September 18, 2026 (data through 2026:Q2).</li>
+  <li>US Department of the Treasury, <a href="https://home.treasury.gov/data/treasury-international-capital-tic-system">Treasury International Capital System</a>, monthly SLT tables 1–3 and 5, data through September 2026.</li>
+  <li>Board of Governors, <a href="https://www.federalreserve.gov/econres/notes/feds-notes/from-whom-to-whom-relationships-in-the-financial-accounts-of-the-united-states-20230324.html">"Issuer-to-Holder (From Whom to Whom) Relationships in the Financial Accounts of the United States: A New Methodology and Some Early Results"</a>, FEDS Notes, March 2023.</li>
+  <li>Coppola, Maggiori, Neiman and Schreger, "Redrawing the Map of Global Capital Flows: The Role of Cross-Border Financing and Tax Havens," <i>Quarterly Journal of Economics</i>, 2021.</li>
+  <li>Country outlines: Natural Earth, public domain.</li>
+</ul>
+<p>Related chapters: <a href="learn/foreign-central-banks.html">how foreign central banks buy Treasuries</a>, <a href="learn/trade.html">trade and the balance of payments</a>, <a href="learn/dollar.html">why the dollar rules the world</a>, <a href="learn/banks.html">how banks create money</a>.</p>
+</article>
+</div>
+</main>
+
+<footer class="site-foot"></footer>
+
+<script src="assets/icons.js"></script>
+<script src="assets/glossary.js"></script>
+<script src="assets/sections.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/flows.js"></script>
+<script>
+FwtwMap(document.getElementById("fwtwFull"), { matrix: true });
+TicMap(document.getElementById("ticFull"), { top: 18 });
+FlowsData("tic").then(function (T) {
+  var f = FlowsFmt, r = T.recon;
+  var h = "<table class='fl-t'><thead><tr><th>End of June 2026</th><th>Financial Accounts (FWTW)</th><th>TIC</th><th>Gap</th></tr></thead><tbody>";
+  r.rows.forEach(function (x) { h += "<tr><td>" + x.t + "<br><span class='fl-muted'>" + x.note + "</span></td><td>" + f(x.fwtw) + "</td><td>" + f(x.tic) + "</td><td>" + ((x.fwtw / x.tic - 1) * 100).toFixed(1) + "%</td></tr>"; });
+  document.getElementById("recon").innerHTML = h + "</tbody></table>";
+}).catch(function () {});
+</script>
+</body>
+</html>

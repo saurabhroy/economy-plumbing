@@ -16,10 +16,10 @@
   ];
   var CHAPTERS = [
     { id: "economy", p: 1, t: "What an economy is", m: 13, d: "Scarcity, trade-offs, specialization and the circular flow: why billions of strangers manage to feed each other.", k: "scarcity opportunity cost specialization comparative advantage circular flow households firms incentives market economy command economy" },
-    { id: "supply-demand", p: 1, t: "Prices, supply and demand", m: 12, d: "How prices form, why they move, and what happens when governments cap or floor them. With a curve you can push around.", k: "supply demand equilibrium price elasticity shortage surplus price ceiling floor rent control minimum wage tariff tax incidence" },
+    { id: "supply-demand", p: 1, t: "Prices, supply and demand", m: 12, d: "How prices form, why they move, and what happens when governments cap or floor them.", k: "supply demand equilibrium price elasticity shortage surplus price ceiling floor rent control minimum wage tariff tax incidence" },
     { id: "measuring", p: 1, t: "Measuring the economy", m: 15, d: "GDP, inflation and unemployment: what the headline numbers actually count, and what they miss.", k: "gdp real nominal per capita ppp cpi pce core inflation unemployment u-3 u-6 participation jobs report deflator" },
     { id: "money", p: 2, t: "What money is", m: 15, d: "From shells and gold to digital deposits: what makes something money, how much of it exists, and how fast it moves.", k: "money barter gold standard bretton woods fiat m0 m1 m2 monetary base cash reserves velocity of money hierarchy of money stablecoins cbdc bitcoin" },
-    { id: "banks", p: 2, t: "How banks create money", m: 18, d: "A loan creates a deposit. Step through a bank's balance sheet and see where money comes from, and why banks sometimes fail.", k: "bank balance sheet loan deposit money creation money multiplier capital leverage liquidity bank run fdic svb deposit insurance shadow banking money market fund" },
+    { id: "banks", p: 2, t: "How banks create money", m: 18, d: "A loan creates a deposit. See where money comes from, and why banks sometimes fail.", k: "bank balance sheet loan deposit money creation money multiplier capital leverage liquidity bank run fdic svb deposit insurance shadow banking money market fund" },
     { id: "interest-rates", p: 2, t: "Interest rates and bonds", m: 21, d: "Compounding, bond prices, the yield curve and credit ratings: the price of time and the price of risk, and how they set what you pay to borrow.", k: "interest rate compound interest present value bond coupon yield price duration yield curve inversion mortgage rates borrowing costs real rate tips term premium credit spread ratings junk investment grade" },
     { id: "fed", p: 2, t: "The Federal Reserve", m: 18, d: "How the Fed steers interest rates in an ample-reserves system, what QE really does, and who the Fed answers to.", k: "federal reserve fomc dual mandate interest on reserves iorb reverse repo discount window qe qt balance sheet taylor rule lender of last resort independence ecb boj boe" },
     { id: "government", p: 3, t: "Taxes, spending and debt", m: 18, d: "Where federal money comes from and goes, why deficits happen, when debt becomes a problem, and who writes the rules.", k: "fiscal policy budget taxes spending deficit debt social security medicare interest debt ceiling multiplier automatic stabilizers crowding out r minus g mmt lobbying regulatory capture revolving door occupational licensing" },
@@ -67,13 +67,6 @@
   // ---------- Storage (wrapped; works without it) ----------
   function sget(k, d) { try { var v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }
   function sset(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
-  function readList() { var r = sget("hew-read", []); return Array.isArray(r) ? r : []; }
-  function isRead(id) { return readList().indexOf(id) >= 0; }
-  function setRead(id, on) {
-    var r = readList().filter(function (x) { return x !== id; });
-    if (on) r.push(id);
-    sset("hew-read", r);
-  }
 
   // ---------- Icons ----------
   var IC = {
@@ -143,17 +136,14 @@
     document.body.appendChild(drawer);
   }
   function renderDrawer() {
-    var read = readList();
-    var done = CHAPTERS.filter(function (c) { return read.indexOf(c.id) >= 0; }).length;
     var h = '<button type="button" class="tb-btn icon drawer-close" id="drawerClose" aria-label="Close">' + IC.close + '</button>' +
       '<h2>How the US Economy Works</h2><p class="dr-sub">27 chapters in 7 parts, plus reference pages.</p>' +
-      '<div class="dr-progress">' + done + ' of ' + CHAPTERS.length + ' chapters read<div class="bar"><i style="width:' + (done / CHAPTERS.length * 100).toFixed(1) + '%"></i></div></div>' +
       '<h3>Start</h3><ol><li><a href="' + ROOT + 'index.html"' + (PAGE === "home" ? ' aria-current="page"' : "") + '><span class="num">◆</span><span>Home: the economy map</span><span></span></a></li></ol>';
     PARTS.forEach(function (p) {
       h += "<h3>Part " + p.n + ": " + esc(p.t) + "</h3><ol>";
       CHAPTERS.forEach(function (c, i) {
         if (c.p !== p.n) return;
-        h += '<li><a href="' + chUrl(c.id) + '"' + (c.id === CUR ? ' aria-current="page"' : "") + '><span class="num">' + (i + 1) + '</span><span>' + esc(c.t) + '</span><span class="done">' + (read.indexOf(c.id) >= 0 ? "✓" : "") + '</span></a></li>';
+        h += '<li><a href="' + chUrl(c.id) + '"' + (c.id === CUR ? ' aria-current="page"' : "") + '><span class="num">' + (i + 1) + '</span><span>' + esc(c.t) + '</span><span></span></a></li>';
       });
       h += "</ol>";
     });
@@ -299,7 +289,7 @@
         Array.prototype.forEach.call(hs, function (h) { io.observe(h); });
       }
     }
-    // Read marker + prev/next
+    // Prev/next
     var end = document.createElement("div");
     var prev = CHAPTERS[i - 1], next = CHAPTERS[i + 1];
     var nav = '<nav class="chapnav" aria-label="Chapters">';
@@ -307,17 +297,8 @@
     if (next) nav += '<a class="next" href="' + chUrl(next.id) + '"><span class="dir">Chapter ' + (i + 2) + ' →</span><span class="ttl">' + esc(next.t) + "</span></a>";
     else nav += '<a class="next" href="' + refUrl("myths") + '"><span class="dir">Reference →</span><span class="ttl">Economic myths, corrected</span></a>';
     nav += "</nav>";
-    end.innerHTML = '<div class="readmark"><span id="readTxt"></span><button type="button" class="pill" id="readBtn"></button></div>' + nav;
+    end.innerHTML = nav;
     prose.appendChild(end);
-    var rb = document.getElementById("readBtn"), rt = document.getElementById("readTxt");
-    function paintRead() {
-      var on = isRead(CUR);
-      rt.textContent = on ? "✓ You've finished this chapter." : "Finished reading?";
-      rb.textContent = on ? "Mark as unread" : "Mark as read";
-      rb.setAttribute("aria-pressed", on ? "true" : "false");
-    }
-    rb.addEventListener("click", function () { setRead(CUR, !isRead(CUR)); paintRead(); });
-    paintRead();
     // Reading progress bar
     var pb = document.getElementById("progressbar");
     if (pb) {
@@ -490,14 +471,13 @@
   function buildHome() {
     var host = document.getElementById("parts");
     if (!host) return;
-    var read = readList();
     var h = "";
     PARTS.forEach(function (p) {
       h += '<div class="part"><h3>Part ' + p.n + " <span>" + esc(p.t) + '</span></h3><div class="cards">';
       CHAPTERS.forEach(function (c, i) {
         if (c.p !== p.n) return;
         h += '<a class="card' + (c.feature ? " feature" : "") + '" href="' + chUrl(c.id) + '"><span class="cn">Chapter ' + (i + 1) + "</span>" +
-          (read.indexOf(c.id) >= 0 ? '<span class="cdone">✓ Read</span>' : c.feature ? '<span class="badge-new">Deep dive</span>' : "") +
+          (c.feature ? '<span class="badge-new">Deep dive</span>' : "") +
           '<span class="ct">' + esc(c.t) + '</span><span class="cd">' + esc(c.d) + '</span><span class="cm">About ' + c.m + " min</span></a>";
       });
       h += "</div></div>";

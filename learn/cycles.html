@@ -54,24 +54,6 @@
 
 <h2 id="ad-as">Aggregate demand and aggregate supply</h2>
 <p>Economists picture the whole economy with two curves. <span class="g" data-g="aggregate-demand">Aggregate demand</span> is total spending at each price level. <span class="g" data-g="aggregate-supply">Aggregate supply</span> is how much firms produce. In the short run, firms produce more when demand is strong (prices and wages adjust slowly); in the long run, output is limited by workers, capital and technology: <span class="g" data-g="potential-output">potential output</span>. The gap between actual and potential output is the <span class="g" data-g="output-gap">output gap</span>.</p>
-<div class="widget" id="adas">
-<p class="wh">Interactive model</p>
-<p class="wt">Shock the economy</p>
-<div class="wbtns" role="group" aria-label="Scenarios">
-  <button type="button" class="pill" data-p="reset">Reset</button>
-  <button type="button" class="pill" data-p="boom">Spending boom</button>
-  <button type="button" class="pill" data-p="slump">Demand collapses</button>
-  <button type="button" class="pill" data-p="oil">Oil shock</button>
-  <button type="button" class="pill" data-p="tech">Productivity boom</button>
-</div>
-<svg id="adSvg" viewBox="0 0 460 310" style="display:block;width:100%;max-width:560px;margin:4px auto 8px" role="img" aria-label="Aggregate demand and supply chart"></svg>
-<div class="row">
-  <div><label for="adD">Aggregate demand: <span id="adDO"></span></label><input type="range" id="adD" min="-20" max="20" step="2" value="0"></div>
-  <div><label for="adS">Short-run supply: <span id="adSO"></span></label><input type="range" id="adS" min="-20" max="20" step="2" value="0"></div>
-</div>
-<div class="readouts"><div>Output vs potential<span class="o" id="adY">–</span></div><div>Price level<span class="o" id="adP">–</span></div><div class="right">Unemployment (Okun)<span class="o" id="adU">–</span></div></div>
-<p class="result-line" id="adTxt"></p>
-</div>
 
 <h2 id="okun">Okun's law: output and jobs</h2>
 <p>In 1962 economist Arthur Okun noticed a stable relationship: when output falls below potential, unemployment rises. The modern rule of thumb, <span class="g" data-g="okuns-law">Okun's law</span>, says that each 1% shortfall of GDP below potential goes with about half a point more unemployment. It's not a law of nature, but it's held up decently for decades, and it's built into the model above.</p>
@@ -154,58 +136,6 @@
     y: { min: 0, max: 11, ticks: [0, 2, 4, 6, 8, 10], fmt: function (v) { return v + "%"; } },
     tipX: String, tipFmt: function (v) { return v.toFixed(1) + "%"; }, xName: "Year", tableRows: 80
   });
-  // AD/AS
-  var NS = "http://www.w3.org/2000/svg", svg = $("adSvg");
-  function el(t, a) { var e = document.createElementNS(NS, t); for (var k in a) e.setAttribute(k, a[k]); svg.appendChild(e); return e; }
-  var X0 = 50, Y0 = 270, W = 380, H = 240, YMIN = 70, YMAX = 130, PMIN = 70, PMAX = 130;
-  function x(y) { return X0 + (y - YMIN) / (YMAX - YMIN) * W; }
-  function y(p) { return Y0 - (p - PMIN) / (PMAX - PMIN) * H; }
-  // AD: P = 200 - Y + d ; SRAS: P = Y + s' where s shift moves left (negative = less supply => higher P)
-  function draw() {
-    var d = +$("adD").value, s = +$("adS").value;
-    $("adDO").textContent = d === 0 ? "normal" : (d > 0 ? "+" : "") + d;
-    $("adSO").textContent = s === 0 ? "normal" : (s > 0 ? "+" : "") + s;
-    svg.innerHTML = "";
-    el("line", { x1: X0, y1: Y0, x2: X0 + W, y2: Y0, style: "stroke:var(--slate)" });
-    el("line", { x1: X0, y1: Y0, x2: X0, y2: Y0 - H, style: "stroke:var(--slate)" });
-    var t1 = el("text", { x: X0 + W, y: Y0 + 24, "text-anchor": "end", style: "fill:var(--ink2);font:13px var(--sans)" }); t1.textContent = "Real output →";
-    var t2 = el("text", { x: X0 - 6, y: Y0 - H - 8, style: "fill:var(--ink2);font:13px var(--sans)" }); t2.textContent = "↑ Price level";
-    el("line", { x1: x(100), x2: x(100), y1: Y0, y2: Y0 - H, style: "stroke:var(--ink);stroke-width:2;stroke-dasharray:6 4" });
-    var lp = el("text", { x: x(100) + 6, y: Y0 - H + 16, style: "fill:var(--ink);font:600 12px var(--sans)" }); lp.textContent = "Potential output";
-    function line(f, col, lab, lx, left) {
-      var a = 72, b = 128;
-      el("line", { x1: x(a), y1: y(f(a)), x2: x(b), y2: y(f(b)), style: "stroke:" + col + ";stroke-width:2.5" });
-      var tt = el("text", { x: x(lx) + (left ? -8 : 4), y: Math.max(16, y(f(lx)) - 6), "text-anchor": left ? "end" : "start", style: "fill:" + col + ";font:600 13px var(--sans)" }); tt.textContent = lab;
-    }
-    line(function (Y) { return 200 - Y; }, "var(--s1)", "", 125);
-    line(function (Y) { return Y; }, "var(--s2)", "", 125);
-    Array.prototype.forEach.call(svg.querySelectorAll("line"), function (l, i) { if (i >= 3) l.style.opacity = 0.3; });
-    line(function (Y) { return 200 - Y + d; }, "var(--s1)", "Demand", 122);
-    line(function (Y) { return Y - s; }, "var(--s2)", "Supply", 112, true);
-    var Ye = (200 + d + s) / 2, Pe = 200 - Ye + d;
-    el("circle", { cx: x(Ye), cy: y(Pe), r: 7, style: "fill:var(--ink);stroke:var(--card);stroke-width:2" });
-    var gap = Ye - 100, u = 4.2 - 0.5 * gap;
-    $("adY").textContent = (gap >= 0 ? "+" : "−") + Math.abs(gap).toFixed(0) + "%";
-    $("adP").textContent = (Pe - 100 >= 0 ? "+" : "−") + Math.abs(Pe - 100).toFixed(0) + "%";
-    $("adU").textContent = u.toFixed(1) + "%";
-    var t, dp = Pe - 100;
-    if (d === 0 && s === 0) t = "The economy is at potential: no output gap, stable prices, unemployment near its natural rate.";
-    else if (gap > 0 && dp > 0) t = "Output is above potential and prices are rising: the economy is <b>overheating</b>. The Fed would raise rates to cool demand.";
-    else if (gap < 0 && dp < 0) t = "Output is below potential and prices are falling: a <b>demand-driven recession</b>. (In practice inflation usually just slows rather than prices actually falling.) Cutting rates and fiscal stimulus both point the same way.";
-    else if (gap < 0 && dp > 0) t = "Output falls <i>and</i> prices rise: <b>stagflation</b>, the classic result of a supply shock. Fighting inflation deepens the slump; fighting the slump worsens inflation. This is the Fed's hardest case, and the 2026 oil shock's risk.";
-    else if (gap > 0 && dp < 0) t = "Output rises and prices fall: a <b>positive supply shock</b>, like the productivity boom of the late 1990s. The best of both worlds, while it lasts.";
-    else if (gap > 0) t = "Demand and supply grew by the same amount: output rises above potential with prices steady.";
-    else if (gap < 0) t = "Demand and supply shrank by the same amount: output falls below potential with prices steady, a slump without the usual drop in inflation.";
-    else t = "Output is back at potential, but the price level is " + (dp > 0 ? "higher: more demand has been met with less supply." : "lower: less demand has been met with more supply.");
-    $("adTxt").innerHTML = t + " (Unemployment uses Okun's rule of thumb from a 4.2% baseline.)";
-    HEW.fitText(svg, 12);
-  }
-  window.addEventListener("resize", function () { HEW.fitText(svg, 12); });
-  var P = { reset: [0, 0], boom: [14, 0], slump: [-16, 0], oil: [0, -14], tech: [0, 14] };
-  Array.prototype.forEach.call(document.querySelectorAll("#adas [data-p]"), function (b) {
-    b.addEventListener("click", function () { var p = P[b.getAttribute("data-p")]; $("adD").value = p[0]; $("adS").value = p[1]; draw(); });
-  });
-  ["adD", "adS"].forEach(function (id) { $(id).addEventListener("input", draw); }); draw();
 })();
 </script>
 </body>

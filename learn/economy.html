@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>What an economy is · How the US Economy Works</title>
-<meta name="description" content="Scarcity, opportunity cost, incentives, specialization, prices as signals and the circular flow of money: the foundations of economics in plain English, with an interactive production possibilities frontier.">
+<meta name="description" content="Scarcity, opportunity cost, incentives, specialization, prices as signals and the circular flow of money: the foundations of economics in plain English.">
 <meta property="og:title" content="What an economy is">
 <meta property="og:description" content="Why billions of strangers manage to feed each other: the foundations of economics.">
 <meta property="og:site_name" content="How the US Economy Works">
@@ -44,17 +44,7 @@
 </div>
 <p>Opportunity cost applies to countries too. Every dollar or worker a country spends on defense isn't spent on schools, and every hour a factory spends making cars it can't spend making trucks. The simplest picture of that trade-off is the <b>production possibilities frontier</b>.</p>
 
-<div class="widget" id="ppf">
-<p class="wh">Interactive</p>
-<p class="wt">An island's trade-off: food or tools</p>
-<p class="wd">An island has 100 workers. Some are natural farmers; others are natural toolmakers. Slide workers from toolmaking into farming: the first to move are the natural farmers, so the island gains a lot of food for a few tools. Keep going and you start pulling skilled toolmakers into the fields, so each extra unit of food costs more and more tools. That rising cost is why the curve bows outward.</p>
-<svg id="ppfSvg" viewBox="0 0 420 300" style="display:block;width:100%;max-width:520px;margin:0 auto" role="img" aria-label="Production possibilities frontier for food and tools"></svg>
-<label for="ppfS">Workers: <span id="ppfSOut"></span></label>
-<input type="range" id="ppfS" min="0" max="100" step="5" value="50">
-<div class="readouts"><div>Food (max 100)<span class="o" id="ppfF">–</span></div><div class="right">Tools (max 100)<span class="o" id="ppfT">–</span></div></div>
-<p class="result-line" id="ppfTxt"></p>
-</div>
-<p>Any point on the curve is efficient: you can't make more of one thing without making less of the other. Points inside it mean waste, such as idle workers in a recession. Points outside are impossible, for now. Economic growth, through more workers, more machines or better technology, pushes the whole curve outward.</p>
+<p>Any point on the frontier is efficient: you can't make more of one thing without making less of the other. Points inside it mean waste, such as idle workers in a recession. Points outside are impossible, for now. Economic growth, through more workers, more machines or better technology, pushes the whole curve outward.</p>
 
 <h2 id="incentives">People respond to incentives</h2>
 <p>Change the rewards or penalties people face and they change what they do. That sounds obvious, but the responses are often surprising, and they're the main reason good intentions produce bad policies.</p>
@@ -155,79 +145,6 @@
 <script>
 (function () {
   "use strict";
-  // ---------- PPF ----------
-  // food(s) and tools(s) are concave: read the workers as lined up by talent, so the first
-  // farmers are the best farmers and the last toolmakers left are the best toolmakers.
-  var svg = document.getElementById("ppfSvg"), NS = "http://www.w3.org/2000/svg";
-  function el(t, a, p) { var e = document.createElementNS(NS, t); for (var k in a) e.setAttribute(k, a[k]); (p || svg).appendChild(e); return e; }
-  var X0 = 50, Y0 = 260, W = 340, H = 230, MAX = 100, VBW = 420;
-  function food(s) { return MAX * Math.pow(s / 100, 0.6); }
-  function tools(s) { return MAX * Math.pow(1 - s / 100, 0.6); }
-  function foodAtTools(t) { var s = 1 - Math.pow(Math.max(0, Math.min(MAX, t)) / MAX, 1 / 0.6); return MAX * Math.pow(s, 0.6); }
-  function px(f) { return X0 + f / MAX * W; }
-  function py(t) { return Y0 - t / MAX * H; }
-  el("line", { x1: X0, y1: Y0, x2: X0 + W + 10, y2: Y0, style: "stroke:var(--slate)" });
-  el("line", { x1: X0, y1: Y0, x2: X0, y2: Y0 - H - 10, style: "stroke:var(--slate)" });
-  var tx = el("text", { x: X0 + W, y: Y0 + 28, "text-anchor": "end", style: "fill:var(--ink2);font-family:var(--sans)" }); tx.textContent = "Food →";
-  var ty = el("text", { x: X0 - 10, y: Y0 - H - 12, style: "fill:var(--ink2);font-family:var(--sans)" }); ty.textContent = "↑ Tools";
-  var d = "";
-  for (var s = 0; s <= 100; s += 1) d += (s ? "L" : "M") + px(food(s)).toFixed(1) + "," + py(tools(s)).toFixed(1);
-  el("path", { d: d + "L" + X0 + "," + Y0 + "Z", style: "fill:var(--note-soft);stroke:none" });
-  el("path", { d: d, style: "fill:none;stroke:var(--note);stroke-width:2.5" });
-  var gx = el("line", { style: "stroke:var(--slate);stroke-dasharray:4 4" }), gy = el("line", { style: "stroke:var(--slate);stroke-dasharray:4 4" });
-  var inT = el("text", { style: "fill:var(--slate);font-style:italic;font-family:var(--serif)" });
-  var in1 = el("tspan", {}, inT), in2 = el("tspan", { dy: "1.15em" }, inT);
-  in1.textContent = "possible, but"; in2.textContent = "wasteful";
-  var outT = el("text", { x: X0 + W - 70, y: Y0 - H + 30, "text-anchor": "middle", style: "fill:var(--slate);font-style:italic;font-family:var(--serif)" }); outT.textContent = "impossible for now";
-  var dot = el("circle", { r: 8, style: "fill:var(--seal);stroke:var(--card);stroke-width:2.5" });
-  var sl = document.getElementById("ppfS");
-  // Keep chart text at least 13px on screen: the SVG shrinks on phones, so enlarge it in SVG units there
-  var fs = 13;
-  function fit() {
-    var w = svg.getBoundingClientRect().width;
-    fs = Math.max(13, w > 0 ? 13 * VBW / w : 13);
-    [tx, ty, inT, outT].forEach(function (t) { t.style.fontSize = fs + "px"; });
-  }
-  // Put "possible, but wasteful" inside the curve where neither dashed guide runs through it
-  function placeLabel(dx, dy) {
-    var block = fs * 1.15 + fs * 1.05;
-    var spots = [[X0 + 12, Y0 - 6 - block], [dx + 10, Y0 - 6 - block], [X0 + 12, dy - 8 - block]];
-    inT.style.display = "";
-    for (var i = 0; i < spots.length; i++) {
-      inT.setAttribute("x", spots[i][0]); in2.setAttribute("x", spots[i][0]);
-      inT.setAttribute("y", spots[i][1] + fs * 0.85);
-      var bb = inT.getBBox(), x1 = bb.x, x2 = bb.x + bb.width, y1 = bb.y, y2 = bb.y + bb.height;
-      var hitH = dy >= y1 - 4 && dy <= y2 + 4 && x1 < dx + 4;
-      var hitV = dx >= x1 - 4 && dx <= x2 + 4 && y2 > dy - 4;
-      var inside = x1 > X0 + 2 && y2 < Y0 && (x2 - X0) / W * MAX < foodAtTools((Y0 - y1) / H * MAX) - 1;
-      if (!hitH && !hitV && inside) return;
-    }
-    inT.style.display = "none";
-  }
-  function upd() {
-    var s = +sl.value, f = food(s), t = tools(s), dx = px(f), dy = py(t);
-    dot.setAttribute("cx", dx); dot.setAttribute("cy", dy);
-    gx.setAttribute("x1", dx); gx.setAttribute("x2", dx); gx.setAttribute("y1", dy); gx.setAttribute("y2", Y0);
-    gy.setAttribute("x1", X0); gy.setAttribute("x2", dx); gy.setAttribute("y1", dy); gy.setAttribute("y2", dy);
-    placeLabel(dx, dy);
-    document.getElementById("ppfSOut").textContent = s + " farming, " + (100 - s) + " making tools";
-    document.getElementById("ppfF").textContent = f.toFixed(0);
-    document.getElementById("ppfT").textContent = t.toFixed(0);
-    var msg;
-    if (s >= 100) msg = "Everyone farms: the most food possible, and no tools at all.";
-    else {
-      var step = Math.min(10, 100 - s), s2 = s + step, df = food(s2) - f, dt = t - tools(s2);
-      msg = (s === 0 ? "Everyone makes tools: the most tools possible, and no food. " :
-        "<b>" + s + "</b> farmers grow <b>" + f.toFixed(0) + "</b> of a possible 100 food, and <b>" + (100 - s) + "</b> toolmakers make <b>" + t.toFixed(0) + "</b> of a possible 100 tools. Each side makes more than its share of the workers would suggest, because the people doing each job are the ones best at it. ") +
-        "Moving " + step + " more workers into farming would add <b>" + df.toFixed(1) + "</b> food but cost <b>" + dt.toFixed(1) + "</b> tools: about " + (dt / df).toFixed(2) + " tools for each extra unit of food." +
-        (s >= 50 ? " Notice how expensive extra food gets as you move right." : " Try moving the slider right: food gets more and more expensive in tools.");
-    }
-    document.getElementById("ppfTxt").innerHTML = msg;
-  }
-  sl.addEventListener("input", upd);
-  window.addEventListener("resize", function () { fit(); upd(); });
-  fit(); upd();
-
   // ---------- Circular flow ----------
   FlowMap({
     host: document.getElementById("cflow"),

@@ -55,19 +55,8 @@
 
 <h2 id="how-prices-are-set">How a stock's price is set</h2>
 <p>There's no official price for a stock. There's an <b>order book</b>: a list of everyone currently willing to buy (bids) and sell (asks, or offers), at various prices. The "price" you see is usually the last trade, and it changes whenever someone decides to cross the gap between the best bid and best ask. <span class="g" data-g="market-maker">Market makers</span> keep both sides stocked, earning the small spread in between.</p>
-<div class="widget" id="obw">
-<p class="wh">Interactive</p>
-<p class="wt">Trade against an order book</p>
-<p class="wd">Place a market order and watch it eat through the book. Big orders move the price, which is why large investors break their trades into small pieces.</p>
-<div class="ob"><div class="bids"><h5>Bids (buyers)</h5><div id="obB"></div></div><div class="asks"><h5>Asks (sellers)</h5><div id="obA"></div></div></div>
-<div class="row" style="margin-top:12px">
-  <div><label for="obQ">Shares to trade</label><input type="number" id="obQ" value="1500" step="100" min="100"></div>
-  <div style="align-self:end;display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="pill primary" id="obBuy">Market buy</button><button type="button" class="pill" id="obSell">Market sell</button><button type="button" class="pill" id="obReset">Reset book</button></div>
-</div>
-<p class="result-line" id="obTxt">The best bid is $99.98 and the best ask is $100.02: a spread of 4 cents.</p>
-</div>
-<p>By the mid-2020s close to half of US stock trading happened off the main exchanges, through wholesalers that execute retail orders and through private "dark pools," and high-frequency trading firms act as market makers, trading in microseconds. The result is that spreads for big stocks are a penny or two, far cheaper than a generation ago.</p>
 
+<p>By the mid-2020s close to half of US stock trading happened off the main exchanges, through wholesalers that execute retail orders and through private "dark pools," and high-frequency trading firms act as market makers, trading in microseconds. The result is that spreads for big stocks are a penny or two, far cheaper than a generation ago.</p>
 
 <div class="anat" data-title="Who handles a stock trade" data-dek="From your phone to the vault where the shares are recorded.">
 <script type="application/json">
@@ -206,17 +195,7 @@
 <p>A share is worth the <span class="g" data-g="present-value">present value</span> of all the cash it will ever deliver to its owners. That's the idea behind a <span class="g" data-g="dcf">discounted cash flow</span> valuation: forecast future profits, then discount them back to today at a rate that reflects interest rates and risk.</p>
 <p>The simplest version, the Gordon growth model, assumes profits grow at a steady rate forever:</p>
 <p class="eq">Value = Next year's cash to shareholders ÷ (Required return − Growth rate)</p>
-<div class="widget" id="val">
-<p class="wh">Model</p>
-<p class="wt">Value a company</p>
-<p class="wd">A company will pay out $5 per share next year. Change the growth rate and the return investors require, and see how sensitive the value is.</p>
-<label for="vlG">Long-run growth: <span id="vlGO"></span></label>
-<input type="range" id="vlG" min="0" max="7" step="0.25" value="4">
-<label for="vlR">Required return (safe rate + risk premium): <span id="vlRO"></span></label>
-<input type="range" id="vlR" min="5" max="14" step="0.25" value="9">
-<div class="readouts"><div>Value per share<span class="o" id="vlV">–</span></div><div class="right">Implied P/E (if $5 is all profit)<span class="o" id="vlPE">–</span></div></div>
-<p class="result-line" id="vlTxt"></p>
-</div>
+
 <p>Two lessons fall out. First, valuations are extremely sensitive to assumptions: nudge growth or the discount rate by a point and the "right" price can move by a quarter or more. That's why reasonable analysts disagree so much. Second, <strong>interest rates matter</strong>. When safe yields rise, investors demand more from stocks too, and the present value of distant profits shrinks most. That's why fast-growing tech stocks, whose profits lie far in the future, tend to fall hardest when rates rise, as in 2022.</p>
 
 <h3>The P/E ratio</h3>
@@ -301,54 +280,5 @@
 <script src="../assets/glossary.js"></script>
 <script src="../assets/sections.js"></script>
 <script src="../assets/site.js"></script>
-<script>
-(function () {
-  "use strict";
-  function $(id) { return document.getElementById(id); }
-  // Order book
-  var B0 = [[99.98, 400], [99.95, 600], [99.90, 900], [99.80, 1500], [99.60, 2500], [99.30, 4000]];
-  var A0 = [[100.02, 300], [100.05, 700], [100.10, 1000], [100.25, 1600], [100.50, 2600], [100.90, 4000]];
-  var B, A;
-  function reset() { B = B0.map(function (x) { return x.slice(); }); A = A0.map(function (x) { return x.slice(); }); paint([], []); $("obTxt").textContent = "The best bid is $99.98 and the best ask is $100.02: a spread of 4 cents."; }
-  function paint(hitB, hitA) {
-    var mx = 4000;
-    $("obB").innerHTML = B.map(function (l, i) { return '<div class="lv' + (hitB.indexOf(i) >= 0 ? " hit" : "") + '"><i style="width:' + (l[1] / mx * 100) + '%"></i><span>$' + l[0].toFixed(2) + "</span><b>" + HEW.n(l[1]) + "</b></div>"; }).join("") || "<p>Empty</p>";
-    $("obA").innerHTML = A.map(function (l, i) { return '<div class="lv' + (hitA.indexOf(i) >= 0 ? " hit" : "") + '"><i style="width:' + (l[1] / mx * 100) + '%"></i><span>$' + l[0].toFixed(2) + "</span><b>" + HEW.n(l[1]) + "</b></div>"; }).join("") || "<p>Empty</p>";
-  }
-  function trade(side) {
-    var q = Math.max(1, parseInt($("obQ").value, 10) || 0), book = side === "buy" ? A : B, left = q, cost = 0, last = null;
-    if (!book.length) { $("obTxt").textContent = "Nothing left on that side of the book. Reset it to trade again."; return; }
-    var start = book[0][0]; // best price before this order: impact is measured from here
-    for (var i = 0; i < book.length && left > 0; i++) {
-      var take = Math.min(left, book[i][1]);
-      cost += take * book[i][0]; left -= take; book[i][1] -= take; last = book[i][0];
-    }
-    var done = q - left;
-    if (side === "buy") { A = A.filter(function (l) { return l[1] > 0; }); } else { B = B.filter(function (l) { return l[1] > 0; }); }
-    paint([], []);
-    var avg = cost / done;
-    $("obTxt").innerHTML = "You " + (side === "buy" ? "bought " : "sold ") + HEW.n(done) + " shares at an average of <b>$" + avg.toFixed(3) + "</b>; the last fill was $" + last.toFixed(2) + ". " +
-      (left > 0 ? HEW.n(left) + " shares couldn't be filled. " : "") + "Your order moved the price " + Math.abs((last - start) / start * 100).toFixed(2) + "% and cost about $" + HEW.n(Math.abs(avg - start) * done, 0) + " in market impact versus the best " + (side === "buy" ? "ask" : "bid") + " of $" + start.toFixed(2) + " before you traded. " +
-      (A.length && B.length ? "New spread: $" + B[0][0].toFixed(2) + " / $" + A[0][0].toFixed(2) + "." : "");
-  }
-  $("obBuy").addEventListener("click", function () { trade("buy"); });
-  $("obSell").addEventListener("click", function () { trade("sell"); });
-  $("obReset").addEventListener("click", reset);
-  reset();
-  // Valuation
-  function val() {
-    var g = +$("vlG").value / 100, r = +$("vlR").value / 100;
-    $("vlGO").textContent = (g * 100).toFixed(2) + "% a year";
-    $("vlRO").textContent = (r * 100).toFixed(2) + "%";
-    if (r - g < 0.005) { $("vlV").textContent = "∞?"; $("vlPE").textContent = "–"; $("vlTxt").innerHTML = "When growth approaches the required return, the formula explodes: a sign the assumptions can't hold forever. No company grows faster than the economy indefinitely."; return; }
-    var v = 5 / (r - g);
-    $("vlV").textContent = HEW.usd(v, 2);
-    $("vlPE").textContent = (v / 5).toFixed(1);
-    var v2 = 5 / (r + 0.01 - g);
-    $("vlTxt").innerHTML = "At a " + (r * 100).toFixed(2) + "% required return and " + (g * 100).toFixed(2) + "% growth, each share is worth about <b>" + HEW.usd(v, 2) + "</b>. If interest rates rose and investors demanded one point more, the value would drop to " + HEW.usd(v2, 2) + ", a fall of " + ((1 - v2 / v) * 100).toFixed(0) + "%.";
-  }
-  ["vlG", "vlR"].forEach(function (id) { $(id).addEventListener("input", val); }); val();
-})();
-</script>
 </body>
 </html>

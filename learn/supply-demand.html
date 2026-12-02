@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prices, supply and demand · How the US Economy Works</title>
-<meta name="description" content="How prices form and why they move: supply, demand, equilibrium, elasticity, price ceilings and floors, and who really pays a tax. With an interactive market you can shock, and real examples from egg prices to rent control.">
+<meta name="description" content="How prices form and why they move: supply, demand, equilibrium, elasticity, price ceilings and floors, and who really pays a tax. With real examples from egg prices to rent control.">
 <meta property="og:title" content="Prices, supply and demand">
 <meta property="og:description" content="How prices form, why they move, and what happens when governments cap or floor them.">
 <meta property="og:site_name" content="How the US Economy Works">
@@ -53,31 +53,6 @@
 
 <h2 id="equilibrium">Where they meet: the market price</h2>
 <p>Put the two curves together and they cross at the <span class="g" data-g="equilibrium">equilibrium</span>: the one price where the quantity buyers want equals the quantity sellers offer. If the price is higher, unsold goods pile up and sellers cut prices. If it's lower, buyers find empty shelves and sellers can charge more. Either way, the price is pushed toward the crossing point, with nobody planning it.</p>
-
-<div class="widget" id="sd">
-<p class="wh">Interactive market</p>
-<p class="wt">Shock the market</p>
-<p class="wd">Shift demand and supply, or impose a legal maximum or minimum price, and watch what happens. Or try a real-world scenario.</p>
-<div class="wbtns" role="group" aria-label="Scenarios">
-  <button type="button" class="pill" data-p="reset">Reset</button>
-  <button type="button" class="pill" data-p="eggs">Bird flu hits egg farms</button>
-  <button type="button" class="pill" data-p="heat">Heat wave: fans sell out</button>
-  <button type="button" class="pill" data-p="both">Oil shock plus panic buying</button>
-  <button type="button" class="pill" data-p="ceiling">Rent cap below market</button>
-  <button type="button" class="pill" data-p="floor">Price floor above market</button>
-</div>
-<svg id="sdSvg" viewBox="0 0 460 330" style="display:block;width:100%;max-width:560px;margin:4px auto 8px" role="img" aria-label="Supply and demand chart"></svg>
-<div class="row">
-  <div><label for="sdD">Demand shift: <span id="sdDO"></span></label><input type="range" id="sdD" min="-40" max="40" step="5" value="0"></div>
-  <div><label for="sdS">Supply shift: <span id="sdSO"></span></label><input type="range" id="sdS" min="-40" max="40" step="5" value="0"></div>
-</div>
-<div class="row">
-  <div><label for="sdC">Price control</label><select id="sdC"><option value="none">None</option><option value="ceiling">Ceiling (legal maximum)</option><option value="floor">Floor (legal minimum)</option></select></div>
-  <div><label for="sdL">Control level: <span id="sdLO"></span></label><input type="range" id="sdL" min="1" max="9" step="0.5" value="4"></div>
-</div>
-<div class="readouts"><div>Price<span class="o" id="sdP">–</span></div><div>Quantity sold<span class="o" id="sdQ">–</span></div><div class="right">Shortage or surplus<span class="o" id="sdG">–</span></div></div>
-<p class="result-line" id="sdTxt"></p>
-</div>
 
 <div class="box example">
 <p class="bh">Real example: $6 eggs</p>
@@ -164,100 +139,5 @@
 <script src="../assets/glossary.js"></script>
 <script src="../assets/sections.js"></script>
 <script src="../assets/site.js"></script>
-<script>
-(function () {
-  "use strict";
-  var NS = "http://www.w3.org/2000/svg", svg = document.getElementById("sdSvg");
-  function el(t, a, p) { var e = document.createElementNS(NS, t); for (var k in a) e.setAttribute(k, a[k]); (p || svg).appendChild(e); return e; }
-  function $(id) { return document.getElementById(id); }
-  var X0 = 50, Y0 = 290, W = 380, H = 260, QMAX = 140, PMAX = 12;
-  function x(q) { return X0 + q / QMAX * W; }
-  function y(p) { return Y0 - p / PMAX * H; }
-  // Demand: Q = 100 + D - 10P ; Supply: Q = S + 10P
-  function qd(p, D) { return 100 + D - 10 * p; }
-  function qs(p, S) { return S + 10 * p; }
-  el("line", { x1: X0, y1: Y0, x2: X0 + W, y2: Y0, style: "stroke:var(--slate)" });
-  el("line", { x1: X0, y1: Y0, x2: X0, y2: Y0 - H, style: "stroke:var(--slate)" });
-  var t1 = el("text", { x: X0 + W, y: Y0 + 26, "text-anchor": "end", style: "fill:var(--ink2);font:13px var(--sans)" }); t1.textContent = "Quantity →";
-  var t2 = el("text", { x: X0 - 8, y: Y0 - H - 8, style: "fill:var(--ink2);font:13px var(--sans)" }); t2.textContent = "↑ Price ($)";
-  [0, 2, 4, 6, 8, 10, 12].forEach(function (p) { var tt = el("text", { x: X0 - 8, y: y(p) + 4, "text-anchor": "end", style: "fill:var(--slate);font:12px var(--sans)" }); tt.textContent = p; });
-  var gap = el("rect", { style: "fill:var(--seal-soft)" });
-  var dl0 = el("line", { style: "stroke:var(--s1);stroke-width:1.5;stroke-dasharray:4 4;opacity:.5" });
-  var sl0 = el("line", { style: "stroke:var(--s2);stroke-width:1.5;stroke-dasharray:4 4;opacity:.5" });
-  var dl = el("line", { style: "stroke:var(--s1);stroke-width:2.5" });
-  var sl = el("line", { style: "stroke:var(--s2);stroke-width:2.5" });
-  var cl = el("line", { style: "stroke:var(--seal);stroke-width:2" });
-  var clT = el("text", { style: "fill:var(--seal);font:600 12px var(--sans)" });
-  var dT = el("text", { style: "fill:var(--s1);font:600 13px var(--sans)" }); dT.textContent = "Demand";
-  var sT = el("text", { "text-anchor": "end", style: "fill:var(--s2);font:600 13px var(--sans)" }); sT.textContent = "Supply";
-  var gh = el("line", { style: "stroke:var(--slate);stroke-dasharray:3 3" }), gv = el("line", { style: "stroke:var(--slate);stroke-dasharray:3 3" });
-  var dot = el("circle", { r: 7, style: "fill:var(--ink);stroke:var(--card);stroke-width:2" });
-  function seg(line, f, shift, p0, p1) {
-    // draw curve Q=f(p) from price p0..p1 clipped to q>=0
-    var pts = [];
-    for (var p = p0; p <= p1 + 1e-9; p += 0.05) { var q = f(p, shift); if (q >= 0 && q <= QMAX) pts.push([q, p]); }
-    if (!pts.length) return;
-    var a = pts[0], b = pts[pts.length - 1];
-    line.setAttribute("x1", x(a[0])); line.setAttribute("y1", y(a[1])); line.setAttribute("x2", x(b[0])); line.setAttribute("y2", y(b[1]));
-    return b;
-  }
-  function upd() {
-    var D = +$("sdD").value, S = +$("sdS").value, mode = $("sdC").value, L = +$("sdL").value;
-    $("sdDO").textContent = D === 0 ? "none" : (D > 0 ? "+" : "") + D;
-    $("sdSO").textContent = S === 0 ? "none" : (S > 0 ? "+" : "") + S;
-    $("sdL").disabled = mode === "none";
-    $("sdLO").textContent = mode === "none" ? "choose a price control first" : "$" + L.toFixed(2);
-    seg(dl0, qd, 0, 0, PMAX); seg(sl0, qs, 0, 0, PMAX);
-    var de = seg(dl, qd, D, 0, PMAX), se = seg(sl, qs, S, 0, PMAX);
-    var dEnd = [qd(0.6, D), 0.6], sEnd = [qs(11.2, S), 11.2];
-    dT.setAttribute("x", x(Math.max(0, Math.min(QMAX - 20, qd(1.2, D))))); dT.setAttribute("y", y(1.2) - 8);
-    sT.setAttribute("x", x(Math.max(0, Math.min(QMAX - 20, qs(10.6, S)))) - 8); sT.setAttribute("y", y(10.6));
-    var pe = (100 + D - S) / 20, qe = qd(pe, D);
-    var price = pe, qty = qe, g = 0, kind = "";
-    if (mode === "ceiling" && L < pe) { price = L; var a = qd(L, D), b = qs(L, S); qty = Math.max(0, Math.min(a, b)); g = a - Math.max(0, b); kind = "shortage"; }
-    if (mode === "floor" && L > pe) { price = L; var a2 = qd(L, D), b2 = qs(L, S); qty = Math.max(0, Math.min(a2, b2)); g = b2 - Math.max(0, a2); kind = "surplus"; }
-    if (mode === "none") { cl.style.display = "none"; clT.style.display = "none"; } else {
-      cl.style.display = ""; clT.style.display = "";
-      cl.setAttribute("x1", X0); cl.setAttribute("x2", X0 + W); cl.setAttribute("y1", y(L)); cl.setAttribute("y2", y(L));
-      clT.setAttribute("x", X0 + W - 4); clT.setAttribute("y", y(L) - 6); clT.setAttribute("text-anchor", "end");
-      clT.textContent = (mode === "ceiling" ? "Legal maximum" : "Legal minimum") + " $" + L.toFixed(2);
-    }
-    if (kind) {
-      var qa = Math.max(0, mode === "ceiling" ? qs(L, S) : qd(L, D)), qb = mode === "ceiling" ? qd(L, D) : qs(L, S);
-      gap.setAttribute("x", x(Math.min(qa, qb))); gap.setAttribute("width", Math.abs(x(qb) - x(qa)));
-      gap.setAttribute("y", y(L) - 8); gap.setAttribute("height", 16); gap.style.display = "";
-    } else gap.style.display = "none";
-    // The dot marks what actually trades: the equilibrium, or the controlled price and the smaller side of the market
-    dot.setAttribute("cx", x(qty)); dot.setAttribute("cy", y(price));
-    gh.setAttribute("x1", X0); gh.setAttribute("x2", x(qty)); gh.setAttribute("y1", y(price)); gh.setAttribute("y2", y(price));
-    gv.setAttribute("x1", x(qty)); gv.setAttribute("x2", x(qty)); gv.setAttribute("y1", y(price)); gv.setAttribute("y2", Y0);
-    $("sdP").textContent = "$" + price.toFixed(2);
-    $("sdQ").textContent = qty.toFixed(0);
-    $("sdG").textContent = kind ? Math.round(g) + " " + kind : "none";
-    $("sdG").style.color = kind ? "var(--seal)" : "";
-    var txt = "The market clears at <b>$" + pe.toFixed(2) + "</b>, where " + qe.toFixed(0) + " units are bought and sold (the black dot). Dashed lines show where the curves started.";
-    if (D > 0 && S === 0) txt += " Demand rose, so both price and quantity went up.";
-    if (D < 0 && S === 0) txt += " Demand fell, so price and quantity both dropped.";
-    if (S < 0 && D === 0) txt += " Supply fell: price up, quantity down.";
-    if (S > 0 && D === 0) txt += " Supply grew: price down, quantity up.";
-    if (D > 0 && S < 0) txt += " Higher demand and lower supply together send the price soaring; whether quantity rises or falls depends on which shift is bigger.";
-    if (D < 0 && S > 0) txt += " Lower demand and more supply together push the price down sharply; the change in quantity depends on which shift is bigger.";
-    if (D > 0 && S > 0) txt += " Demand and supply both grew, so quantity rises; the price " + (D > S ? "rises, because demand grew more." : D < S ? "falls, because supply grew more." : "stays put, because they grew by the same amount.");
-    if (D < 0 && S < 0) txt += " Demand and supply both shrank, so quantity falls; the price " + (D < S ? "falls, because demand shrank more." : D > S ? "rises, because supply shrank more." : "stays put, because they shrank by the same amount.");
-    if (kind === "shortage") txt = "The legal maximum of <b>$" + L.toFixed(2) + "</b> is below the market price of $" + pe.toFixed(2) + ". Buyers want " + qd(L, D).toFixed(0) + " but sellers offer only " + Math.max(0, qs(L, S)).toFixed(0) + ": a <b>shortage of " + Math.round(g) + "</b>. Only " + qty.toFixed(0) + " units change hands (the black dot), fewer than the " + qe.toFixed(0) + " a free market would trade. Expect queues, waiting lists and black markets.";
-    if (kind === "surplus") txt = "The legal minimum of <b>$" + L.toFixed(2) + "</b> is above the market price of $" + pe.toFixed(2) + ". Sellers offer " + qs(L, S).toFixed(0) + " but buyers want only " + Math.max(0, qd(L, D)).toFixed(0) + ": a <b>surplus of " + Math.round(g) + "</b> left unsold. Only " + qty.toFixed(0) + " units are bought (the black dot), fewer than the " + qe.toFixed(0) + " a free market would trade.";
-    if (mode !== "none" && !kind) txt += " The " + mode + " at $" + L.toFixed(2) + " doesn't bind, because the market price is already " + (mode === "ceiling" ? "below" : "above") + " it.";
-    $("sdTxt").innerHTML = txt;
-  }
-  var P = { reset: [0, 0, "none", 4], eggs: [0, -35, "none", 4], heat: [35, 0, "none", 4], both: [20, -30, "none", 4], ceiling: [0, 0, "ceiling", 3.5], floor: [0, 0, "floor", 7] };
-  Array.prototype.forEach.call(document.querySelectorAll("#sd [data-p]"), function (b) {
-    b.addEventListener("click", function () { var p = P[b.getAttribute("data-p")]; $("sdD").value = p[0]; $("sdS").value = p[1]; $("sdC").value = p[2]; $("sdL").value = p[3]; upd(); });
-  });
-  ["sdD", "sdS", "sdC", "sdL"].forEach(function (id) { $(id).addEventListener("input", upd); });
-  function fit() { HEW.fitText(svg, 12); }
-  window.addEventListener("resize", fit);
-  upd(); fit();
-})();
-</script>
 </body>
 </html>

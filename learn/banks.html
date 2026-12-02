@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How banks create money · How the US Economy Works</title>
-<meta name="description" content="Step through a bank's balance sheet to see how a loan creates a deposit, why the money multiplier is a myth, what really limits lending, how bank runs happen, and what sank Silicon Valley Bank in 2023.">
+<meta name="description" content="See how a loan creates a deposit, why the money multiplier is a myth, what really limits lending, how bank runs happen, and what sank Silicon Valley Bank in 2023.">
 <meta property="og:title" content="How banks create money">
-<meta property="og:description" content="A loan creates a deposit. Step through the balance sheets and see why banks sometimes fail.">
+<meta property="og:description" content="A loan creates a deposit. See where money comes from, and why banks sometimes fail.">
 <meta property="og:site_name" content="How the US Economy Works">
 <meta property="og:image" content="https://saurabhroy.github.io/economy-plumbing/assets/og.png">
 <meta property="og:image:width" content="1200">
@@ -23,7 +23,7 @@
 <header class="chap-head">
   <p class="kicker">Part 2 · Money and banking · Chapter 5</p>
   <h1>How banks create money</h1>
-  <p class="dek">Banks don't lend out your savings. They create new money every time they make a loan. Step through the balance sheets to see how, what stops them from creating unlimited amounts, and why that same business model makes them vulnerable to runs.</p>
+  <p class="dek">Banks don't lend out your savings. They create new money every time they make a loan. See how, what stops them from creating unlimited amounts, and why that same business model makes them vulnerable to runs.</p>
   <p class="meta"></p>
 </header>
 <div class="chap-grid">
@@ -54,23 +54,6 @@
 <p>The old textbook story goes: you deposit $1,000, the bank keeps $100 in reserve and lends out $900, which gets deposited elsewhere, and so on. That's not how it works. In a 2014 paper, economists at the Bank of England put it plainly:</p>
 <blockquote>"Whenever a bank makes a loan, it simultaneously creates a matching deposit in the borrower's bank account, thereby creating new money."<cite>Michael McLeay, Amar Radia and Ryland Thomas, "Money creation in the modern economy," Bank of England Quarterly Bulletin, 2014</cite></blockquote>
 <p>Follow a $300,000 mortgage through the system:</p>
-
-<div class="widget tsteps">
-<p class="wh">Interactive</p>
-<p class="wt">Where a mortgage's money comes from</p>
-<p class="wd">Three balance sheets, one home purchase. New entries are highlighted.</p>
-<script type="application/json">
-{"accounts":["You","Bank A (your bank)","Bank B (seller's bank)"],
-"steps":[
-{"t":"<b>Before.</b> Each bank already holds reserves at the Fed and has its own customers. We'll only show what changes.","acc":{"You":{"a":[],"l":[]},"Bank A (your bank)":{"a":[["Reserves at the Fed","$50,000,000"]],"l":[["Other deposits","…"]]},"Bank B (seller's bank)":{"a":[["Reserves at the Fed","$40,000,000"]],"l":[["Other deposits","…"]]}}},
-{"t":"<b>Bank A approves your loan.</b> It doesn't move anyone's savings. It records a $300,000 loan as an asset and credits your account with a new $300,000 deposit, a liability. Money has just been created: M1 is $300,000 bigger.","acc":{"You":{"a":[["Deposit at Bank A","$300,000","new"]],"l":[["Mortgage owed","$300,000","new"]]},"Bank A (your bank)":{"a":[["Reserves at the Fed","$50,000,000"],["Your mortgage","$300,000","new"]],"l":[["Your deposit","$300,000","new"]]},"Bank B (seller's bank)":{"a":[["Reserves at the Fed","$40,000,000"]],"l":[["Other deposits","…"]]}}},
-{"t":"<b>You buy the house.</b> The money moves to the seller's account at Bank B. To settle, Bank A transfers $300,000 of reserves to Bank B over the Fed's Fedwire system. The deposit still exists; it just moved banks.","acc":{"You":{"a":[["Deposit at Bank A","$300,000","gone"],["House","$300,000","new"]],"l":[["Mortgage owed","$300,000"]]},"Bank A (your bank)":{"a":[["Reserves at the Fed","$49,700,000","new"],["Your mortgage","$300,000"]],"l":[["Your deposit","$300,000","gone"]]},"Bank B (seller's bank)":{"a":[["Reserves at the Fed","$40,300,000","new"]],"l":[["Seller's deposit","$300,000","new"]]}}},
-{"t":"<b>Reserves just shuffle around.</b> Across the whole system, total reserves didn't change: payments between banks only move them. The total changes when the Fed buys or lends (adding reserves), or when money moves into the Treasury's account at the Fed or out as cash (draining them). If Bank A ran short, it could borrow reserves overnight from Bank B at the fed funds rate, or from the Fed. What Bank A really needs is enough <i>capital</i> to support the loan and enough deposits flowing back in.","acc":{"You":{"a":[["House","$300,000"]],"l":[["Mortgage owed","$300,000"]]},"Bank A (your bank)":{"a":[["Reserves at the Fed","$49,700,000"],["Your mortgage","$300,000"]],"l":[]},"Bank B (seller's bank)":{"a":[["Reserves at the Fed","$40,300,000"]],"l":[["Seller's deposit","$300,000"]]}}},
-{"t":"<b>Repaying destroys money.</b> Over the years your paychecks land in your account at Bank A, and you use $50,000 of those deposits to pay down the mortgage. Bank A's loan and its deposit liability shrink together, and $50,000 of money disappears. If people repay loans faster than banks make new ones, the money supply falls, which is what happened in the early 1930s.","acc":{"You":{"a":[["House","$300,000"],["Deposits from your pay","$50,000","gone"]],"l":[["Mortgage owed","$250,000","new"]]},"Bank A (your bank)":{"a":[["Your mortgage","$250,000","new"]],"l":[["Your deposits","$50,000","gone"]]},"Bank B (seller's bank)":{"a":[],"l":[["Seller's deposit (still exists)","$300,000"]]}}}
-]}
-</script>
-</div>
-
 
 <div class="box myth">
 <p class="bh">Myth vs fact</p>
@@ -230,7 +213,6 @@
 </ol>
 <p>Monetary policy works through these limits: by changing interest rates, the Fed changes how profitable lending is and how many people want to borrow.</p>
 
-
 <h2 id="bank-runs">Bank runs</h2>
 <p>Maturity transformation is useful, but it hides a fragility. A bank can be perfectly <span class="g" data-g="solvency">solvent</span> (its assets are worth more than its debts) and still fail if too many depositors want their money at once, because its loans can't be turned into cash quickly without selling them at a loss. That's a lack of <span class="g" data-g="liquidity">liquidity</span>.</p>
 <p>Worse, runs are self-fulfilling. If you think others will withdraw, the smart move is to withdraw first. In 1983 economists Douglas Diamond and Philip Dybvig showed that a perfectly healthy bank can be destroyed by this kind of panic. They shared the 2022 Nobel Prize with Ben Bernanke for this work and for research on how bank failures deepened the Great Depression, when about 9,000 US banks failed between 1930 and 1933.</p>
@@ -251,19 +233,6 @@
   <li><strong>The run.</strong> On March 8, SVB announced it had sold bonds at a $1.8 billion loss and needed to raise capital. On March 9, depositors tried to pull $42 billion, a quarter of its deposits, in a single day, mostly by phone and app. Another $100 billion was queued for the next morning. Regulators closed it on March 10.</li>
 </ol>
 <p>Fearing contagion, the government invoked a "systemic risk exception" to protect all of SVB's and Signature Bank's deposits, insured or not, and the Fed opened a new lending program that valued banks' bonds at face value. First Republic Bank failed anyway on May 1 and was sold to JPMorgan Chase.</p>
-
-<div class="widget" id="svbw">
-<p class="wh">Simulator</p>
-<p class="wt">Could your bank survive?</p>
-<p class="wd">A bank has $200 billion of deposits and $16 billion of capital. It holds $20 billion of cash, $120 billion of long-term bonds and $76 billion of loans. Raise interest rates and trigger withdrawals.</p>
-<label for="svR">Rise in interest rates: <span id="svRO"></span></label>
-<input type="range" id="svR" min="0" max="5" step="0.25" value="0">
-<label for="svW">Depositors who withdraw: <span id="svWO"></span></label>
-<input type="range" id="svW" min="0" max="50" step="1" value="0">
-<div class="readouts"><div>Bond losses<span class="o" id="svL">–</span></div><div>Cash shortfall<span class="o" id="svS">–</span></div><div class="right">Capital left<span class="o" id="svK">–</span></div></div>
-<p class="result-line" id="svTxt"></p>
-<p class="note">Bond prices fall by roughly their duration times the rise in rates. Here the bonds have a duration of 6, about like a 7-year Treasury.</p>
-</div>
 
 <h2 id="shadow-banks">Shadow banks</h2>
 <p>A lot of bank-like activity happens outside banks, in what's called <span class="g" data-g="shadow-banking">shadow banking</span>. These institutions can perform credit and maturity transformation using market liabilities with different protections, terms and access to liquidity.</p>
@@ -311,37 +280,5 @@
 <script src="../assets/glossary.js"></script>
 <script src="../assets/sections.js"></script>
 <script src="../assets/site.js"></script>
-<script>
-(function () {
-  function $(id) { return document.getElementById(id); }
-  function svb() {
-    var r = +$("svR").value, w = +$("svW").value;
-    $("svRO").textContent = r === 0 ? "none" : "+" + r.toFixed(2) + " points";
-    $("svWO").textContent = w + "% ($" + (200 * w / 100).toFixed(0) + "B)";
-    var bondLossPct = Math.min(0.6, 6 * r / 100), bondMV = 120 * (1 - bondLossPct);
-    var need = 200 * w / 100, cash = 20, shortfall = Math.max(0, need - cash);
-    var sold = Math.min(bondMV, shortfall), soldShare = bondMV > 0 ? sold / bondMV : 0;
-    var realized = 120 * bondLossPct * soldShare;
-    var unmet = Math.max(0, shortfall - bondMV);
-    var economic = 16 - 120 * bondLossPct;
-    $("svL").textContent = "$" + (120 * bondLossPct).toFixed(1) + "B";
-    $("svS").textContent = shortfall > 0 ? "$" + shortfall.toFixed(0) + "B" : "none";
-    $("svK").textContent = economic > 0 ? "$" + economic.toFixed(1) + "B" : "Negative";
-    $("svK").style.color = economic > 0 ? "" : "var(--seal)";
-    var t;
-    if (economic <= 0) t = "At market prices, bond losses of $" + (120 * bondLossPct).toFixed(1) + "B exceed all $16B of capital: the bank is <b>insolvent</b> on a market-value basis, even if accounting rules let it carry the bonds at cost for now. ";
-    else if (r > 0) t = "Bond losses of $" + (120 * bondLossPct).toFixed(1) + "B eat into capital, but the bank survives on paper. ";
-    else t = "With no rate rise, bonds are worth what the bank paid. ";
-    if (shortfall > 0) t += "Withdrawals of $" + need.toFixed(0) + "B exceed its $20B of cash, so it must sell $" + sold.toFixed(0) + "B of bonds" + (r > 0 ? ", <b>realizing $" + realized.toFixed(1) + "B of losses</b>. " : " at the price it paid, with no loss. ") +
-      (unmet > 0 ? "Even selling every bond can't meet withdrawals: without a lender of last resort, it fails." :
-       realized >= 16 ? "Realized losses alone wipe out its capital. This is SVB's story." :
-       economic <= 0 ? "The sale turns hidden losses into booked ones and shows everyone the hole in its balance sheet, so the run is likely to speed up. This is SVB's story." :
-       "It survives this run, weakened.");
-    else if (w > 0) t += "Its cash covers the withdrawals, so no fire sale is needed.";
-    $("svTxt").innerHTML = t;
-  }
-  ["svR", "svW"].forEach(function (id) { $(id).addEventListener("input", svb); }); svb();
-})();
-</script>
 </body>
 </html>

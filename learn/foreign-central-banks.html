@@ -71,29 +71,11 @@
 <p>Net result: Americans have TVs, China's central bank has a $10 million IOU from the US Treasury, and China's banking system has ¥70 million of new money, which the central bank may then mop up (more on that below).</p>
 </div>
 
-<p>Step through the balance sheets to see exactly what each institution owns and owes at each stage. Assets are what an institution owns; liabilities are what it owes.</p>
-
-<div class="widget tsteps">
-<p class="wh">Interactive</p>
-<p class="wt">Inside the central bank's balance sheet</p>
-<p class="wd">$10 billion of export earnings, at 7 yuan per dollar. New entries are highlighted.</p>
-<script type="application/json">
-{"accounts":["Chinese commercial bank","People's Bank of China"],
-"steps":[
-{"t":"<b>Exporters deposit $10 billion</b> of earnings at their Chinese bank. The bank's dollar asset is a balance at its US correspondent bank; its liability is the exporters' dollar deposits.","acc":{"Chinese commercial bank":{"a":[["Dollars at US bank","$10B","new"]],"l":[["Exporters' dollar deposits","$10B","new"]]},"People's Bank of China":{"a":[["Other assets","…"]],"l":[["Bank reserves","…"]]}}},
-{"t":"<b>Exporters convert to yuan.</b> They swap their dollar deposits for ¥70 billion of yuan deposits. The bank now owes yuan but owns dollars: a currency mismatch it won't want to keep.","acc":{"Chinese commercial bank":{"a":[["Dollars at US bank","$10B"]],"l":[["Exporters' dollar deposits","$10B","gone"],["Exporters' yuan deposits","¥70B","new"]]},"People's Bank of China":{"a":[["Other assets","…"]],"l":[["Bank reserves","…"]]}}},
-{"t":"<b>The central bank buys the dollars.</b> The PBoC takes the $10 billion and credits the bank with ¥70 billion of new reserves. This is currency intervention: without it, banks would sell the dollars in the market and the yuan would rise.","acc":{"Chinese commercial bank":{"a":[["Dollars at US bank","$10B","gone"],["Reserves at PBoC","¥70B","new"]],"l":[["Exporters' yuan deposits","¥70B"]]},"People's Bank of China":{"a":[["Foreign reserves (dollars)","$10B","new"]],"l":[["New bank reserves","¥70B","new"]]}}},
-{"t":"<b>The reserves are invested.</b> SAFE uses the $10 billion to buy US Treasuries, at auction or from dealers. Nothing changes in China; the PBoC has simply swapped a dollar deposit for a bond that pays interest.","acc":{"Chinese commercial bank":{"a":[["Reserves at PBoC","¥70B"]],"l":[["Exporters' yuan deposits","¥70B"]]},"People's Bank of China":{"a":[["Foreign reserves (dollars)","$10B","gone"],["US Treasuries","$10B","new"]],"l":[["New bank reserves","¥70B"]]}}},
-{"t":"<b>Sterilization.</b> The extra ¥70 billion of reserves could fuel a lending boom and inflation. So the PBoC soaks them up by selling banks its own short-term bills (or raising reserve requirements, which hit 21.5% for big banks in 2011). The money supply is back where it started, and the PBoC now holds Treasuries funded by its own IOUs.","acc":{"Chinese commercial bank":{"a":[["Reserves at PBoC","¥70B","gone"],["PBoC bills","¥70B","new"]],"l":[["Exporters' yuan deposits","¥70B"]]},"People's Bank of China":{"a":[["US Treasuries","$10B"]],"l":[["New bank reserves","¥70B","gone"],["PBoC bills","¥70B","new"]]}}}
-]}
-</script>
-</div>
 
 <p>That last step, <span class="g" data-g="sterilization">sterilization</span>, is why reserve accumulation on this scale was possible. Between 2003 and 2014 China's reserves rose from about $400 billion to a peak of almost $4 trillion, and most of the yuan created to buy those dollars was soaked back up.</p>
 
 <h2 id="the-plumbing">The plumbing: how a central bank actually buys</h2>
 <p>Once a reserve manager has dollars, there are three ways to turn them into Treasuries, and one place they usually end up.</p>
-
 
 <h3>1. Bid at the auction</h3>
 <p>The Treasury sells new bills, notes and bonds in regular <span class="g" data-g="auction">auctions</span>, about 400 a year. Foreign central banks can bid two ways:</p>

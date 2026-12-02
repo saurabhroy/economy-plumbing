@@ -79,20 +79,6 @@
   <li><strong>Development economics</strong> (Amartya Sen, Abhijit Banerjee, Esther Duflo, Michael Kremer): what works to reduce poverty, often tested with randomized experiments.</li>
 </ul>
 
-<h2 id="what-would-they-do">What would they do?</h2>
-<div class="widget" id="wwtd">
-<p class="wh">Interactive</p>
-<p class="wt">Same crisis, different prescriptions</p>
-<div class="wbtns" role="group" aria-label="Scenario">
-  <button type="button" class="pill" data-s="slump" aria-pressed="true">Deep recession, 10% unemployment</button>
-  <button type="button" class="pill" data-s="inflation" aria-pressed="false">Inflation at 8%</button>
-  <button type="button" class="pill" data-s="crash" aria-pressed="false">Banks are failing</button>
-  <button type="button" class="pill" data-s="debt" aria-pressed="false">Debt at 120% of GDP</button>
-</div>
-<div class="tbl-wrap" style="margin:6px 0 0"><table class="tbl"><thead><tr><th>School</th><th>Likely prescription</th></tr></thead><tbody id="wwBody"></tbody></table></div>
-<p class="note">Simplified caricatures for comparison; real economists within each school disagree with one another.</p>
-</div>
-
 <h2 id="consensus">Where economists actually agree</h2>
 <p>Surveys of leading academic economists, such as the University of Chicago's Clark Center panels, show broad agreement on many questions that are politically contested:</p>
 <ul>
@@ -143,23 +129,5 @@
 <script src="../assets/glossary.js"></script>
 <script src="../assets/sections.js"></script>
 <script src="../assets/site.js"></script>
-<script>
-(function () {
-  var S = ["Classical / laissez-faire", "Keynesian", "Austrian", "Monetarist", "New Keynesian (mainstream)", "MMT"];
-  var P = {
-    slump: ["Wait: wages and prices will fall until markets clear. Avoid government meddling.", "Big fiscal stimulus: spending and tax cuts to replace missing demand; low rates.", "Let the bust liquidate bad investments; don't prop up asset prices; stop cheap credit.", "Prevent the money supply from shrinking; keep money growth steady.", "Cut rates to zero, use QE and forward guidance; fiscal stimulus too, especially at zero rates.", "Large deficit spending and a federal job guarantee until full employment."],
-    inflation: ["Stop financing government with new money; balance the budget.", "Cool demand with higher taxes or lower spending; possibly incomes policies.", "End easy money; return to sound money, ideally gold-backed.", "Slow money growth sharply and keep it steady.", "Raise rates above inflation to re-anchor expectations, even at the cost of a slowdown.", "Raise taxes or cut spending in the overheated sectors; target bottlenecks."],
-    crash: ["Let failing banks fail; markets will discipline risk-taking.", "Stabilize the banking system and support demand with public spending.", "No bailouts: rescues create moral hazard and prolong distortions.", "Central bank must flood the system with liquidity to stop the money supply collapsing.", "Lend freely against good collateral (Bagehot), guarantee deposits, recapitalize banks, then reform.", "Government guarantees and public spending; banks are public utilities in disguise."],
-    debt: ["Cut spending and balance the budget; debt crowds out private investment.", "Don't cut in a slump; reduce debt in good times; growth is the best cure.", "Cut spending, shrink government, and stop monetizing debt.", "Avoid inflating debt away; keep money growth rule-based.", "Fine if r < g, but build a credible medium-term plan; watch rising interest costs.", "Not a problem for a currency issuer unless it causes inflation; judge by inflation, not the ratio."]
-  };
-  var body = document.getElementById("wwBody");
-  function show(k) {
-    body.innerHTML = S.map(function (s, i) { return "<tr><th>" + s + "</th><td>" + P[k][i] + "</td></tr>"; }).join("");
-    Array.prototype.forEach.call(document.querySelectorAll("#wwtd [data-s]"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-s") === k ? "true" : "false"); });
-  }
-  Array.prototype.forEach.call(document.querySelectorAll("#wwtd [data-s]"), function (b) { b.addEventListener("click", function () { show(b.getAttribute("data-s")); }); });
-  show("slump");
-})();
-</script>
 </body>
 </html>

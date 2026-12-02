@@ -113,7 +113,6 @@
 </script>
 </div>
 
-
 <div class="tbl-wrap">
 <table class="tbl">
 <caption>Currency market vs stock market</caption>
@@ -139,7 +138,6 @@
   <li><strong>Two prices, not one.</strong> A dealer quotes a <b>bid</b> (the price it will buy the base currency at) and an <b>ask</b> or offer (the price it will sell at): EUR/USD 1.1199 / 1.1201. The gap is the <span class="g" data-g="bid-ask">spread</span>: the dealer's income and your cost.</li>
   <li><strong><span class="g" data-g="cross-rate">Cross rates</span></strong> link pairs without the dollar. If EUR/USD is 1.12 and USD/JPY is 158, then EUR/JPY = 1.12 × 158 = 176.96.</li>
 </ul>
-
 
 <h2 id="who-trades">Who trades, and why</h2>
 <p>About half of all trading happens between dealers themselves, laying off risk they picked up from clients. Nearly all the rest is with other financial firms. Non-financial companies are only around 5% of volume, but they're the reason the market exists.</p>
@@ -211,26 +209,10 @@
 <p>A bank offering a one-year forward has to hedge it. To promise you yen for dollars in a year, it can borrow yen today, convert them to dollars, and invest the dollars for a year. The forward rate has to make that round trip break even, which gives the rule called <span class="g" data-g="cip">covered interest parity</span>:</p>
 <p class="eq">Forward = Spot × (1 + quote-currency rate) ÷ (1 + base-currency rate)<small>For USD/JPY, the quote currency is yen and the base is dollars. The higher-rate currency trades at a discount in the forward market.</small></p>
 
-
 <p>In practice covered interest parity held almost perfectly before 2008. Since then small gaps, called the <b>cross-currency basis</b>, have persisted, because banks face capital rules that make arbitrage costly and because demand to borrow dollars through FX swaps often outstrips supply. When the basis widens sharply, it's a sign of a global dollar shortage, as in March 2020.</p>
 
 <h2 id="carry-trade">The carry trade</h2>
 <p>The unhedged version of the round trip is the <span class="g" data-g="carry-trade">carry trade</span>: borrow in a low-rate currency, invest in a high-rate one, and don't hedge. Theory (<span class="g" data-g="uip">uncovered interest parity</span>) says the high-rate currency should fall enough to cancel the extra interest. In practice it often doesn't, at least for a while, so the carry trade earns steady profits. Traders describe it as "picking up nickels in front of a steamroller."</p>
-
-<div class="widget" id="carry">
-<p class="wh">Simulator</p>
-<p class="wt">Run a yen carry trade</p>
-<p class="wd">Borrow ¥100 million at Japan's rate, convert to dollars, earn the US rate for a year, then convert back to repay. Drag the slider to change what happens to the yen.</p>
-<div class="row">
-  <div><label for="crS">Starting USD/JPY</label><input type="number" id="crS" value="158" step="0.5"></div>
-  <div><label for="crJ">Borrow yen at (%)</label><input type="number" id="crJ" value="1.25" step="0.25"></div>
-  <div><label for="crU">Earn on dollars (%)</label><input type="number" id="crU" value="4.0" step="0.25"></div>
-</div>
-<label for="crMove">Yen move over the year: <span id="crMoveOut"></span></label>
-<input type="range" id="crMove" min="-20" max="20" step="0.5" value="0">
-<div class="readouts"><div>USD/JPY in a year<span class="o" id="crEnd">–</span></div><div class="right">Profit or loss<span class="o" id="crPL">–</span></div></div>
-<p class="result-line" id="crTxt"></p>
-</div>
 
 <div class="box world">
 <p class="bh">Case study: the August 2024 unwind</p>
@@ -267,18 +249,7 @@
   <li><b>Free movement of capital</b> in and out</li>
   <li>An <b>independent monetary policy</b>, setting its own interest rates</li>
 </ol>
-<p>The logic: if money can move freely and the rate is fixed, any difference in interest rates would send a flood of money toward the higher rate, and the central bank would have to match the anchor country's rates to stop it. Pick two below to see the trade-off.</p>
-
-<div class="widget" id="tri">
-<p class="wh">Interactive</p>
-<p class="wt">Choose two</p>
-<div class="wbtns" role="group" aria-label="Policy goals">
-  <button type="button" class="pill" data-k="fixed" aria-pressed="false">Fixed exchange rate</button>
-  <button type="button" class="pill" data-k="capital" aria-pressed="false">Free capital flows</button>
-  <button type="button" class="pill" data-k="policy" aria-pressed="false">Own interest rates</button>
-</div>
-<p class="result-line" id="triTxt">Pick any two goals.</p>
-</div>
+<p>The logic: if money can move freely and the rate is fixed, any difference in interest rates would send a flood of money toward the higher rate, and the central bank would have to match the anchor country's rates to stop it.</p>
 
 <h2 id="crises">When pegs break: currency crises</h2>
 <p>A peg is a promise, and markets test promises. If investors suspect a central bank will run out of reserves or lose the will to keep rates high, they sell the currency, which forces the bank to spend more reserves, which makes the peg look weaker still. A peg that looks rock-solid can break in a day.</p>
@@ -371,44 +342,6 @@
   "use strict";
   function $(id) { return document.getElementById(id); }
   function num(id) { var v = parseFloat($(id).value); return isFinite(v) ? v : 0; }
-
-  // ---------- Carry trade ----------
-  function carry() {
-    var s = num("crS"), rj = num("crJ") / 100, ru = num("crU") / 100, mv = +$("crMove").value;
-    if (s <= 0) { $("crEnd").textContent = "–"; $("crPL").textContent = "–"; $("crTxt").textContent = "Enter a positive starting exchange rate."; return; }
-    // mv is the change in the yen's value in dollars: +10 means each yen buys 10% more dollars,
-    // so USD/JPY falls to s / 1.10 (a 9.1% drop), not to s × 0.90
-    var e = s / (1 + mv / 100);
-    var borrowed = 100e6, usd = borrowed / s, usdEnd = usd * (1 + ru), yenBack = usdEnd * e, owe = borrowed * (1 + rj), pl = yenBack - owe;
-    var be = owe / usdEnd, beMove = (s / be - 1) * 100;
-    $("crMoveOut").textContent = mv === 0 ? "no change" : (mv > 0 ? "yen strengthens " : "yen weakens ") + Math.abs(mv) + "%";
-    $("crEnd").textContent = e.toFixed(1);
-    $("crPL").textContent = (pl < 0 ? "−¥" : "+¥") + HEW.n(Math.abs(pl) / 1e6, 2) + "M";
-    $("crPL").style.color = pl < 0 ? "var(--seal)" : "var(--note)";
-    $("crTxt").innerHTML = "You borrow ¥100M, buy " + HEW.usd(usd) + ", and earn interest to " + HEW.usd(usdEnd) + ". Converting back at " + e.toFixed(1) + " gives ¥" + HEW.n(yenBack / 1e6, 2) + "M, against ¥" + HEW.n(owe / 1e6, 2) + "M owed. " +
-      (beMove > 0 ? "<b>Breakeven:</b> the trade loses money if the yen strengthens more than " + beMove.toFixed(1) + "% (to about " + be.toFixed(1) + " per dollar). That breakeven is the one-year forward rate from covered interest parity: hedging the trade would lock in exactly breakeven, with no profit. " : "<b>No cushion:</b> the dollar pays no more than the yen costs, so the trade loses money unless the yen weakens (USD/JPY above about " + be.toFixed(1) + "). ") +
-      "Many carry traders also use leverage, multiplying both the steady gains and the sudden losses.";
-  }
-  ["crS", "crJ", "crU", "crMove"].forEach(function (id) { $(id).addEventListener("input", carry); });
-  carry();
-
-  // ---------- Trilemma ----------
-  var picked = [];
-  var TXT = {
-    "capital+fixed": "<b>Fixed rate + free capital flows → no independent monetary policy.</b> Interest rates must follow the anchor currency. Hong Kong and Saudi Arabia move their rates in step with the Fed; euro members share the ECB's rate.",
-    "capital+policy": "<b>Free capital flows + own interest rates → the exchange rate must float.</b> The choice of the US, the euro area, Japan, the UK, Canada and Australia.",
-    "fixed+policy": "<b>Fixed rate + own interest rates → capital controls.</b> Money can't move freely, so rates can differ from abroad without breaking the peg. China's approach, and the world's under Bretton Woods (1944–1971)."
-  };
-  var btns = Array.prototype.slice.call(document.querySelectorAll("#tri .pill"));
-  btns.forEach(function (b) {
-    b.addEventListener("click", function () {
-      var k = b.getAttribute("data-k"), i = picked.indexOf(k);
-      if (i >= 0) picked.splice(i, 1); else { picked.push(k); if (picked.length > 2) picked.shift(); }
-      btns.forEach(function (x) { x.setAttribute("aria-pressed", picked.indexOf(x.getAttribute("data-k")) >= 0 ? "true" : "false"); });
-      var key = picked.slice().sort().join("+");
-      $("triTxt").innerHTML = picked.length < 2 ? "Pick " + (2 - picked.length) + " more." : TXT[key];
-    });
-  });
 
   // ---------- USD/JPY chart ----------
   var D = [[1971,348],[1972,303],[1973,271],[1974,292],[1975,297],[1976,297],[1977,269],[1978,210],[1979,219],[1980,227],[1981,221],[1982,249],[1983,238],[1984,238],[1985,239],[1986,168],[1987,145],[1988,128],[1989,138],[1990,145],[1991,135],[1992,127],[1993,111],[1994,102],[1995,94],[1996,109],[1997,121],[1998,131],[1999,114],[2000,108],[2001,122],[2002,125],[2003,116],[2004,108],[2005,110],[2006,116],[2007,118],[2008,103],[2009,94],[2010,88],[2011,80],[2012,80],[2013,98],[2014,106],[2015,121],[2016,109],[2017,112],[2018,110],[2019,109],[2020,107],[2021,110],[2022,132],[2023,141],[2024,151],[2025,150],[2026,159]];

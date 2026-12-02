@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How the Treasury borrows · How the US Economy Works</title>
-<meta name="description" content="Inside a US Treasury auction: bills, notes, bonds, TIPS and FRNs, primary dealers, direct and indirect bidders, bid-to-cover and tails, settlement and the TGA, the repo market, the basis trade, and who owns the debt. With an auction simulator.">
+<meta name="description" content="Inside a US Treasury auction: bills, notes, bonds, TIPS and FRNs, primary dealers, direct and indirect bidders, bid-to-cover and tails, settlement and the TGA, the repo market, the basis trade, and who owns the debt.">
 <meta property="og:title" content="How the Treasury borrows">
 <meta property="og:description" content="Run your own Treasury auction and see who lends to the US government.">
 <meta property="og:site_name" content="How the US Economy Works">
@@ -61,24 +61,6 @@
   <li><strong><span class="g" data-g="direct-bidder">Direct bidders</span></strong>: investors bidding for their own account directly with the Treasury, such as large asset managers, pension funds and banks that aren't dealers.</li>
   <li><strong><span class="g" data-g="indirect-bidder">Indirect bidders</span></strong>: investors bidding through a dealer or through the New York Fed, including foreign central banks and many domestic and foreign funds. Indirect bidders usually take the largest share, often 60–80% of note auctions.</li>
 </ul>
-
-<div class="widget" id="auc">
-<p class="wh">Simulator</p>
-<p class="wt">Run a 10-year note auction</p>
-<p class="wd">The Treasury is selling $42 billion of 10-year notes, and the when-issued market expects a yield of 4.50%. Set how much end investors want; primary dealers always bid about $55 billion as a backstop, at slightly higher yields. Each press of <b>Run the auction</b> draws a fresh set of bids.</p>
-<div class="row">
-  <div><label for="aF">Foreign and fund demand (indirect): <span id="aFO"></span></label><input type="range" id="aF" min="10" max="90" step="5" value="40"></div>
-  <div><label for="aD">Direct bidder demand: <span id="aDO"></span></label><input type="range" id="aD" min="0" max="30" step="2" value="10"></div>
-</div>
-<div class="row">
-  <div><label for="aWI">When-issued yield (%)</label><input type="number" id="aWI" value="4.50" step="0.01"></div>
-  <div style="align-self:end"><button type="button" class="pill primary" id="aRun">Run the auction</button></div>
-</div>
-<div class="readouts"><div>High yield<span class="o" id="aHY">–</span></div><div>Bid-to-cover<span class="o" id="aBC">–</span></div><div class="right">Tail (basis points)<span class="o" id="aT">–</span></div></div>
-<div class="tbl-wrap" style="margin:12px 0 0"><table class="tbl"><thead><tr><th>Bidder group</th><th class="r">Bid ($B)</th><th class="r">Won ($B)</th><th class="r">Share</th></tr></thead><tbody id="aBody"></tbody></table></div>
-<p class="result-line" id="aTxt"></p>
-</div>
-
 
 <h3>Reading the results</h3>
 <ul>
@@ -369,66 +351,6 @@
       { label: "Federal Reserve", v: 4.58, color: "var(--note)" }
     ]
   });
-  // Auction simulator
-  var OFFER = 42, NONCOMP = 0.5, FED_ADDON = 0;
-  var seed = 7;
-  function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
-  function makeBids(total, center, spread, group) {
-    var bids = [], left = total;
-    while (left > 0.01) {
-      var amt = Math.min(left, 0.5 + rnd() * 2.5);
-      var y = center + (rnd() + rnd() + rnd() - 1.5) * spread;
-      bids.push({ g: group, a: amt, y: Math.round(y * 1000) / 1000 });
-      left -= amt;
-    }
-    return bids;
-  }
-  function run(newSeed) {
-    if (newSeed) seed = Math.floor(Math.random() * 233280);
-    else seed = 7;
-    var F = +$("aF").value, D = +$("aD").value, wi = parseFloat($("aWI").value) || 4.5;
-    $("aFO").textContent = "$" + F + "B";
-    $("aDO").textContent = "$" + D + "B";
-    // Dealers always bid a large amount at slightly higher yields
-    var dealerBid = 55;
-    // Strong demand bids below WI; weak demand above
-    var strength = (F + D * 1.2) / 52; // about 1 at defaults
-    var shift = (1 - strength) * 0.05;
-    var bids = makeBids(F, wi + shift - 0.004, 0.02, "Indirect").concat(makeBids(D, wi + shift - 0.002, 0.018, "Direct")).concat(makeBids(dealerBid, wi + 0.012 + shift * 0.6, 0.02, "Primary dealers"));
-    bids.sort(function (a, b) { return a.y - b.y; });
-    var need = OFFER - NONCOMP, filled = 0, stop = null;
-    var won = { "Indirect": 0, "Direct": 0, "Primary dealers": 0 }, bid = { "Indirect": 0, "Direct": 0, "Primary dealers": 0 };
-    bids.forEach(function (b) { bid[b.g] += b.a; });
-    for (var i = 0; i < bids.length && filled < need; i++) {
-      var b = bids[i];
-      // bids at the stop-out yield get pro-rated
-      var same = bids.filter(function (x) { return x.y === b.y; });
-      var tot = same.reduce(function (s, x) { return s + x.a; }, 0);
-      var room = need - filled;
-      var ratio = Math.min(1, room / tot);
-      same.forEach(function (x) { won[x.g] += x.a * ratio; });
-      filled += tot * ratio;
-      stop = b.y;
-      i += same.length - 1;
-    }
-    var totalBid = bids.reduce(function (s, x) { return s + x.a; }, 0) + NONCOMP;
-    var compWon = won["Indirect"] + won["Direct"] + won["Primary dealers"];
-    $("aHY").textContent = stop.toFixed(3) + "%";
-    $("aBC").textContent = (totalBid / OFFER).toFixed(2);
-    var tail = stop - wi;
-    $("aT").textContent = (tail >= 0 ? "+" : "−") + Math.abs(tail * 100).toFixed(1) + " bp";
-    $("aT").style.color = tail > 0.0049 ? "var(--seal)" : tail < -0.0049 ? "var(--note)" : "";
-    $("aBody").innerHTML = ["Indirect", "Direct", "Primary dealers"].map(function (g) {
-      return "<tr><th>" + g + "</th><td class=\"r\">" + bid[g].toFixed(1) + "</td><td class=\"r\">" + won[g].toFixed(1) + "</td><td class=\"r\">" + (won[g] / compWon * 100).toFixed(1) + "%</td></tr>";
-    }).join("") + "<tr><th>Non-competitive</th><td class=\"r\">" + NONCOMP.toFixed(1) + "</td><td class=\"r\">" + NONCOMP.toFixed(1) + "</td><td class=\"r\">–</td></tr>";
-    var verdict = tail > 0.0049 ? "The auction <b>tailed</b> by " + (tail * 100).toFixed(1) + " basis points: the Treasury had to pay more than the market expected. Expect headlines about weak demand and a jump in yields across the market."
-      : tail < -0.0049 ? "The auction <b>stopped through</b> by " + Math.abs(tail * 100).toFixed(1) + " basis points: demand was strong enough that the Treasury borrowed below the expected yield."
-      : "The auction cleared right around the when-issued yield: solid but unremarkable.";
-    $("aTxt").innerHTML = verdict + " Dealers took " + (won["Primary dealers"] / compWon * 100).toFixed(0) + "% of the competitive amount" + (won["Primary dealers"] / compWon > 0.2 ? ", a sign end investors were hesitant." : ", a low share, meaning end investors bought most of it.");
-  }
-  ["aF", "aD", "aWI"].forEach(function (id) { $(id).addEventListener("input", function () { run(false); }); });
-  $("aRun").addEventListener("click", function () { run(true); });
-  run(false);
 })();
 </script>
 </body>

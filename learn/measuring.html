@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Measuring the economy: GDP, inflation and jobs · How the US Economy Works</title>
-<meta name="description" content="What GDP, CPI and the unemployment rate actually count, how they're collected, real vs nominal, PPP, and what the numbers miss. Includes a GDP sorting game.">
+<meta name="description" content="What GDP, CPI and the unemployment rate actually count, how they're collected, real vs nominal, PPP, and what the numbers miss.">
 <meta property="og:title" content="Measuring the economy">
 <meta property="og:description" content="GDP, inflation and unemployment: what the headline numbers count and what they miss.">
 <meta property="og:site_name" content="How the US Economy Works">
@@ -76,14 +76,6 @@
   <div class="stat"><span class="v">~−3%</span><span class="l">Net exports: the US imports more than it exports</span></div>
 </div>
 <p>Two common confusions: "investment" in GDP means building real things like factories and houses, not buying stocks. And imports are subtracted not because they're bad, but because they were already counted in C, I or G and weren't produced here.</p>
-
-<div class="widget" id="sorter">
-<p class="wh">Game</p>
-<p class="wt">Does it count in US GDP?</p>
-<p class="wd">Decide for each one. Tap a button to see the answer.</p>
-<div id="sortList"></div>
-<p class="result-line" id="sortScore">0 answered.</p>
-</div>
 
 <h2 id="real-nominal">Real vs nominal: stripping out inflation</h2>
 <p>If GDP rises 6% in a year but prices rise 4%, the economy didn't produce 6% more; most of the rise is just higher prices. <span class="g" data-g="nominal">Nominal</span> GDP uses each year's actual prices. <span class="g" data-g="real">Real</span> GDP uses constant prices, so it measures changes in the actual quantity of stuff produced. When the news says "GDP grew 4.3%," it means real GDP, at an <em>annualized</em> rate: the quarter's growth compounded as if it continued for a whole year.</p>
@@ -221,38 +213,6 @@
 (function () {
   "use strict";
   function $(id) { return document.getElementById(id); }
-  // Sorting game
-  var ITEMS = [
-    ["A baker sells a loaf of bread to you for $6", true, "Yes: a final good sold to its end user (consumption)."],
-    ["A miller sells flour to the baker for $3", false, "No: flour is an intermediate good. Its value is already inside the bread's price."],
-    ["You buy a 2015 car from your neighbor", false, "No: the car was produced in 2015. (A used-car dealer's markup does count, as a service.)"],
-    ["A school district pays a teacher's salary", true, "Yes: a government purchase of a service (G)."],
-    ["You receive a Social Security check", false, "No: a transfer payment. Nothing is produced in exchange. It counts later, if you spend it."],
-    ["A company builds a new warehouse", true, "Yes: business investment (I)."],
-    ["You buy $2,500 of Apple shares", false, "No: a financial transaction, swapping cash for an existing claim. Nothing new is produced."],
-    ["You buy a TV made in Korea", false, "The TV itself doesn't: it's added to consumption but subtracted as an import, since it wasn't produced in the US. Only the US shipper's and retailer's share of the price counts."],
-    ["You cook dinner for your family", false, "No: unpaid household work isn't counted, though it has real value. Hire a chef and it counts."],
-    ["Toyota builds a car in Kentucky and sells it in Ohio", true, "Yes: produced inside the US, whoever owns the factory."]
-  ];
-  var right = 0, done = 0;
-  $("sortList").innerHTML = ITEMS.map(function (it, i) {
-    return '<div class="sort-item" data-i="' + i + '"><span class="lab">' + HEW.esc(it[0]) + '</span><span class="bt"><button type="button" class="pill" data-v="1">Counts</button><button type="button" class="pill" data-v="0">Doesn\'t</button></span><p class="why" hidden></p></div>';
-  }).join("");
-  Array.prototype.forEach.call(document.querySelectorAll(".sort-item"), function (row) {
-    var it = ITEMS[+row.getAttribute("data-i")];
-    Array.prototype.forEach.call(row.querySelectorAll("button"), function (b) {
-      b.addEventListener("click", function () {
-        if (row.classList.contains("ok") || row.classList.contains("no")) return;
-        var ok = (b.getAttribute("data-v") === "1") === it[1];
-        row.classList.add(ok ? "ok" : "no");
-        b.setAttribute("aria-pressed", "true");
-        row.querySelectorAll("button").forEach(function (x) { x.disabled = true; });
-        var w = row.querySelector(".why"); w.hidden = false; w.textContent = it[2];
-        done++; if (ok) right++;
-        $("sortScore").textContent = right + " of " + done + " right" + (done === ITEMS.length ? ". " + (right >= 8 ? "You think like a national accountant." : "The rule: count final goods and services newly produced inside the country.") : ".");
-      });
-    });
-  });
   // CPI basket
   HEWChart.bars($("chCPI"), {
     aria: "Bar chart of CPI basket weights",

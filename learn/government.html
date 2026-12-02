@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Taxes, spending and debt · How the US Economy Works</title>
-<meta name="description" content="Where federal money comes from and where it goes, why deficits happen, what the $40 trillion national debt means, interest costs, the debt ceiling, fiscal multipliers, a simulator showing when debt becomes a problem, and how lobbying and regulatory capture shape the rules.">
+<meta name="description" content="Where federal money comes from and where it goes, why deficits happen, what the $40 trillion national debt means, interest costs, the debt ceiling, fiscal multipliers, when debt becomes a problem, and how lobbying and regulatory capture shape the rules.">
 <meta property="og:title" content="Taxes, spending and debt">
 <meta property="og:description" content="Where federal money comes from and goes, why deficits happen, and when debt becomes a problem.">
 <meta property="og:site_name" content="How the US Economy Works">
@@ -82,20 +82,8 @@
   <li><strong>g</strong>: the growth rate of nominal GDP (real growth plus inflation).</li>
   <li><strong>The <span class="g" data-g="primary-deficit">primary deficit</span></strong>: the deficit excluding interest.</li>
 </ul>
-<p>If <span class="g" data-g="r-g">r is below g</span>, the economy outgrows the interest, and the debt ratio can stabilize even with modest primary deficits. If r is above g, interest compounds faster than the economy grows, and the ratio rises even with a balanced primary budget. Try it.</p>
-<div class="widget" id="dsim">
-<p class="wh">Simulator</p>
-<p class="wt">Debt over the next 30 years</p>
-<p class="wd">Defaults are close to the US in 2026: debt about 100% of GDP, an average interest rate around 3.4%, nominal growth around 4%, and a primary deficit near 2.7% of GDP.</p>
-<div class="row">
-  <div><label for="dsD">Starting debt (% of GDP)</label><input type="number" id="dsD" value="100" step="5"></div>
-  <div><label for="dsR">Interest rate, r (%)</label><input type="number" id="dsR" value="3.4" step="0.1"></div>
-  <div><label for="dsG">Nominal growth, g (%)</label><input type="number" id="dsG" value="4.0" step="0.1"></div>
-  <div><label for="dsP">Primary deficit (% of GDP)</label><input type="number" id="dsP" value="2.7" step="0.1"><span class="hint">Negative = primary surplus</span></div>
-</div>
-<div id="dsChart"></div>
-<p class="result-line" id="dsTxt"></p>
-</div>
+<p>If <span class="g" data-g="r-g">r is below g</span>, the economy outgrows the interest, and the debt ratio can stabilize even with modest primary deficits. If r is above g, interest compounds faster than the economy grows, and the ratio rises even with a balanced primary budget.</p>
+
 <p>There's no known tipping point. Japan's government debt is above 200% of GDP and it still borrows cheaply, largely from its own citizens and central bank. Greece hit a crisis around 130% in 2010, because it borrowed in euros, a currency it couldn't create. For the US, the realistic risk isn't a sudden default but a slow squeeze: rising interest costs crowding out other spending, higher borrowing costs for everyone, and less room to respond to the next crisis.</p>
 
 <h2 id="multiplier">Can spending boost the economy?</h2>
@@ -204,30 +192,6 @@
       { label: "Defense", v: 12 }, { label: "Medicaid", v: 9 }, { label: "Everything else", v: 27, color: "var(--slate)" }
     ]
   });
-  function sim() {
-    var d = parseFloat($("dsD").value) || 0, r = (parseFloat($("dsR").value) || 0) / 100, g = (parseFloat($("dsG").value) || 0) / 100, p = parseFloat($("dsP").value) || 0;
-    var pts = [[2026, d]], x = d, interest = [[2026, d * r]];
-    for (var y = 2027; y <= 2056; y++) { x = x * (1 + r) / (1 + g) + p; pts.push([y, x]); interest.push([y, x * r]); }
-    var hi = Math.max.apply(null, pts.map(function (q) { return q[1]; }));
-    HEWChart.line($("dsChart"), {
-      aria: "Projected debt to GDP ratio", h: 260,
-      series: [{ name: "Debt/GDP", color: "var(--seal)", data: pts, area: true }],
-      x: { min: 2026, max: 2056, ticks: [2026, 2036, 2046, 2056] },
-      y: { min: 0, max: Math.max(150, Math.ceil(hi / 50) * 50), fmt: function (v) { return Math.round(v) + "%"; } },
-      tipX: String, tipFmt: function (v) { return v.toFixed(0) + "% of GDP"; }, xName: "Year", tableRows: 16
-    });
-    var end = pts[pts.length - 1][1], intEnd = end * r;
-    var t = "After 30 years, debt would be <b>" + end.toFixed(0) + "% of GDP</b>, with interest costs around " + intEnd.toFixed(1) + "% of GDP. ";
-    if (r < g) {
-      var star = p * (1 + g) / (g - r), keep = (g - r) / (1 + g) * d;
-      t += "Because r is below g, the economy outgrows the interest, and in the very long run the ratio settles " + (p > 0 ? "toward about " + star.toFixed(0) + "% of GDP, " + (star > d + 0.5 ? "rising from today's level." : star < d - 0.5 ? "falling from today's level." : "close to today's level.") : p < 0 ? "below zero: a primary surplus pays the debt off entirely." : "toward zero, since there's no primary deficit adding to it.") +
-        " Holding debt at today's " + d.toFixed(0) + "% would take a primary deficit of about " + keep.toFixed(1) + "% of GDP" + (p > keep ? ", smaller than the " + p.toFixed(1) + "% assumed here." : ".");
-    } else if (r > g) {
-      t += "Because r is above g, the debt ratio keeps rising unless the government runs a primary <i>surplus</i> of at least " + ((r - g) / (1 + g) * d).toFixed(1) + "% of GDP. This is the dangerous case.";
-    } else t += "With r equal to g, the ratio grows exactly by the primary deficit each year.";
-    $("dsTxt").innerHTML = t;
-  }
-  ["dsD", "dsR", "dsG", "dsP"].forEach(function (id) { $(id).addEventListener("input", sim); }); sim();
 })();
 </script>
 </body>

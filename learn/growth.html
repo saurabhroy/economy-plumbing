@@ -34,20 +34,6 @@
 <p class="lead-in">"Once one starts to think about them," Nobel laureate Robert Lucas wrote of the questions of economic growth, "it is hard to think about anything else." The reason is compounding. An economy growing 2% a year per person doubles living standards in about 35 years; at 1% it takes 70. Small differences sustained for decades produce enormous gaps between countries.</p>
 <p>For almost all of human history there was no sustained growth at all. Average incomes around 1700 were not dramatically higher than in ancient Rome; when harvests improved, population grew until living standards fell back, a trap described by Thomas Malthus. Then, starting in Britain around 1800, something changed. World output per person has since risen more than tenfold, and in the richest countries far more. Economists call this the Great Enrichment, and explaining it, and why it reached some places much earlier than others, is the central question of <span class="g" data-g="economic-growth">economic growth</span>.</p>
 
-<div class="widget" id="race">
-<p class="wh">Interactive</p>
-<p class="wt">The compounding race</p>
-<p class="wd">A poorer country grows faster than a richer one. How long until it catches up? (Divide 70 by a growth rate to get the doubling time: the <span class="g" data-g="rule-of-70">rule of 70</span>.)</p>
-<div class="row">
-  <div><label for="raA">Poorer country: income per person ($)</label><input type="number" id="raA" value="10000" step="1000"></div>
-  <div><label for="raAg">Its growth (%/yr)</label><input type="number" id="raAg" value="5" step="0.5"></div>
-  <div><label for="raB">Richer country: income per person ($)</label><input type="number" id="raB" value="60000" step="1000"></div>
-  <div><label for="raBg">Its growth (%/yr)</label><input type="number" id="raBg" value="1.5" step="0.5"></div>
-</div>
-<div id="raChart"></div>
-<p class="result-line" id="raTxt"></p>
-</div>
-
 <h2 id="ingredients">The ingredients of growth</h2>
 <p>Output depends on what goes in and how well it's combined. Economists sort the inputs into a few buckets:</p>
 <ul>
@@ -61,17 +47,7 @@
 
 <h2 id="solow">Why capital alone isn't enough</h2>
 <p>In the 1950s Robert Solow built the workhorse model of growth. Its key insight is <b>diminishing returns</b>: the first tractor on a farm makes a huge difference; the tenth adds little. So a country can't get rich forever just by saving and building more machines. Eventually new investment only replaces what wears out, and growth in income per person stops, unless technology keeps improving.</p>
-<div class="widget" id="pf">
-<p class="wh">Interactive</p>
-<p class="wt">A production function</p>
-<p class="wd">Output per worker = technology × (capital per worker)<sup>⅓</sup>. Add capital, then add technology, and compare.</p>
-<svg id="pfSvg" viewBox="0 0 460 260" style="display:block;width:100%;max-width:560px;margin:0 auto" role="img" aria-label="Output per worker rises with capital, with diminishing returns"></svg>
-<label for="pfK">Capital per worker: <span id="pfKO"></span></label>
-<input type="range" id="pfK" min="5" max="200" step="5" value="60">
-<label for="pfA">Technology level: <span id="pfAO"></span></label>
-<input type="range" id="pfA" min="1" max="2" step="0.1" value="1">
-<p class="result-line" id="pfTxt"></p>
-</div>
+
 <p>Solow's model also predicts <span class="g" data-g="convergence">convergence</span>: poor countries, with little capital, should grow faster than rich ones, since each new machine adds so much. That's happened in some places, from postwar Western Europe and Japan to South Korea, Taiwan, Singapore and China, but many poor countries have not caught up at all. Something else must matter.</p>
 
 <h2 id="ideas">Ideas are different</h2>
@@ -159,50 +135,6 @@
 (function () {
   "use strict";
   function $(id) { return document.getElementById(id); }
-  function race() {
-    function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
-    var a = Math.max(1, parseFloat($("raA").value) || 1), ag = clamp(parseFloat($("raAg").value) || 0, -20, 20) / 100, b = Math.max(1, parseFloat($("raB").value) || 1), bg = clamp(parseFloat($("raBg").value) || 0, -20, 20) / 100;
-    var A = [], B = [], cross = null;
-    for (var y = 0; y <= 80; y++) {
-      var va = a * Math.pow(1 + ag, y), vb = b * Math.pow(1 + bg, y);
-      A.push([y, va]); B.push([y, vb]);
-      if (cross === null && va >= vb && y > 0) cross = y;
-    }
-    var hi = Math.max(A[80][1], B[80][1]);
-    HEWChart.line($("raChart"), {
-      aria: "Income per person over 80 years for two countries", h: 260,
-      series: [{ name: "Richer", color: "var(--s1)", data: B }, { name: "Poorer", color: "var(--s2)", data: A }],
-      x: { min: 0, max: 80, ticks: [0, 20, 40, 60, 80] }, y: { min: 0, fmt: function (v) { return v >= 1e6 ? "$" + (v / 1e6).toFixed(1) + "M" : "$" + Math.round(v / 1000) + "k"; } },
-      tipX: function (v) { return "Year " + v; }, tipFmt: function (v) { return HEW.usd(v); }, xName: "Year", tableRows: 17
-    });
-    $("raTxt").innerHTML = (a >= b ? "The first country already earns at least as much per person, so there's no gap to close." : ag > bg ? (cross !== null ? "The poorer country catches up after <b>" + cross + " year" + (cross === 1 ? "" : "s") + "</b>." : "Even at these rates, the poorer country doesn't catch up within 80 years.") : "The poorer country isn't growing faster, so the gap never closes.") +
-      " Doubling times: " + (ag > 0 ? (70 / (ag * 100)).toFixed(0) + " years" : "never") + " for the poorer country, " + (bg > 0 ? (70 / (bg * 100)).toFixed(0) + " years" : "never") + " for the richer one.";
-  }
-  ["raA", "raAg", "raB", "raBg"].forEach(function (id) { $(id).addEventListener("input", race); }); race();
-  // Production function
-  var NS = "http://www.w3.org/2000/svg", svg = $("pfSvg");
-  function el(t, a) { var e = document.createElementNS(NS, t); for (var k in a) e.setAttribute(k, a[k]); svg.appendChild(e); return e; }
-  var X0 = 50, Y0 = 225, W = 390, H = 200, KMAX = 200, YMAX = 12;
-  function x(k) { return X0 + k / KMAX * W; } function y(v) { return Y0 - v / YMAX * H; }
-  function f(A, k) { return A * Math.pow(k, 1 / 3); }
-  function pf() {
-    var k = +$("pfK").value, A = +$("pfA").value;
-    $("pfKO").textContent = k; $("pfAO").textContent = A.toFixed(1) + "×";
-    svg.innerHTML = "";
-    el("line", { x1: X0, y1: Y0, x2: X0 + W, y2: Y0, style: "stroke:var(--slate)" });
-    el("line", { x1: X0, y1: Y0, x2: X0, y2: Y0 - H, style: "stroke:var(--slate)" });
-    var t1 = el("text", { x: X0 + W, y: Y0 + 24, "text-anchor": "end", style: "fill:var(--ink2);font:13px var(--sans)" }); t1.textContent = "Capital per worker →";
-    var t2 = el("text", { x: X0 - 6, y: Y0 - H - 6, style: "fill:var(--ink2);font:13px var(--sans)" }); t2.textContent = "↑ Output per worker";
-    function curve(AA, style) { var d = ""; for (var kk = 0; kk <= KMAX; kk += 2) d += (kk ? "L" : "M") + x(kk) + "," + y(f(AA, kk)); el("path", { d: d, style: style }); }
-    curve(1, "fill:none;stroke:var(--s1);stroke-width:" + (A > 1 ? 1.5 : 2.5) + ";opacity:" + (A > 1 ? 0.45 : 1));
-    if (A > 1) curve(A, "fill:none;stroke:var(--note);stroke-width:2.5");
-    el("circle", { cx: x(k), cy: y(f(A, k)), r: 7, style: "fill:var(--ink);stroke:var(--card);stroke-width:2" });
-    var out = f(A, k), mp = f(A, k + 10) - out;
-    $("pfTxt").innerHTML = "Output per worker: <b>" + out.toFixed(2) + "</b>. Ten more units of capital would add only " + mp.toFixed(2) + (k > 100 ? ": diminishing returns have set in hard." : ".") + (A > 1 ? " Better technology (" + A.toFixed(1) + "×) lifts output at every level of capital: the green curve. That's the only route to lasting growth in Solow's model." : " Now try raising technology instead.");
-    HEW.fitText(svg, 12);
-  }
-  window.addEventListener("resize", function () { HEW.fitText(svg, 12); });
-  ["pfK", "pfA"].forEach(function (id) { $(id).addEventListener("input", pf); }); pf();
   HEWChart.bars($("chProd"), {
     aria: "US productivity growth by era", labelW: 140, fmt: function (v) { return "~" + v.toFixed(1) + "%"; },
     items: [{ label: "1948–1973", v: 2.8 }, { label: "1973–1995", v: 1.5 }, { label: "1995–2004", v: 3.0 }, { label: "2005–2019", v: 1.5 }]

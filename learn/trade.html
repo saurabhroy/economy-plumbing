@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Trade and the balance of payments · How the US Economy Works</title>
-<meta name="description" content="Why countries trade, comparative advantage with an interactive Ricardo model, the balance of payments, what trade deficits really mean, who pays tariffs, and the 2025–26 US tariff fight.">
+<meta name="description" content="Why countries trade, comparative advantage and the Ricardo model, the balance of payments, what trade deficits really mean, who pays tariffs, and the 2025–26 US tariff fight.">
 <meta property="og:title" content="Trade and the balance of payments">
 <meta property="og:description" content="Comparative advantage, trade deficits, tariffs and the accounting identity that ties them together.">
 <meta property="og:site_name" content="How the US Economy Works">
@@ -36,21 +36,7 @@
 
 <h2 id="comparative-advantage">Comparative advantage</h2>
 <p>Ricardo's example: Portugal can make a unit of wine with 80 workers and a unit of cloth with 90. England needs 120 workers for wine and 100 for cloth. Portugal is better at both (it has an <span class="g" data-g="absolute-advantage">absolute advantage</span> in each). Should it trade?</p>
-<p>Yes, because what matters is the <span class="g" data-g="opportunity-cost">opportunity cost</span>. For Portugal, one unit of wine costs 80/90 ≈ 0.89 units of cloth it could have made instead. For England, one unit of wine costs 120/100 = 1.2 units of cloth. Wine is relatively cheap to make in Portugal, cloth relatively cheap in England. Each has a <span class="g" data-g="comparative-advantage">comparative advantage</span>, and if each specializes, the world gets more of both. Change the numbers and see.</p>
-
-<div class="widget" id="ric">
-<p class="wh">Interactive model</p>
-<p class="wt">Ricardo's wine and cloth</p>
-<p class="wd">Workers needed to make one unit. Each country has enough workers to make one unit of each good on its own.</p>
-<div class="tbl-wrap" style="margin:0 0 12px"><table class="tbl">
-<thead><tr><th></th><th class="r">Wine</th><th class="r">Cloth</th></tr></thead>
-<tbody>
-<tr><th>Portugal</th><td class="r"><input type="number" id="rPW" value="80" min="1" style="max-width:90px"></td><td class="r"><input type="number" id="rPC" value="90" min="1" style="max-width:90px"></td></tr>
-<tr><th>England</th><td class="r"><input type="number" id="rEW" value="120" min="1" style="max-width:90px"></td><td class="r"><input type="number" id="rEC" value="100" min="1" style="max-width:90px"></td></tr>
-</tbody></table></div>
-<div class="tbl-wrap" style="margin:0"><table class="tbl" id="rOut"></table></div>
-<p class="result-line" id="rTxt"></p>
-</div>
+<p>Yes, because what matters is the <span class="g" data-g="opportunity-cost">opportunity cost</span>. For Portugal, one unit of wine costs 80/90 ≈ 0.89 units of cloth it could have made instead. For England, one unit of wine costs 120/100 = 1.2 units of cloth. Wine is relatively cheap to make in Portugal, cloth relatively cheap in England. Each has a <span class="g" data-g="comparative-advantage">comparative advantage</span>, and if each specializes, the world gets more of both.</p>
 
 <p>The same logic explains why a top surgeon who types faster than her assistant should still hire the assistant: each hour she spends typing costs an hour of surgery. Comparative advantage is about trade-offs, not talent.</p>
 
@@ -103,7 +89,6 @@
   <li><strong>US consumers and businesses</strong> pay higher prices for what's passed on.</li>
 </ul>
 <p>Studies of the 2018–19 US tariffs on China, steel and washing machines, by Mary Amiti, Stephen Redding and David Weinstein and by Pablo Fajgelbaum and coauthors, found nearly all of the cost landed on US buyers: import prices before the tariff barely fell. A separate study of the washing machine tariffs, by Aaron Flaaen, Ali Hortaçsu and Felix Tintelnot, found washer prices rose about 12%, and dryers, which weren't even tariffed, rose too as makers took the chance.</p>
-
 
 <div class="box now">
 <p class="bh">The 2025–26 tariff fight</p>
@@ -158,36 +143,5 @@
 <script src="../assets/glossary.js"></script>
 <script src="../assets/sections.js"></script>
 <script src="../assets/site.js"></script>
-<script>
-(function () {
-  function $(id) { return document.getElementById(id); }
-  function v(id) { var x = parseFloat($(id).value); return isFinite(x) && x > 0 ? x : 1; }
-  // Ricardo
-  function ric() {
-    var pw = v("rPW"), pc = v("rPC"), ew = v("rEW"), ec = v("rEC");
-    var pL = pw + pc, eL = ew + ec; // labor so autarky makes 1 of each
-    var pOC = pw / pc, eOC = ew / ec; // wine cost in cloth
-    var spec, pWine, pCloth, eWine, eCloth;
-    if (Math.abs(pOC - eOC) < 1e-9) {
-      $("rOut").innerHTML = "";
-      $("rTxt").innerHTML = "Both countries face the same trade-off (wine costs " + pOC.toFixed(2) + " cloth in each). With identical opportunity costs there's no comparative advantage, so specializing gains nothing. That's the one case where trade doesn't help.";
-      return;
-    }
-    if (pOC < eOC) { pWine = pL / pw; pCloth = 0; eWine = 0; eCloth = eL / ec; spec = ["Portugal", "wine", "England", "cloth"]; }
-    else { pWine = 0; pCloth = pL / pc; eWine = eL / ew; eCloth = 0; spec = ["Portugal", "cloth", "England", "wine"]; }
-    var tw = pWine + eWine, tc = pCloth + eCloth;
-    $("rOut").innerHTML = "<thead><tr><th></th><th class=\"r\">Wine</th><th class=\"r\">Cloth</th></tr></thead><tbody>" +
-      "<tr><th>No trade: each makes one of each</th><td class=\"r\">2.00</td><td class=\"r\">2.00</td></tr>" +
-      "<tr><th>Specialize: " + spec[0] + " → " + spec[1] + ", " + spec[2] + " → " + spec[3] + "</th><td class=\"r\">" + tw.toFixed(2) + "</td><td class=\"r\">" + tc.toFixed(2) + "</td></tr>" +
-      "<tr><th>Gain for the world</th><td class=\"r " + (tw >= 2 ? "pos" : "neg") + "\">" + (tw >= 2 ? "+" : "") + (tw - 2).toFixed(2) + "</td><td class=\"r " + (tc >= 2 ? "pos" : "neg") + "\">" + (tc >= 2 ? "+" : "") + (tc - 2).toFixed(2) + "</td></tr></tbody>";
-    var both = tw >= 2 && tc >= 2;
-    $("rTxt").innerHTML = "In Portugal a unit of wine costs <b>" + pOC.toFixed(2) + "</b> units of cloth; in England it costs <b>" + eOC.toFixed(2) + "</b>. So " + spec[0] + " has the comparative advantage in " + spec[1] + " and " + spec[2] + " in " + spec[3] + ". " +
-      (both ? "Specializing gives the world more of both goods, and any price for wine between " + Math.min(pOC, eOC).toFixed(2) + " and " + Math.max(pOC, eOC).toFixed(2) + " cloth leaves both countries better off." :
-      "Full specialization here makes more of one good and less of the other; in practice countries specialize partly, and trade still lets both consume more than they could alone.");
-  }
-  ["rPW", "rPC", "rEW", "rEC"].forEach(function (id) { $(id).addEventListener("input", ric); });
-  ric();
-})();
-</script>
 </body>
 </html>

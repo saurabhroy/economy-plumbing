@@ -51,18 +51,24 @@
 
   <section class="home-sec" id="map" aria-labelledby="mapH" style="padding-bottom:0">
     <h2 id="mapH">The map</h2>
-    <p class="sub">Two views of the same economy. <b>The real economy</b> is the loop that keeps it running: people work, get paid, spend, save, pay taxes and collect benefits, with 2025 dollar amounts. <b>The money system</b> is the plumbing underneath: how the Fed, banks and markets create, move and price money. Tap any box or arrow for details, or play a story.</p>
+    <p class="sub">Four views of the same economy. <b>The real economy</b> is the loop that keeps it running: people work, get paid, spend, save, pay taxes and collect benefits, with 2025 dollar amounts. <b>The money system</b> is the plumbing underneath: how the Fed, banks and markets create, move and price money. <b>Who funds whom</b> maps $426 trillion of claims between 14 groups, from the Fed's From-Whom-to-Whom data, and <b>Across borders</b> follows $61 trillion of securities between the US and the world, from Treasury TIC data. Tap any box, circle or arrow for details.</p>
     <div class="maptabs" role="tablist" aria-label="Which map">
       <button type="button" role="tab" id="tabReal" aria-controls="realmap" aria-selected="true">The real economy <span>work, spending, taxes, trade</span></button>
       <button type="button" role="tab" id="tabMoney" aria-controls="usmap" aria-selected="false" tabindex="-1">The money system <span>the Fed, banks, bonds, markets</span></button>
+      <button type="button" role="tab" id="tabFwtw" aria-controls="fwtwmap" aria-selected="false" tabindex="-1">Who funds whom <span>$426T of claims, Fed data, since 1960</span></button>
+      <button type="button" role="tab" id="tabTic" aria-controls="ticmap" aria-selected="false" tabindex="-1">Across borders <span>securities by country, Treasury TIC data</span></button>
     </div>
   </section>
   <div id="realmap" role="tabpanel" aria-labelledby="tabReal"></div>
   <div id="usmap" role="tabpanel" aria-labelledby="tabMoney" hidden></div>
+  <div id="fwtwmap" role="tabpanel" aria-labelledby="tabFwtw" hidden></div>
+  <div id="ticmap" role="tabpanel" aria-labelledby="tabTic" hidden></div>
+  <p class="home-sec map-more" id="flowMore" hidden>From the Federal Reserve's Enhanced Financial Accounts (data to June 2026) and Treasury International Capital data (to September 2026). <a href="flows.html">The full flows page</a> adds the complete holder-by-issuer matrix, a check of one source against the other, how to read the maps, and the data to download, including the <a href="data/fwtw/fwtw_2026Q2_matrices.xlsx">FWTW workbook</a>.</p>
   <p class="home-sec map-more" id="mapMore" hidden>This map shows the main players. <a href="map.html">The complete map</a> adds every major part of the financial system, from money market funds and repo to credit default swaps, clearinghouses and regulators.</p>
 
   <div class="home-sec map-links" aria-label="More maps">
     <a class="map-link" href="map.html"><b>The complete map</b><span>Every major part of the financial system on one page: savers, banks, funds, markets, repo, clearinghouses and regulators.</span></a>
+    <a class="map-link" href="flows.html"><b>Who funds whom: the flows maps</b><span>The Fed's From-Whom-to-Whom data and Treasury TIC data, drawn as maps: claims between every sector since 1960, and securities crossing the border by country.</span></a>
     <a class="map-link" href="plumbing-maps.html"><b>Instrument plumbing maps</b><span>Thirteen trades drawn leg by leg: fed funds, repo, clearing, FX, cross-currency basis swaps, the basis trade, the Fed's facilities and more.</span></a>
   </div>
 
@@ -92,6 +98,7 @@
 <script src="assets/sections.js"></script>
 <script src="assets/site.js"></script>
 <script src="assets/flowmap.js"></script>
+<script src="assets/flows.js"></script>
 <script>
 (function () {
   "use strict";
@@ -456,9 +463,11 @@
   };
   FlowMap(REAL);
 
-  // ---------- Tabs: the real economy and the money system share one spot; the money map draws on first view ----------
-  var moneyMap = null, tabs = [document.getElementById("tabReal"), document.getElementById("tabMoney")];
-  var panels = [document.getElementById("realmap"), document.getElementById("usmap")], more = document.getElementById("mapMore");
+  // ---------- Tabs: four maps share one spot; each draws on first view ----------
+  var moneyMap = null, fwtwMap = null, ticMap = null;
+  var tabs = ["tabReal", "tabMoney", "tabFwtw", "tabTic"].map(function (id) { return document.getElementById(id); });
+  var panels = ["realmap", "usmap", "fwtwmap", "ticmap"].map(function (id) { return document.getElementById(id); });
+  var more = document.getElementById("mapMore"), flowMore = document.getElementById("flowMore");
   function showTab(i, focus) {
     tabs.forEach(function (t, j) {
       t.setAttribute("aria-selected", i === j ? "true" : "false");
@@ -466,6 +475,7 @@
       panels[j].hidden = i !== j;
     });
     more.hidden = i !== 1;
+    flowMore.hidden = i < 2;
     if (focus) tabs[i].focus();
     if (i === 1 && !moneyMap) {
       moneyMap = FlowMap({
@@ -476,13 +486,19 @@
         aria: "Map of money flowing between the Federal Reserve, the Treasury, banks, people, companies, investors and the rest of the world"
       });
     }
+    if (i === 2 && !fwtwMap) fwtwMap = FwtwMap(panels[2], { top: 22 }) || true;
+    if (i === 3 && !ticMap) ticMap = TicMap(panels[3], { top: 16 }) || true;
   }
   tabs.forEach(function (t, i) {
     t.addEventListener("click", function () { showTab(i); });
     t.addEventListener("keydown", function (ev) {
-      if (ev.key === "ArrowRight" || ev.key === "ArrowLeft") { ev.preventDefault(); showTab(1 - i, true); }
+      var n = tabs.length;
+      if (ev.key === "ArrowRight") { ev.preventDefault(); showTab((i + 1) % n, true); }
+      if (ev.key === "ArrowLeft") { ev.preventDefault(); showTab((i + n - 1) % n, true); }
     });
   });
+  if (/^#(fwtw|whofunds)$/.test(location.hash)) showTab(2);
+  if (/^#(tic|world|borders)$/.test(location.hash)) showTab(3);
   if (/^#(usmap|money)$/.test(location.hash)) showTab(1);
 })();
 </script>

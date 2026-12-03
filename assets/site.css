@@ -972,3 +972,47 @@ body.capture .capbrand{position:absolute;right:-74px;bottom:-92px;font:600 13px 
 .fl-spark text{font:11px var(--sans);fill:var(--slate)}
 .fl-spark-k{font-size:13px;color:var(--ink2)}
 @media (max-width:760px){.fl{padding:4px 14px 0}.fl-lab{min-width:0;width:100%}}
+
+/* ---------- Credit chapters charts and calculators (assets/credit.js) ---------- */
+.cr{position:relative;font-family:var(--sans);margin:1.8em 0;padding:16px 18px 12px;border:1px solid var(--rule);border-radius:16px;background:var(--card)}
+.cr-title{font:600 16px/1.35 var(--sans);margin:0 0 8px!important;color:var(--ink)}
+.cr-note{font-size:13px!important;line-height:1.5!important;color:var(--slate);margin:8px 0 0!important}
+.cr-svg{display:block;width:100%;height:auto}
+.cr-lab{font:13px var(--sans);fill:var(--ink)}
+.cr-val,.cr-dl{font:600 12.5px var(--sans);fill:var(--ink);font-variant-numeric:tabular-nums;paint-order:stroke;stroke:var(--card);stroke-width:3px}
+.cr-ax{font:11.5px var(--sans);fill:var(--slate);font-variant-numeric:tabular-nums}
+.cr-grid{stroke:var(--rule);stroke-width:1}
+.cr-cross{stroke:var(--ink2);stroke-width:1;stroke-dasharray:3 3}
+.cr-bar:hover rect[rx]{opacity:.8}
+.cr-tip{position:absolute;z-index:10;max-width:280px;background:var(--ink);color:var(--paper);font-size:13px;line-height:1.45;padding:8px 11px;border-radius:10px;pointer-events:none;box-shadow:var(--shadow)}
+.cr-sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:baseline}
+.cr-legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px!important;color:var(--ink2);margin:0 0 6px!important}
+.cr-legend i{display:inline-block;width:14px;height:8px;border-radius:4px;margin-right:6px;vertical-align:middle}
+.cr-table{margin-top:8px;font-size:13.5px}
+.cr-table summary{cursor:pointer;color:var(--note);font-weight:500}
+.cr-table .tbl{font-size:13px}
+.cr-form{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;font-size:14px;margin:4px 0 12px}
+.cr-form label{display:inline-flex;align-items:center;gap:8px;color:var(--ink2)}
+.cr-form select,.cr-form input[type=number]{font:inherit;border:1.5px solid var(--rule);border-radius:10px;padding:5px 8px;background:var(--paper);width:auto}
+.cr-form input[type=number]{width:5.5em}
+.cr-form input[type=range]{accent-color:var(--note);width:150px}
+.cr-form output{font-weight:600;min-width:3em;color:var(--ink);font-variant-numeric:tabular-nums}
+.cr-split p{font-size:14.5px;margin:6px 0!important}
+.cr-split-bar{display:flex;height:22px;border-radius:6px;overflow:hidden;gap:2px;background:var(--card)}
+.cr-split-bar i{display:block;height:100%}
+.cr-split-bar i.loss{background:#f47230}.cr-split-bar i.prem{background:#257de0}
+.cr-stackbar{display:flex;flex-direction:column;gap:2px;margin:4px 0 10px}
+.cr-tr{display:grid;grid-template-columns:110px 1fr 190px 110px;align-items:center;gap:10px;min-height:26px;font-size:13.5px}
+.cr-tr .nm{font-weight:600}
+.cr-tr .bx{position:relative;align-self:stretch;background:#257de0;border-radius:4px;overflow:hidden;opacity:.85}
+.cr-tr:last-child .bx{background:#00b894}
+.cr-tr .bx i{position:absolute;left:0;right:0;bottom:0;background:repeating-linear-gradient(135deg,var(--seal) 0 4px,color-mix(in srgb,var(--seal) 70%,#fff) 4px 8px)}
+.cr-tr .v{color:var(--ink2);font-variant-numeric:tabular-nums}
+.cr-tr .ls{font-weight:600;font-variant-numeric:tabular-nums}
+.cr-wf p{font-size:14.5px;margin:6px 0!important}
+@media (max-width:640px){.cr-tr{grid-template-columns:86px 1fr 92px;font-size:12.5px}.cr-tr .v{display:none}.cr-form input[type=range]{width:120px}}
+.steps{counter-reset:st;list-style:none;padding:0;margin:1.2em 0}
+.steps li{counter-increment:st;position:relative;padding:0 0 14px 46px;border-left:2px solid var(--rule);margin-left:15px}
+.steps li:last-child{border-left-color:transparent}
+.steps li::before{content:counter(st);position:absolute;left:-16px;top:-2px;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--paper);font:600 14px/30px var(--sans);text-align:center}
+.steps li b.when{display:block;font:600 12.5px var(--sans);letter-spacing:.05em;text-transform:uppercase;color:var(--slate)}

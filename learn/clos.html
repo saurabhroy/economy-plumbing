@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inside a CLO: how securitization slices risk · How the US Economy Works</title>
+<meta name="description" content="How a collateralized loan obligation works: the shell company, the loan portfolio, the stack of tranches, the payment waterfall, coverage tests, the manager, warehouses and resets, who owns CLOs, and how they differ from the CDOs of 2008.">
+<meta property="og:title" content="Inside a CLO: how securitization slices risk">
+<meta property="og:description" content="A CLO is the simplest company imaginable: it owns loans and passes the cash to its investors in strict order. Try the waterfall yourself.">
+<meta property="og:site_name" content="How the US Economy Works">
+<meta property="og:image" content="https://saurabhroy.github.io/economy-plumbing/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="How the US economy works: a free, plain-English, interactive guide to money, banks, governments and global markets.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-root="../" data-chapter="clos">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><div class="topbar-in"><a class="brand" href="../index.html">How the US Economy Works</a><a class="tb-btn" href="../index.html#chapters">Chapters</a></div></header>
+<main id="main">
+<header class="chap-head">
+  <p class="kicker"></p>
+  <h1>Inside a CLO: how securitization slices risk</h1>
+  <p class="dek">A collateralized loan obligation buys a few hundred risky company loans and sells bonds against them, most of them rated AAA. That sounds like alchemy, and in 2008 something like it went badly wrong. Here's how the machine actually works, and why it has held up better than its reputation.</p>
+  <p class="meta"></p>
+</header>
+
+<div class="chap-grid">
+<nav class="toc" aria-label="In this chapter"></nav>
+<article class="prose">
+<h2 id="simplest-company">The simplest company imaginable</h2>
+<p class="lead-in">Most companies make things, sell services and manage staff. A <span class="g" data-g="securitization">securitization</span> does none of that. It's a shell company that owns income-producing assets and passes the income to the people who funded it, in an order fixed in advance. That's the whole business. FT Alphaville puts it well: strip away the jargon and these vehicles are just very simple companies.</p>
+<p>The <a href="wall-street.html#securitization">securitization chapter</a> covers the basic idea with mortgages. This chapter goes inside the biggest kind of corporate securitization today, the <b>collateralized loan obligation</b> (CLO), which owns loans to companies. US CLOs hold a bit over $1 trillion of loans, and they buy most of the leveraged loans that banks arrange, so they are central to how private-equity-owned companies borrow.</p>
+
+<h2 id="anatomy">Anatomy of a CLO</h2>
+<p>Take a hypothetical $500 million CLO.</p>
+<ul>
+  <li><b>The shell.</b> A special purpose company, for US CLOs usually incorporated in the Cayman Islands for tax reasons, with a US bank as trustee holding the assets.</li>
+  <li><b>The assets.</b> Around 200 to 400 <b>leveraged loans</b>: floating-rate, first-lien loans to companies rated mostly single-B, each loan a small slice of the portfolio, with limits on any one company and industry.</li>
+  <li><b>The liabilities.</b> A stack of notes, each paid a floating rate, SOFR plus a spread, plus <b>equity</b> at the bottom that gets whatever is left. A typical stack: about 60–65% AAA notes, then AA, A, BBB and BB slices of roughly 5–10% each, and equity of about 8–10%.</li>
+  <li><b>The manager.</b> An asset manager picks the loans, trades them and is paid a fee, part of it only if the deal performs.</li>
+</ul>
+<p>The trick that makes it work is the gap between what the loans pay and what the notes cost. If the loans pay SOFR + 3.4% and the notes cost, on average, about SOFR + 1.8%, the difference, spread over a $500 million pool, is millions of dollars a year. After the manager's fees, that <b>excess spread</b> flows to the equity. Because equity is only about a tenth of the structure, it is in effect a leveraged bet, roughly ten to one, on the loans' performance.</p>
+
+<h2 id="waterfall">The waterfall</h2>
+<p>Each quarter, the loans' interest goes into a pot and is paid out in strict order, the <b>interest waterfall</b>: first taxes and trustee fees, then the senior manager fee, then interest on the AAA notes, then AA, A, BBB and BB, then the junior manager fee, and finally whatever is left to equity. Repayments of loan principal follow their own waterfall, from the top down.</p>
+<p>Losses run the other way, from the bottom up. When a loan defaults and recovers only part of its value, the pool shrinks; the excess spread is the first cushion, then the equity absorbs what's left, then the BB notes, and so on upward. The AAA notes lose money only after every slice beneath them is gone.</p>
+<p>Try it. The default rates below are annual: for comparison, US leveraged loan defaults have usually run between 1% and 4% a year, and peaked near 10% in 2009.</p>
+<div id="crWaterfall"></div>
+<p>What the calculator shows is the core of structured credit: with recoveries around 60%, the AAA slice survives default rates far worse than any recession on record, while the equity can be wiped out in a merely bad one. The same pool of loans produces securities with completely different risks.</p>
+
+<h2 id="tests">Tripwires: coverage tests</h2>
+<p>A real CLO doesn't wait for losses to reach the notes. It has <b>coverage tests</b>, checked every payment date:</p>
+<ul>
+  <li><b>Overcollateralization (OC) tests</b> compare the par value of the loans with the notes outstanding at each level. Loans rated CCC above a set limit, typically 7.5% of the pool, are counted at market value rather than par, so a wave of downgrades can trip the test before anything defaults.</li>
+  <li><b>Interest coverage (IC) tests</b> check that loan interest comfortably covers note interest.</li>
+</ul>
+<p>If a test fails, cash that would have gone to equity is diverted to pay down the senior notes until the test passes again. That protects the top of the stack and is why equity payouts can stop suddenly in a downturn. Equity holders don't lose control entirely, though: after a <b>non-call period</b> of a year or two they can vote to refinance the notes at lower spreads, <b>reset</b> the deal for another few years, or call it and sell the loans.</p>
+
+<h2 id="life-cycle">A CLO's life</h2>
+<ol class="steps">
+  <li><b class="when">Warehouse</b>A bank lends the manager money to start buying loans before the CLO exists, with the manager or equity investors taking the first losses. If markets turn before the deal is sold, the warehouse can be stuck.</li>
+  <li><b class="when">Pricing and closing</b>A bank arranges the sale of the notes and equity, much as in a <a href="bond-issuance.html">bond deal</a>, and the CLO buys the warehouse loans.</li>
+  <li><b class="when">Ramp-up</b>Over a few months the manager buys the rest of the portfolio.</li>
+  <li><b class="when">Reinvestment period</b>For typically four to five years, the manager reinvests repayments in new loans and trades the portfolio within the deal's rules.</li>
+  <li><b class="when">Amortization</b>After that, repayments go to pay down the notes from the top, AAA first, until the deal is refinanced, reset or wound up.</li>
+</ol>
+
+<h2 id="who-owns">Who owns CLOs</h2>
+<p>Different buyers take different slices. Banks, including big Japanese banks, and insurers buy most AAA notes, which pay more than corporate bonds of the same rating. US life insurers buy a lot of the A and BBB notes, which carry modest capital charges. Credit funds, CLO managers themselves and, more recently, CLO ETFs, buy the lower tranches and equity.</p>
+<p>For the wider picture, the Fed's From-Whom-to-Whom data group the bonds of US securitizations other than agency mortgage pools, from car loans and credit cards to commercial mortgages and some loan securitizations, in an asset-backed securities sector that owes about $1.7 trillion. These figures are not a clean count of CLOs: most CLOs are registered in the Cayman Islands, and the accounts treat securities of offshore vehicles differently from those of US ones. Among the domestic securitizations, life insurers are the biggest holders, with foreign investors next:</p>
+<div id="crAbsHolders"></div>
+
+<h2 id="clo-vs-cdo">Isn't this what blew up in 2008?</h2>
+<p>Partly, but the differences matter. The securities that failed in 2008 were mostly <b>collateralized debt obligations</b> (<span class="g" data-g="cdo">CDOs</span>) built from mortgage bonds, often from the riskier slices of other securitizations, and sometimes CDOs of CDOs. Their assets were all exposed to the same thing, US house prices, so defaults that looked independent on paper happened together. When house prices fell nationwide, losses cut through the subordination and reached tranches rated AAA.</p>
+<p>CLOs hold loans to hundreds of different companies across dozens of industries, directly rather than through other securitizations. US CLO notes rated AAA have essentially no history of losses, including through 2008–09 and 2020. That doesn't make them riskless: the cushion depends on recoveries holding up, on managers not loading up on weak loans, and on loan documents not letting borrowers strip assets away from lenders, a growing practice since the 2010s.</p>
+<p>A <b>synthetic CDO</b> goes one step further: instead of owning bonds or loans, it sells <a href="wall-street.html#derivatives">credit default swaps</a> on a list of companies and passes the premiums to its tranches. FT Alphaville built a toy model of one, and it's a good way to see how a first-loss slice is a leveraged bet on credit.</p>
+
+<div class="box key">
+<p class="bh">Key takeaways</p>
+<ul>
+  <li>A CLO is a shell company that owns a few hundred leveraged loans and funds them with a stack of floating-rate notes and a thin layer of equity.</li>
+  <li>Interest flows down the waterfall from the AAA notes to equity; losses work up from the equity.</li>
+  <li>Coverage tests divert cash from equity to senior notes when the portfolio weakens.</li>
+  <li>Equity is a leveraged bet on loan defaults and recoveries; AAA notes can survive losses worse than any on record.</li>
+  <li>CLOs differ from 2008's mortgage CDOs: their loans are spread across many companies and industries, and their senior notes have held up.</li>
+</ul>
+</div>
+
+<div class="box deeper">
+<p class="bh">Go deeper: sources and reading</p>
+<ul>
+  <li>Toby Nangle, <a href="https://www.ft.com/content/ade591f3-d607-47a2-8140-38683d66ae96">"FT Alphaville's toy Collateralised Whatever Obligations"</a>, FT Alphaville, March 31, 2026: a hands-on model of a synthetic CDO.</li>
+  <li>Toby Nangle, <a href="https://www.ft.com/content/286bf3e2-ff8a-41ca-a594-67deed955d76">"Everything you always wanted to know about credit (but were afraid to ask)"</a>, FT Alphaville, March 27, 2026.</li>
+  <li>Federal Reserve, FEDS Notes: <a href="https://www.federalreserve.gov/econres/notes/feds-notes/collateralized-loan-obligations-in-the-financial-accounts-of-the-united-states-accessible-20190920.htm">"Collateralized Loan Obligations in the Financial Accounts of the United States"</a> (2019) and <a href="https://www.federalreserve.gov/econres/notes/feds-notes/who-owns-us-clo-securities-an-update-by-tranche-20200625.htm">"Who Owns U.S. CLO Securities? An Update by Tranche"</a> (2020).</li>
+  <li>Federal Reserve, <a href="https://www.federalreserve.gov/releases/efa/fwtw.htm">From-Whom-to-Whom data</a> (September 2026 release).</li>
+</ul>
+<p>More explainers from the FT's markets blog: <a href="https://www.ft.com/alphaville">FT Alphaville</a>.</p>
+</div>
+
+</article>
+</div>
+</main>
+<footer class="site-foot"></footer>
+<script src="../assets/icons.js"></script>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/sections.js"></script>
+<script src="../assets/site.js"></script>
+<script src="../assets/credit.js"></script>
+<script>CreditCharts.init();</script>
+</body>
+</html>

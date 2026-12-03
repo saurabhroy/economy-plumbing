@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Credit: pricing the risk of not being paid · How the US Economy Works</title>
+<meta name="description" content="How corporate credit works: what separates credit from government bonds, who owns America's $14 trillion of corporate bonds, ratings and defaults, how analysts read a borrower, and what a credit spread really pays for.">
+<meta property="og:title" content="Credit: pricing the risk of not being paid">
+<meta property="og:description" content="Ratings, defaults, leverage and spreads: how lenders price the chance that a company won't pay them back.">
+<meta property="og:site_name" content="How the US Economy Works">
+<meta property="og:image" content="https://saurabhroy.github.io/economy-plumbing/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="How the US economy works: a free, plain-English, interactive guide to money, banks, governments and global markets.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-root="../" data-chapter="credit">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><div class="topbar-in"><a class="brand" href="../index.html">How the US Economy Works</a><a class="tb-btn" href="../index.html#chapters">Chapters</a></div></header>
+<main id="main">
+<header class="chap-head">
+  <p class="kicker"></p>
+  <h1>Credit: pricing the risk of not being paid</h1>
+  <p class="dek">A Treasury bond is a promise from someone who can always create dollars. A corporate bond is a promise from someone who can't. Everything in credit follows from that difference: ratings, default studies, leverage ratios, and the spread a company pays over the government.</p>
+  <p class="meta"></p>
+</header>
+
+<div class="chap-grid">
+<nav class="toc" aria-label="In this chapter"></nav>
+<article class="prose">
+<h2 id="what-credit-is">Lending to someone who can't print money</h2>
+<p class="lead-in">When the US government borrows dollars, it owes money it can, in the end, create. It may choose not to, and inflation is a real constraint, but it can't be forced into default for lack of dollars. When a company, a household, a city or a foreign government borrows dollars, it can't create them. It has to earn them, sell something or borrow more. That's <b>credit</b>: debt where the question "will I be paid?" is a live one.</p>
+<p>FT Alphaville draws the boundary in just this way: take every bond and loan, remove the ones owed by issuers who can create the currency they owe, and what's left is credit. It's a useful test because it doesn't depend on who the borrower is. Mexico borrowing in pesos is a rates question. Mexico borrowing in dollars is a credit question. A euro-area government borrowing in euros is closer to credit than it looks, because the European Central Bank, not the government, controls the euro.</p>
+<p>For the borrower, credit is the main way to fund a business beyond its own profits. Issuing new shares is rare and expensive; borrowing happens all the time. For the lender, credit is a trade: give up some safety in return for a higher yield. The rest of this chapter is about how lenders size up that trade.</p>
+
+<h2 id="menu">Three ways to lend to a company</h2>
+<p>A company that needs to borrow, say a mid-sized freight company or a retailer, has three broad options. They differ in who lends, how the rate is set and what happens if things go wrong.</p>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th></th><th>Corporate bonds</th><th>Syndicated (leveraged) loans</th><th>Private credit</th></tr></thead>
+<tbody>
+<tr><th>Who lends</th><td>Insurers, bond funds, ETFs, pensions, foreign investors</td><td>Banks arrange them; CLOs and loan funds buy most of them</td><td>A handful of private funds or BDCs, sometimes one</td></tr>
+<tr><th>Interest</th><td>Usually fixed</td><td>Floating: a benchmark such as SOFR plus a spread</td><td>Floating, with a wider spread</td></tr>
+<tr><th>Traded?</th><td>Yes, between dealers and investors</td><td>Yes, but more slowly, and it settles over days</td><td>Rarely; lenders usually hold to maturity</td></tr>
+<tr><th>Rated?</th><td>Almost always</td><td>Usually</td><td>Often not, or only privately</td></tr>
+<tr><th>Protections</th><td>Few covenants for strong companies</td><td>Mostly "covenant-lite" today; secured on assets</td><td>Tailored covenants; secured; close monitoring</td></tr>
+<tr><th>Typical borrower</th><td>Large companies, rated investment grade or high yield</td><td>Large companies with lots of debt, often owned by private equity</td><td>Mid-sized companies, mostly owned by private equity</td></tr>
+</tbody>
+</table>
+</div>
+<p>The lines blur. Big private credit funds now make billion-dollar loans that used to be syndicated, and some bonds are sold privately to a small group of buyers. But the table captures the main trade-off: the more a loan is tailored and held by a few lenders, the more it pays and the harder it is to sell. Later chapters cover <a href="bond-issuance.html">how a bond is sold</a>, <a href="clos.html">how loans are packaged into CLOs</a> and <a href="private-credit.html">private credit</a>.</p>
+
+<h2 id="who-lends">Who lends to American companies</h2>
+<p>US companies, banks, finance companies and securitizations owe about $14 trillion in bonds. The single biggest owner is the rest of the world, followed by life insurers, which match long-dated bonds against long-dated promises to policyholders. Bond mutual funds and ETFs together hold almost as much as life insurers.</p>
+<div id="crHolders"></div>
+<p>The mix matters because each owner behaves differently under stress. Insurers and pensions mostly buy to hold and don't need to sell when prices fall. Mutual funds and ETFs offer daily redemptions, so their investors can pull money out quickly, forcing sales just when buyers are scarce. Foreign investors can leave when the dollar or US politics changes their view. The <a href="../flows.html">who-funds-whom map</a> shows these claims alongside everything else in the financial system.</p>
+<p>Bonds are not how most US companies borrow, by number of companies: only the largest few thousand issue them. But by amount, bonds dominate: nonfinancial companies owe about $8.6 trillion in bonds, several times what they owe banks.</p>
+<div id="crBorrow"></div>
+
+<h2 id="ratings">Ratings: the grading system</h2>
+<p>A <span class="g" data-g="credit-rating">credit rating</span> is an opinion about the chance a borrower won't pay on time and in full. Three agencies, S&amp;P Global, Moody's and Fitch, rate almost all large borrowers. Companies pay to be rated, because most big investors can't or won't buy unrated debt. That's an obvious conflict of interest, and it was at the center of the 2008 crisis, when agencies gave top ratings to mortgage securities that later collapsed.</p>
+<p>The scales line up roughly like this:</p>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th>S&amp;P and Fitch</th><th>Moody's</th><th>What it means</th></tr></thead>
+<tbody>
+<tr><td>AAA</td><td>Aaa</td><td>Highest quality. Only a couple of US companies still qualify.</td></tr>
+<tr><td>AA+, AA, AA−</td><td>Aa1, Aa2, Aa3</td><td>Very strong. Includes the US government at most agencies.</td></tr>
+<tr><td>A+, A, A−</td><td>A1, A2, A3</td><td>Strong. Many large, steady companies.</td></tr>
+<tr><td>BBB+, BBB, BBB−</td><td>Baa1, Baa2, Baa3</td><td>Adequate. The lowest rung of <span class="g" data-g="investment-grade">investment grade</span>, and the biggest bucket of corporate debt.</td></tr>
+<tr><td>BB+, BB, BB−</td><td>Ba1, Ba2, Ba3</td><td><span class="g" data-g="junk-bond">High yield</span> (also called speculative grade, or junk) starts here.</td></tr>
+<tr><td>B+, B, B−</td><td>B1, B2, B3</td><td>Vulnerable to a bad year. Typical of companies bought with lots of debt.</td></tr>
+<tr><td>CCC and below</td><td>Caa and below</td><td>Default is a real possibility; at C, close to certain.</td></tr>
+<tr><td>D (SD)</td><td>—</td><td>Has defaulted (selectively, if only on some debt).</td></tr>
+</tbody>
+</table>
+</div>
+<p>The line between BBB− and BB+ is the most important in credit. Many insurers, pension funds and bond funds may only hold investment grade, and bank and insurance regulation charges more capital for riskier debt. When a BBB company is cut to BB, it becomes a <b>fallen angel</b>, and some of its bondholders have to sell, whether or not the company is any closer to default. That forced selling can matter more than the downgrade itself.</p>
+
+<h2 id="defaults">How often borrowers actually default</h2>
+<p>Ratings are easy to mock after a famous miss, but as a ranking they work remarkably well. S&amp;P tracks every company it has rated since 1981 and counts how many defaulted afterwards. The share rises steeply as ratings fall:</p>
+<div class="tbl-wrap">
+<table class="tbl">
+<caption>Share of companies that defaulted within 1, 5 and 10 years of holding each S&amp;P rating, global average, 1981–2024</caption>
+<thead><tr><th>Starting rating</th><th>Within 1 year</th><th>Within 5 years</th><th>Within 10 years</th></tr></thead>
+<tbody>
+<tr><td>AAA</td><td>0.00%</td><td>0.34%</td><td>0.67%</td></tr>
+<tr><td>AA</td><td>0.02%</td><td>0.28%</td><td>0.65%</td></tr>
+<tr><td>A</td><td>0.05%</td><td>0.39%</td><td>1.03%</td></tr>
+<tr><td>BBB</td><td>0.14%</td><td>1.36%</td><td>2.86%</td></tr>
+<tr><td>BB</td><td>0.56%</td><td>5.75%</td><td>10.44%</td></tr>
+<tr><td>B</td><td>2.93%</td><td>15.60%</td><td>22.02%</td></tr>
+<tr><td>CCC/C</td><td>26.12%</td><td>46.53%</td><td>50.43%</td></tr>
+<tr class="tot"><td>All investment grade</td><td>0.08%</td><td>0.77%</td><td>1.69%</td></tr>
+<tr class="tot"><td>All high yield</td><td>3.54%</td><td>13.64%</td><td>19.15%</td></tr>
+</tbody>
+</table>
+</div>
+<p class="src">Source: S&amp;P Global Ratings, 2024 Annual Global Corporate Default and Rating Transition Study, March 2025.</p>
+<p>Three things are worth knowing about these numbers.</p>
+<ul>
+  <li><b>Averages hide clumps.</b> Defaults bunch together in recessions and in troubled industries: telecoms in 2001–02, energy in 2015–16, retail and travel in 2020. Lending to a portfolio of B-rated companies isn't like a coin flip repeated many times; it's closer to a bet on the economy.</li>
+  <li><b>Most defaults today aren't bankruptcies.</b> In 2024, 59% of the 145 corporate defaults S&amp;P counted worldwide were <b>distressed exchanges</b>: a struggling company persuades lenders to swap their debt for something worth less, such as a later maturity, a lower coupon or interest paid in more debt rather than cash. The company keeps going; the lenders still lose.</li>
+  <li><b>Default isn't the same as loss.</b> Lenders usually get something back. Over 1987–2020, S&amp;P data cited by UBS show first-lien loans recovered about 71 cents on the dollar, senior secured bonds about 55 and senior unsecured bonds about 42. Being higher in the queue and having collateral is worth a lot.</li>
+</ul>
+
+<h2 id="reading-a-borrower">Reading a borrower: two ratios and a contract</h2>
+<p>Credit analysts read whole balance sheets, but two ratios do most of the work, both built on <b>EBITDA</b>: earnings before interest, taxes, depreciation and amortization, a rough measure of the cash a business throws off before paying its lenders.</p>
+<ul>
+  <li><b>Leverage</b> = debt ÷ EBITDA. How many years of cash flow it would take to repay the debt. Below 2× is comfortable for most industries; 5× to 7× is typical of a company bought by private equity.</li>
+  <li><b>Interest coverage</b> = EBITDA ÷ interest expense. How many times over the company can pay this year's interest. Below 2× leaves little room for a bad year.</li>
+</ul>
+<div class="box example">
+<p class="bh">Worked example: a hypothetical freight company</p>
+<p>Larkspur Freight earns $400 million of EBITDA and owes $2 billion at an average 6% interest rate.</p>
+<p><b>Leverage</b>: $2,000m ÷ $400m = <b>5.0×</b>. <b>Interest coverage</b>: $400m ÷ ($2,000m × 6%) = $400m ÷ $120m = <b>3.3×</b>.</p>
+<p>Ratios like these usually land in the single-B to double-B range. Now suppose a recession cuts EBITDA by a quarter and the debt refinances at 8%: leverage rises to 6.7× and coverage falls to $300m ÷ $160m = <b>1.9×</b>. Nothing has defaulted, but the margin for error has nearly halved, and the rating, and the price of the bonds, will follow.</p>
+</div>
+<p>Be wary of the EBITDA number itself. Companies often report an "adjusted" EBITDA that adds back restructuring costs, expected savings from a merger, or stock-based pay. Adjustments can make leverage look a turn or two lower than the cash supports.</p>
+<p>The third tool is the contract. <b>Covenants</b> are promises in the loan or bond documents: limits on extra borrowing, on paying dividends, on selling assets, or, in a <b>maintenance covenant</b>, a requirement to keep leverage below a set level every quarter. Breaking one lets lenders demand changes before the money is gone. Strong investment-grade companies give few covenants; most syndicated loans today are "covenant-lite"; private credit loans usually keep at least one maintenance test.</p>
+
+<h2 id="spreads">What a credit spread pays for</h2>
+<p>A corporate bond's yield is a Treasury yield of the same maturity plus a <span class="g" data-g="credit-spread">credit spread</span>. If five-year Treasuries yield 3.8% and a five-year BBB bond yields 4.9%, the spread is 1.1 percentage points, or 110 <b>basis points</b> (hundredths of a percent). The spread is what the lender is paid, each year, for taking the company's risk instead of the government's.</p>
+<p>You'd expect the spread to roughly equal expected losses from default. It doesn't, by a wide margin. Try it:</p>
+<div id="crSpread"></div>
+<p>For investment-grade bonds, expected default losses explain only a small slice of the spread. Economists call the rest the <b>credit spread puzzle</b>, and there are three main explanations, all probably true at once:</p>
+<ol>
+  <li><b>Defaults arrive in bad times.</b> Credit losses come in recessions, exactly when investors' other assets are also falling and their jobs are least secure. A loss in a bad year hurts more than the same loss in a good year, so investors demand extra pay for it.</li>
+  <li><b>Downgrades and forced selling.</b> An investor whose rules require investment grade loses money on a fallen angel even if it never defaults.</li>
+  <li><b>Liquidity.</b> Corporate bonds can be hard to sell in size, and hardest exactly when everyone wants to sell. FT Alphaville makes the case that much of the spread is pay for that illiquidity, pointing to the gaps that open between bond ETF prices and the value of the bonds they hold whenever markets seize up.</li>
+</ol>
+<p>The practical upshot: over long periods, diversified holders of corporate bonds have earned more than holders of Treasuries, and they've done best when they bought after spreads had widened in a panic. The catch is that the extra return comes in exchange for losing money at the worst times.</p>
+
+<h2 id="when-credit-cracks">When credit cracks</h2>
+<p>Credit markets usually move slowly, but they can seize up quickly, and when they do, companies can't refinance and the damage reaches the real economy.</p>
+<ul>
+  <li><b>2008.</b> Losses on mortgage securities spread to all credit. High-yield spreads rose above 20 percentage points, and companies that needed to refinance couldn't. The <a href="crises.html#2008">crises chapter</a> tells the story.</li>
+  <li><b>March 2020.</b> As the pandemic hit, investors sold anything they could, including investment-grade bonds; bond ETFs traded at steep discounts to the value of their holdings. On March 23 the Fed said it would buy corporate bonds and bond ETFs for the first time. It ended up buying relatively little, about $14 billion, but the promise alone reopened the market, and companies sold record amounts of bonds within weeks.</li>
+  <li><b>Private credit worries since 2025.</b> A run of loan frauds and failures at companies funded outside the public markets, and withdrawal limits at some semi-liquid credit funds, have pushed attention to the parts of credit that don't trade. See <a href="private-credit.html">private credit</a>.</li>
+</ul>
+
+<div class="box key">
+<p class="bh">Key takeaways</p>
+<ul>
+  <li>Credit is debt owed by borrowers who can't create the currency they owe; the risk of not being paid is real.</li>
+  <li>US companies borrow mostly through bonds, owned largely by foreign investors, life insurers and bond funds.</li>
+  <li>Ratings rank default risk well: about 0.8% of investment-grade and 14% of high-yield companies defaulted within five years, on average since 1981.</li>
+  <li>Leverage and interest coverage are the two ratios that matter most; covenants decide how early lenders can act.</li>
+  <li>Spreads pay far more than expected default losses; the extra pays for losses arriving in bad times, for downgrades and for illiquidity.</li>
+</ul>
+</div>
+
+<div class="box deeper">
+<p class="bh">Go deeper: sources and reading</p>
+<ul>
+  <li>Toby Nangle, <a href="https://www.ft.com/content/286bf3e2-ff8a-41ca-a594-67deed955d76">"Everything you always wanted to know about credit (but were afraid to ask)"</a>, FT Alphaville, March 27, 2026.</li>
+  <li>Toby Nangle, <a href="https://www.ft.com/content/b226d5e2-d115-4dd7-b74d-a5de42db8515">"Everything you always wanted to know about bonds (but were afraid to ask)"</a>, FT Alphaville, October 23, 2024: yields, duration and the yield curve, told through UK gilts.</li>
+  <li>S&amp;P Global Ratings, <a href="https://www.spglobal.com/ratings/en/research/articles/250327-default-transition-and-recovery-2024-annual-global-corporate-default-and-rating-transition-study-13452126">2024 Annual Global Corporate Default and Rating Transition Study</a>, March 2025.</li>
+  <li>UBS Chief Investment Office, "An introduction to Private Credit", August 2023, for the recovery rates by seniority.</li>
+  <li>Federal Reserve, <a href="https://www.federalreserve.gov/releases/efa/fwtw.htm">From-Whom-to-Whom data</a> (September 2026 release), for who holds and who issues corporate bonds.</li>
+  <li>Jing-Zhi Huang and Ming Huang, "How Much of the Corporate-Treasury Yield Spread Is Due to Credit Risk?", <i>Review of Asset Pricing Studies</i>, 2012: the classic statement of the credit spread puzzle.</li>
+</ul>
+<p>More explainers from the FT's markets blog: <a href="https://www.ft.com/alphaville">FT Alphaville</a>.</p>
+</div>
+
+</article>
+</div>
+</main>
+<footer class="site-foot"></footer>
+<script src="../assets/icons.js"></script>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/sections.js"></script>
+<script src="../assets/site.js"></script>
+<script src="../assets/credit.js"></script>
+<script>CreditCharts.init();</script>
+</body>
+</html>
